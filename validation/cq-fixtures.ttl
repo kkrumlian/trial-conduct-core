@@ -1,0 +1,8 @@
+# Extra cases for competency questions whose examples would otherwise return nothing.
+@prefix ct:  <https://w3id.org/open-ct/ontology#> .
+@prefix ex:  <https://example.org/ct-demo/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:q2 a ct:DataQuery ; ct:raisedOn ex:v1001w2Perf ; ct:queryStatus ct:QueryOpen ; ct:openedOn "2026-11-01"^^xsd:date ;
+    ct:text "Vital signs marked performed but weight is blank." ; ct:key "Q|EX-001|2" .
+ex:dev2 a ct:ProtocolDeviation ; ct:deviationOf ex:s1002 ; ct:deviationCategory ct:DevMissedVisit ; ct:relatedPlannedVisit ex:vET ;
+    ct:reportedOn "2026-04-10"^^xsd:date ; ct:deviationClass ct:DevNotImportant ; ct:key "DEV|EX-001|2" .

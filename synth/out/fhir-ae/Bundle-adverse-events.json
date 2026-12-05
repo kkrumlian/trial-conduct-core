@@ -1,0 +1,6340 @@
+{
+ "resourceType": "Bundle",
+ "type": "collection",
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1001-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Nasopharyngitis"
+      }
+     ],
+     "text": "nasopharyngitis"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1001"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-03-23",
+     "end": "2026-03-31"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-03-24",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1001-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Fatigue"
+      }
+     ],
+     "text": "fatigue"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1001"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-04-09",
+     "end": "2026-04-17"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-04-13",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1002-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Nasopharyngitis"
+      }
+     ],
+     "text": "nasopharyngitis"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1002"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-07-23",
+     "end": "2026-07-29"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-07-24",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1003-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "severe"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Fatigue"
+      }
+     ],
+     "text": "fatigue"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1003"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-10-10",
+     "end": "2026-10-11"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-10-10",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Possible"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1003-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Rash"
+      }
+     ],
+     "text": "rash"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1003"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-09-14",
+     "end": "2026-09-21"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-09-17",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Possible"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1003-03",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Fall"
+      }
+     ],
+     "text": "fall"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1003"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-08-27",
+     "end": "2026-08-29"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-08-27",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1004-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "severe"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Fatigue"
+      }
+     ],
+     "text": "fatigue"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1004"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-02-04"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49496"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-02-09",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1004-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Dizziness"
+      }
+     ],
+     "text": "dizziness"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1004"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-04-27",
+     "end": "2026-05-04"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-05-01",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Unlikely"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1005-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Fall"
+      }
+     ],
+     "text": "fall"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1005"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-09-16",
+     "end": "2026-09-17"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-09-17",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1005-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Back pain"
+      }
+     ],
+     "text": "back pain"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1005"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-07-14",
+     "end": "2026-07-16"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-07-14",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1006-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Rash"
+      }
+     ],
+     "text": "rash"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1006"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-03-19",
+     "end": "2026-03-28"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-03-20",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1006-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Insomnia"
+      }
+     ],
+     "text": "insomnia"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1006"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-03-29",
+     "end": "2026-03-30"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-03-29",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1007-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Nasopharyngitis"
+      }
+     ],
+     "text": "nasopharyngitis"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1007"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-04-24"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49494"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-04-27",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Possible"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1007-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Diarrhoea"
+      }
+     ],
+     "text": "diarrhoea"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1007"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-04-28",
+     "end": "2026-05-06"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-05-01",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Unlikely"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1008-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Dizziness"
+      }
+     ],
+     "text": "dizziness"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1008"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-09-06",
+     "end": "2026-09-09"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-09-08",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1008-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Rash"
+      }
+     ],
+     "text": "rash"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1008"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-08-12",
+     "end": "2026-08-15"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-08-16",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1009-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Nasopharyngitis"
+      }
+     ],
+     "text": "nasopharyngitis"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1009"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-09-20",
+     "end": "2026-09-24"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-09-24",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Unlikely"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1010-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "severe"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Headache"
+      }
+     ],
+     "text": "headache"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1010"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-02-18"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49496"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-02-22",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1010-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Nasopharyngitis"
+      }
+     ],
+     "text": "nasopharyngitis"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1010"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-07-13",
+     "end": "2026-07-19"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-07-15",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1010-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Insomnia"
+      }
+     ],
+     "text": "insomnia"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1010"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-10-11",
+     "end": "2026-10-12"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-10-15",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1012-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Nasopharyngitis"
+      }
+     ],
+     "text": "nasopharyngitis"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1012"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2025-11-29",
+     "end": "2025-12-07"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2025-12-03",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1012-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Fall"
+      }
+     ],
+     "text": "fall"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1012"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2025-11-08",
+     "end": "2025-11-15"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2025-11-09",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Unlikely"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1012-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Fatigue"
+      }
+     ],
+     "text": "fatigue"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1012"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-07-20",
+     "end": "2026-07-26"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-07-20",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1013-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "severe"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Nausea"
+      }
+     ],
+     "text": "nausea"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1013"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-03-24",
+     "end": "2026-03-26"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-03-24",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1013-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Fall"
+      }
+     ],
+     "text": "fall"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1013"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-09-04",
+     "end": "2026-09-06"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-09-07",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1014-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Back pain"
+      }
+     ],
+     "text": "back pain"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1014"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-07-16",
+     "end": "2026-07-22"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-07-16",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1014-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Insomnia"
+      }
+     ],
+     "text": "insomnia"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1014"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-06-05",
+     "end": "2026-06-11"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-06-10",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1015-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Fall"
+      }
+     ],
+     "text": "fall"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1015"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-06-13",
+     "end": "2026-06-14"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-06-17",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1016-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Diarrhoea"
+      }
+     ],
+     "text": "diarrhoea"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1016"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-08-03",
+     "end": "2026-08-11"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-08-03",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1016-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Nausea"
+      }
+     ],
+     "text": "nausea"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1016"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-01-26",
+     "end": "2026-02-01"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-01-29",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Possible"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1016-03",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Fatigue"
+      }
+     ],
+     "text": "fatigue"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1016"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-07-17",
+     "end": "2026-07-20"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-07-21",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1016-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Insomnia"
+      }
+     ],
+     "text": "insomnia"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1016"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-07-29",
+     "end": "2026-08-07"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-07-30",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1017-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Nasopharyngitis"
+      }
+     ],
+     "text": "nasopharyngitis"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1017"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-08-30"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49496"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-08-31",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Possible"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1017-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Insomnia"
+      }
+     ],
+     "text": "insomnia"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1017"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-09-04"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-09-09",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Possible"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1017-03",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Nausea"
+      }
+     ],
+     "text": "nausea"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1017"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-08-12"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49494"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-08-15",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Possible"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1018-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Rash"
+      }
+     ],
+     "text": "rash"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1018"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-06-02",
+     "end": "2026-06-10"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-06-07",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1019-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Insomnia"
+      }
+     ],
+     "text": "insomnia"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1019"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-09-12",
+     "end": "2026-09-19"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-09-15"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1019-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Headache"
+      }
+     ],
+     "text": "headache"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1019"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-10-03",
+     "end": "2026-10-04"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-10-04",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1019-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Rash"
+      }
+     ],
+     "text": "rash"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1019"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-09-08",
+     "end": "2026-09-09"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-09-09",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Unlikely"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1021-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Nausea"
+      }
+     ],
+     "text": "nausea"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1021"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-04-06",
+     "end": "2026-04-15"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-04-06",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Unlikely"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1022-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Fall"
+      }
+     ],
+     "text": "fall"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1022"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-09-16",
+     "end": "2026-09-22"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-09-19",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1024-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Fatigue"
+      }
+     ],
+     "text": "fatigue"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1024"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-09-15",
+     "end": "2026-09-17"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-09-16",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1024-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Nasopharyngitis"
+      }
+     ],
+     "text": "nasopharyngitis"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1024"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-08-24",
+     "end": "2026-08-27"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-08-25",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Unlikely"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1024-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Back pain"
+      }
+     ],
+     "text": "back pain"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1024"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-07-18",
+     "end": "2026-07-22"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-07-19",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1025-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Diarrhoea"
+      }
+     ],
+     "text": "diarrhoea"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1025"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-09-28",
+     "end": "2026-09-29"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-09-29",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1025-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Fatigue"
+      }
+     ],
+     "text": "fatigue"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1025"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-07-18",
+     "end": "2026-07-19"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-07-23",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Possible"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1026-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Nasopharyngitis"
+      }
+     ],
+     "text": "nasopharyngitis"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1026"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-02-09",
+     "end": "2026-02-10"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-02-13",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1026-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Back pain"
+      }
+     ],
+     "text": "back pain"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1026"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-03-27",
+     "end": "2026-03-31"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-03-28",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1027-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Nausea"
+      }
+     ],
+     "text": "nausea"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1027"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-06-01",
+     "end": "2026-06-03"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-06-03",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Possible"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1027-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Rash"
+      }
+     ],
+     "text": "rash"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1027"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-04-12",
+     "end": "2026-04-17"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-04-12",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Unlikely"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1028-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Dizziness"
+      }
+     ],
+     "text": "dizziness"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1028"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-06-07",
+     "end": "2026-06-09"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-06-08",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Possible"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1028-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Back pain"
+      }
+     ],
+     "text": "back pain"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1028"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-03-23",
+     "end": "2026-03-31"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-03-24",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Unlikely"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1030-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Dizziness"
+      }
+     ],
+     "text": "dizziness"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1030"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-02-01",
+     "end": "2026-02-08"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-02-05",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Possible"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1030-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Insomnia"
+      }
+     ],
+     "text": "insomnia"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1030"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-01-09",
+     "end": "2026-01-15"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-01-13",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Possible"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1030-03",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Fall"
+      }
+     ],
+     "text": "fall"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1030"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-01-12",
+     "end": "2026-01-20"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-01-17",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1031-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "moderate"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Nasopharyngitis"
+      }
+     ],
+     "text": "nasopharyngitis"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1031"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-05-07",
+     "end": "2026-05-12"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-05-09"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1018-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C48275"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C84266"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C83052"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": true
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "severe"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Hip fracture"
+      }
+     ],
+     "text": "hip fracture"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1018"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-01-01",
+     "end": "2026-01-05"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-01-01",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1005-03",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C48275"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C84266"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C83052"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": true
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "severe"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Hip fracture"
+      }
+     ],
+     "text": "hip fracture"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1005"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-09-11",
+     "end": "2026-09-20"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-09-13",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1028-03",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C48275"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C84266"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C83052"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": true
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "severe"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Pneumonia"
+      }
+     ],
+     "text": "pneumonia"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1028"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-01-18",
+     "end": "2026-01-22"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-01-19",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1008-03",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C48275"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C84266"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": true
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C83052"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "severe"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Pneumonia"
+      }
+     ],
+     "text": "pneumonia"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1008"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-09-27",
+     "end": "2026-10-04"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-09-30",
+    "expectedInResearchStudy": false,
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1025-03",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C48275"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C84266"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": true
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C83052"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "severe"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Syncope"
+      }
+     ],
+     "text": "syncope"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1025"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-09-19",
+     "end": "2026-09-20"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-09-19",
+    "expectedInResearchStudy": false,
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1012-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C48275"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C84266"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C83052"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": true
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "severe"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Atrial fibrillation"
+      }
+     ],
+     "text": "atrial fibrillation"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1012"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-05-28",
+     "end": "2026-05-31"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-05-28",
+    "expectedInResearchStudy": true,
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Possible"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1002-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C48275"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C84266"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C83052"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": true
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "severe"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Acute kidney injury"
+      }
+     ],
+     "text": "acute kidney injury"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1002"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-08-02",
+     "end": "2026-08-05"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-08-04",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Possible"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S07-1029-01",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C48275"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C84266"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C83052"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": true
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "severe"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Hip fracture"
+      }
+     ],
+     "text": "hip fracture"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1029"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-08-30",
+     "end": "2026-09-08"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-08-31",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Possible"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1001-02",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C48275"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C84266"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C83052"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": true
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "severe"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Pneumonia"
+      }
+     ],
+     "text": "pneumonia"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1001"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-07-26",
+     "end": "2026-07-27"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1006-03",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C48275"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": true
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C84266"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": false
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria",
+      "extension": [
+       {
+        "url": "criterionCode",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+           "code": "C83052"
+          }
+         ]
+        }
+       },
+       {
+        "url": "criterionPresent",
+        "valueBoolean": true
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "severe"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Myocardial infarction"
+      }
+     ],
+     "text": "myocardial infarction"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1006"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-06-22",
+     "end": "2026-06-23"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C48275"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-06-23",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Not related"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AdverseEvent",
+    "id": "S08-1014-03",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+         "code": "mild"
+        }
+       ]
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "actuality": "actual",
+    "code": {
+     "coding": [
+      {
+       "display": "Insomnia"
+      }
+     ],
+     "text": "insomnia"
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1014"
+     }
+    },
+    "occurrencePeriod": {
+     "start": "2026-06-11",
+     "end": "2026-06-17"
+    },
+    "study": [
+     {
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "seriousness": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+       "code": "non-serious"
+      }
+     ]
+    },
+    "outcome": [
+     {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C49498"
+       }
+      ]
+     }
+    ],
+    "detected": "2026-06-11",
+    "suspectEntity": [
+     {
+      "instanceCodeableConcept": {
+       "text": "Drug S"
+      },
+      "causality": {
+       "entityRelatedness": {
+        "text": "Probable"
+       }
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

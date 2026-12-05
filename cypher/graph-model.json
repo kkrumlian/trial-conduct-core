@@ -1,0 +1,5217 @@
+{
+  "schema": "https://w3id.org/open-ct/graph-model/1",
+  "version": "0.1.0",
+  "id": "open-ct",
+  "name": "Trial Conduct Ontology",
+  "description": "Clinical trials: study design, protocol versions, arms, epochs, the schedule of activities with visit windows, ODM data collection definitions, and conduct: subjects, consent, visits, collected data, audit trail, deviations and queries; safety: adverse events and safety reports; dosing: regimens, doses, kits and accountability. Aligned with CDISC ODM and SDTM and with the HL7 FHIR Vulcan SoA and Adverse Event Clinical Research IGs.",
+  "nodes": {
+    "reference": {
+      "label": "Reference",
+      "description": "Base label for reference data maintained with the ontology (visit types, statuses, code lists, policies). Identified by IRI and by a short code. Operational data does not carry this label.",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "unique": true,
+          "description": "The IRI of the reference instance."
+        },
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code, e.g. 'CO' or 'ENROLL_ACTIVE'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name (rdfs:label or skos:prefLabel)."
+        }
+      },
+      "extensions": {
+        "display": {
+          "x": 0,
+          "y": -300,
+          "colour": "#A5ABB6"
+        }
+      }
+    },
+    "accountability-record": {
+      "labels": {
+        "identifier": "AccountabilityRecord",
+        "implied": []
+      },
+      "description": "A movement of a kit: received at site, dispensed, returned, lost or destroyed, with the number of units.",
+      "aliases": [
+        "Accountability record"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#AccountabilityRecord",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "dosing",
+            "identity": "business key ['key'] declared on AccountabilityRecord",
+            "fhir_elements": [
+              "MedicationDispense / SupplyDelivery"
+            ]
+          }
+        },
+        "display": {
+          "x": 6600,
+          "y": 0,
+          "colour": "#F79767"
+        }
+      },
+      "properties": {
+        "recordedOn": {
+          "type": "DATE",
+          "description": "Date of the movement.",
+          "aliases": [
+            "recorded on"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#recordedOn",
+          "must_exist": true
+        },
+        "units": {
+          "type": "INTEGER",
+          "description": "Number of units (capsules, tablets, vials) moved.",
+          "aliases": [
+            "units"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#units",
+          "extensions": {
+            "custom": {
+              "open_ct": {
+                "value_range": {
+                  "minInclusive": 0
+                }
+              }
+            }
+          }
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "accountability-record-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "accountability_record_key"
+        }
+      }
+    },
+    "accountability-type": {
+      "labels": {
+        "identifier": "AccountabilityType",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "The kind of kit movement.",
+      "aliases": [
+        "Accountability type"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#AccountabilityType",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "dosing",
+            "identity": "reference data: uri + code"
+          }
+        },
+        "display": {
+          "x": 6860,
+          "y": 0,
+          "colour": "#F79767"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "accountability-type-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "accountability_type_code"
+        }
+      }
+    },
+    "action-taken": {
+      "labels": {
+        "identifier": "ActionTaken",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "What was done with the study drug because of the event.",
+      "aliases": [
+        "Action taken with study drug"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#ActionTaken",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "safety",
+            "identity": "reference data: uri + code"
+          }
+        },
+        "display": {
+          "x": 4400,
+          "y": 0,
+          "colour": "#DA7194"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "action-taken-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "action_taken_code"
+        }
+      }
+    },
+    "adverse-event": {
+      "labels": {
+        "identifier": "AdverseEvent",
+        "implied": []
+      },
+      "description": "An untoward medical occurrence in a subject, whether or not it is related to the study drug.",
+      "aliases": [
+        "Adverse event"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#AdverseEvent",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "safety",
+            "identity": "business key ['key'] declared on AdverseEvent",
+            "fhir_elements": [
+              "AdverseEvent (AdverseEvent-clinical-research)"
+            ],
+            "rules": [
+              {
+                "severity": "Warning",
+                "message": "Adverse event started on {?d}, before any signed consent; it may be medical history.",
+                "sparql": "SELECT $this ?d WHERE { $this ct:experiencedBy ?s ; ct:startedOn ?d . FILTER NOT EXISTS { ?c ct:consentOf ?s ; ct:signedOn ?sd . FILTER (?sd <= ?d) } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Adverse event ended on {?e}, before it started on {?d}.",
+                "sparql": "SELECT $this ?d ?e WHERE { $this ct:startedOn ?d ; ct:endedOn ?e . FILTER (?e < ?d) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "Adverse event has no {?what}.",
+                "sparql": "SELECT $this ?what WHERE { { $this a ct:AdverseEvent . FILTER NOT EXISTS { $this ct:causality ?c } BIND (\"causality assessment\" AS ?what) } UNION { $this a ct:AdverseEvent . FILTER NOT EXISTS { $this ct:aeSeverity ?s } FILTER NOT EXISTS { $this ct:toxicityGrade ?g } BIND (\"severity or grade\" AS ?what) } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "The same event ({?t}) is recorded for this subject with overlapping dates.",
+                "sparql": "SELECT DISTINCT $this ?t WHERE { $this ct:experiencedBy ?s ; ct:preferredTerm ?t ; ct:startedOn ?d ; ct:key ?k . ?b ct:experiencedBy ?s ; ct:preferredTerm ?t ; ct:startedOn ?d2 ; ct:key ?k2 . FILTER (?k2 < ?k) FILTER NOT EXISTS { $this ct:endedOn ?e . FILTER (?e < ?d2) } FILTER NOT EXISTS { ?b ct:endedOn ?e2 . FILTER (?e2 < ?d) } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "Outcome {?code} does not agree with the end date (resolved or fatal needs one, ongoing must not have one).",
+                "sparql": "SELECT $this ?code WHERE { $this ct:aeOutcome ?out . ?out ct:code ?code . { $this ct:aeOutcome ?out1 . FILTER (?out1 IN (ct:OutRecovered, ct:OutSequelae, ct:OutFatal)) FILTER NOT EXISTS { $this ct:endedOn ?e } } UNION { $this ct:aeOutcome ?out2 ; ct:endedOn ?e2 . FILTER (?out2 IN (ct:OutNotRecovered, ct:OutRecovering)) } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Event is marked serious but no seriousness criterion is recorded.",
+                "sparql": "SELECT $this WHERE { $this ct:serious true . FILTER NOT EXISTS { $this ct:seriousnessCriterion ?c } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Event has a seriousness criterion or a fatal outcome but is not marked serious.",
+                "sparql": "SELECT DISTINCT $this WHERE { $this ct:serious false . { $this ct:seriousnessCriterion ?c } UNION { $this ct:aeOutcome ct:OutFatal } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "The outcome and the 'results in death' criterion disagree.",
+                "sparql": "SELECT DISTINCT $this WHERE { $this ct:serious true ; ct:aeOutcome ?out . { $this ct:aeOutcome ct:OutFatal . FILTER NOT EXISTS { $this ct:seriousnessCriterion ct:SerDeath } } UNION { $this ct:seriousnessCriterion ct:SerDeath . FILTER NOT EXISTS { $this ct:aeOutcome ct:OutFatal } } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Serious event has no date the site became aware, so reporting timeliness can't be checked.",
+                "sparql": "SELECT $this WHERE { $this ct:serious true . FILTER NOT EXISTS { $this ct:awareOn ?d } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Site became aware on {?aw}, {?days} days ago, and no report to the sponsor exists.",
+                "sparql": "SELECT $this ?aw ?days WHERE { $this ct:serious true ; ct:awareOn ?aw . ct:AsOf ct:asOfDate ?today . FILTER (?today > ?aw) BIND (xsd:integer(REPLACE(STR(?today - ?aw), \"[^0-9]\", \"\")) AS ?days) FILTER (?days > 1) FILTER NOT EXISTS { ?r ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Site became aware on {?aw}; the sponsor was first told on {?sub}, {?days} days later.",
+                "sparql": "SELECT DISTINCT $this ?aw ?sub ?days WHERE { $this ct:serious true ; ct:awareOn ?aw . ?r ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?sub . FILTER (?sub > ?aw) FILTER NOT EXISTS { ?r2 ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?sub2 . FILTER (?sub2 < ?sub) } BIND (xsd:integer(REPLACE(STR(?sub - ?aw), \"[^0-9]\", \"\")) AS ?days) FILTER (?days > 1) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "The sponsor was first told {?days} days after awareness and no safety-reporting deviation is linked to the event.",
+                "sparql": "SELECT DISTINCT $this ?days WHERE { $this ct:serious true ; ct:awareOn ?aw . ?r ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?sub . FILTER (?sub > ?aw) FILTER NOT EXISTS { ?r2 ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?sub2 . FILTER (?sub2 < ?sub) } BIND (xsd:integer(REPLACE(STR(?sub - ?aw), \"[^0-9]\", \"\")) AS ?days) FILTER (?days > 1) FILTER NOT EXISTS { ?dev ct:relatedAdverseEvent $this ; ct:deviationCategory ct:DevSafetyReporting } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Serious event is related to study drug but has not been assessed as expected or unexpected.",
+                "sparql": "SELECT $this WHERE { $this ct:serious true ; ct:causality ?c . FILTER (?c IN (ct:CausPossible, ct:CausProbable, ct:CausDefinite, ct:CausRelated)) FILTER NOT EXISTS { $this ct:expected ?x } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Unexpected related serious event; the sponsor was told on {?clock} and no regulator report was sent within {?limit} days.",
+                "sparql": "SELECT DISTINCT $this ?clock ?limit WHERE { $this ct:serious true ; ct:expected false ; ct:causality ?c . FILTER (?c IN (ct:CausPossible, ct:CausProbable, ct:CausDefinite, ct:CausRelated)) ?r0 ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?clock . FILTER NOT EXISTS { ?r1 ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?s1 . FILTER (?s1 < ?clock) } OPTIONAL { $this ct:seriousnessCriterion ?sc . FILTER (?sc IN (ct:SerDeath, ct:SerLifeThreatening)) } BIND (IF(BOUND(?sc), 7, 15) AS ?limit) ct:AsOf ct:asOfDate ?today . FILTER (?today > ?clock) BIND (xsd:integer(REPLACE(STR(?today - ?clock), \"[^0-9]\", \"\")) AS ?days) FILTER (?days > ?limit) FILTER NOT EXISTS { ?r2 ct:reportOf $this ; ct:reportRecipient ct:RecipientRegulator ; ct:submittedOn ?s2 . FILTER (?s2 <= ?clock || xsd:integer(REPLACE(STR(?s2 - ?clock), \"[^0-9]\", \"\")) <= ?limit) } }",
+                "cypher_check": "see cypher/checks.cypher"
+              }
+            ]
+          }
+        },
+        "display": {
+          "x": 4660,
+          "y": 0,
+          "colour": "#DA7194"
+        }
+      },
+      "properties": {
+        "aeId": {
+          "type": "STRING",
+          "description": "The event's number within the subject, as shared by the EDC and the safety database.",
+          "aliases": [
+            "adverse event ID"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#aeId"
+        },
+        "awareOn": {
+          "type": "DATE",
+          "description": "Date the site became aware of the event. Starts the clock for reporting a serious event to the sponsor.",
+          "aliases": [
+            "aware on"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#awareOn"
+        },
+        "bodySystem": {
+          "type": "STRING",
+          "description": "Body system or organ class.",
+          "aliases": [
+            "body system"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#bodySystem"
+        },
+        "endedOn": {
+          "type": "DATE",
+          "description": "Resolution date, or date of death for a fatal event. Absent while the event is ongoing.",
+          "aliases": [
+            "ended on"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#endedOn"
+        },
+        "expected": {
+          "type": "BOOLEAN",
+          "description": "Whether the event is listed in the study's reference safety information (sponsor's assessment).",
+          "aliases": [
+            "expected"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#expected"
+        },
+        "preferredTerm": {
+          "type": "STRING",
+          "description": "The coded dictionary term.",
+          "aliases": [
+            "preferred term"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#preferredTerm"
+        },
+        "serious": {
+          "type": "BOOLEAN",
+          "description": "Whether the site recorded the event as serious.",
+          "aliases": [
+            "serious"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#serious",
+          "must_exist": true
+        },
+        "startedOn": {
+          "type": "DATE",
+          "description": "Onset date.",
+          "aliases": [
+            "started on"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#startedOn"
+        },
+        "toxicityGrade": {
+          "type": "INTEGER",
+          "description": "Grade 1 to 5 (e.g. CTCAE), where the study grades events.",
+          "aliases": [
+            "toxicity grade"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#toxicityGrade",
+          "extensions": {
+            "custom": {
+              "open_ct": {
+                "value_range": {
+                  "minInclusive": 1,
+                  "maxInclusive": 5
+                }
+              }
+            }
+          }
+        },
+        "verbatimTerm": {
+          "type": "STRING",
+          "description": "The event in the site's words.",
+          "aliases": [
+            "verbatim term"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#verbatimTerm",
+          "must_exist": true
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "adverse-event-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "adverse_event_key"
+        }
+      }
+    },
+    "ae-causality": {
+      "labels": {
+        "identifier": "AeCausality",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "The investigator's opinion on whether the study drug caused the event.",
+      "aliases": [
+        "Adverse event causality"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#AeCausality",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "safety",
+            "identity": "reference data: uri + code"
+          }
+        },
+        "display": {
+          "x": 4920,
+          "y": 0,
+          "colour": "#DA7194"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "ae-causality-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "ae_causality_code"
+        }
+      }
+    },
+    "ae-outcome": {
+      "labels": {
+        "identifier": "AeOutcome",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "How the event ended, or its state when last known.",
+      "aliases": [
+        "Adverse event outcome"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#AeOutcome",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "safety",
+            "identity": "reference data: uri + code"
+          }
+        },
+        "display": {
+          "x": 5180,
+          "y": 0,
+          "colour": "#DA7194"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "ae-outcome-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "ae_outcome_code"
+        }
+      }
+    },
+    "ae-severity": {
+      "labels": {
+        "identifier": "AeSeverity",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "Intensity of the event. Not the same as seriousness: a severe headache is usually not serious.",
+      "aliases": [
+        "Adverse event severity"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#AeSeverity",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "safety",
+            "identity": "reference data: uri + code"
+          }
+        },
+        "display": {
+          "x": 5440,
+          "y": 0,
+          "colour": "#DA7194"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "ae-severity-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "ae_severity_code"
+        }
+      }
+    },
+    "arm": {
+      "labels": {
+        "identifier": "Arm",
+        "implied": []
+      },
+      "description": "A planned treatment path a subject is assigned to, such as placebo or high dose.",
+      "reference": "https://w3id.org/open-ct/ontology#Arm",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on Arm",
+            "fhir_elements": [
+              "ResearchStudy.comparisonGroup"
+            ],
+            "odm_elements": [
+              "Arm (2.0)"
+            ],
+            "rules": [
+              {
+                "severity": "Warning",
+                "message": "Arm has no dosing regimen, so its doses can't be checked.",
+                "sparql": "SELECT DISTINCT $this WHERE { ?study ct:hasArm $this ; ct:hasArm ?other . ?reg ct:regimenForArm ?other . FILTER NOT EXISTS { ?r ct:regimenForArm $this } }",
+                "cypher_check": "see cypher/checks.cypher"
+              }
+            ]
+          }
+        },
+        "display": {
+          "x": 0,
+          "y": 0,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "name": {
+          "type": "STRING",
+          "description": "Display name.",
+          "aliases": [
+            "name"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#name"
+        },
+        "oid": {
+          "type": "STRING",
+          "description": "The object identifier from the source (ODM OID or FHIR id).",
+          "aliases": [
+            "OID"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#oid"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "arm-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "arm_key"
+        }
+      }
+    },
+    "audit-record": {
+      "labels": {
+        "identifier": "AuditRecord",
+        "implied": []
+      },
+      "description": "Who changed a value, when, how (insert, update, remove) and why.",
+      "aliases": [
+        "Audit record"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#AuditRecord",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "conduct",
+            "identity": "business key ['key'] declared on AuditRecord",
+            "fhir_elements": [
+              "Provenance"
+            ],
+            "odm_elements": [
+              "AuditRecord"
+            ],
+            "rules": [
+              {
+                "severity": "Warning",
+                "message": "Value was changed or removed with no reason for change.",
+                "sparql": "SELECT $this WHERE { $this ct:transactionType ?tx . FILTER (?tx IN (ct:TxUpdate, ct:TxRemove)) FILTER NOT EXISTS { $this ct:reasonForChange ?r . FILTER (STRLEN(?r) > 0) } }",
+                "cypher_check": "see cypher/checks.cypher"
+              }
+            ]
+          }
+        },
+        "display": {
+          "x": 2200,
+          "y": 0,
+          "colour": "#57C7A4"
+        }
+      },
+      "properties": {
+        "changedAt": {
+          "type": "ZONED DATETIME",
+          "description": "When the change was made.",
+          "aliases": [
+            "changed at"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#changedAt",
+          "must_exist": true
+        },
+        "changedBy": {
+          "type": "STRING",
+          "description": "The user who made the change.",
+          "aliases": [
+            "changed by"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#changedBy"
+        },
+        "reasonForChange": {
+          "type": "STRING",
+          "description": "Why the value was changed.",
+          "aliases": [
+            "reason for change"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#reasonForChange"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "audit-record-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "audit_record_key"
+        }
+      }
+    },
+    "code": {
+      "labels": {
+        "identifier": "Code",
+        "implied": []
+      },
+      "description": "A code from an external terminology (SNOMED CT, LOINC, MedDRA, CDISC CT).",
+      "reference": "https://w3id.org/open-ct/ontology#Code",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['codeSystem', 'codeValue'] declared on Code",
+            "fhir_elements": [
+              "Coding"
+            ]
+          }
+        },
+        "display": {
+          "x": 260,
+          "y": 0,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "codeSystem": {
+          "type": "STRING",
+          "description": "The terminology's URI, e.g. http://snomed.info/sct.",
+          "aliases": [
+            "code system"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#codeSystem"
+        },
+        "codeValue": {
+          "type": "STRING",
+          "description": "The code itself.",
+          "aliases": [
+            "code value"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#codeValue"
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "code-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "codeSystem",
+            "codeValue"
+          ],
+          "name": "code_key"
+        }
+      }
+    },
+    "code-list": {
+      "labels": {
+        "identifier": "CodeList",
+        "implied": []
+      },
+      "description": "The set of allowed coded values for an item.",
+      "aliases": [
+        "Code list"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#CodeList",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on CodeList",
+            "odm_elements": [
+              "CodeList"
+            ]
+          }
+        },
+        "display": {
+          "x": 520,
+          "y": 0,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "name": {
+          "type": "STRING",
+          "description": "Display name.",
+          "aliases": [
+            "name"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#name"
+        },
+        "oid": {
+          "type": "STRING",
+          "description": "The object identifier from the source (ODM OID or FHIR id).",
+          "aliases": [
+            "OID"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#oid"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "code-list-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "code_list_key"
+        }
+      }
+    },
+    "code-list-item": {
+      "labels": {
+        "identifier": "CodeListItem",
+        "implied": []
+      },
+      "description": "One allowed value in a code list, with its display text.",
+      "aliases": [
+        "Code list item"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#CodeListItem",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on CodeListItem",
+            "odm_elements": [
+              "CodeListItem / EnumeratedItem"
+            ]
+          }
+        },
+        "display": {
+          "x": 780,
+          "y": 0,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "codedValue": {
+          "type": "STRING",
+          "description": "The stored value, e.g. 'Y'.",
+          "aliases": [
+            "coded value"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#codedValue",
+          "must_exist": true
+        },
+        "decode": {
+          "type": "STRING",
+          "description": "The display text, e.g. 'Yes'.",
+          "aliases": [
+            "decode"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#decode"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "code-list-item-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "code_list_item_key"
+        }
+      }
+    },
+    "criterion-type": {
+      "labels": {
+        "identifier": "CriterionType",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "Inclusion or exclusion.",
+      "aliases": [
+        "Criterion type"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#CriterionType",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "reference data: uri + code"
+          }
+        },
+        "display": {
+          "x": 1040,
+          "y": 0,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "criterion-type-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "criterion_type_code"
+        }
+      }
+    },
+    "data-query": {
+      "labels": {
+        "identifier": "DataQuery",
+        "implied": []
+      },
+      "description": "A question raised about a collected value, which the site must answer before it is closed.",
+      "aliases": [
+        "Data query"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#DataQuery",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "conduct",
+            "identity": "business key ['key'] declared on DataQuery",
+            "rules": [
+              {
+                "severity": "Warning",
+                "message": "Query has been open for {?days} days (opened {?d}).",
+                "sparql": "SELECT $this ?days ?d WHERE { $this ct:queryStatus ct:QueryOpen ; ct:openedOn ?d . ct:AsOf ct:asOfDate ?today . FILTER (?today >= ?d) BIND (xsd:integer(REPLACE(STR(?today - ?d), \"[^0-9]\", \"\")) AS ?days) FILTER (?days > 30) }",
+                "cypher_check": "see cypher/checks.cypher"
+              }
+            ]
+          }
+        },
+        "display": {
+          "x": 2460,
+          "y": 0,
+          "colour": "#57C7A4"
+        }
+      },
+      "properties": {
+        "closedOn": {
+          "type": "DATE",
+          "description": "Date the query was closed.",
+          "aliases": [
+            "closed on"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#closedOn"
+        },
+        "openedOn": {
+          "type": "DATE",
+          "description": "Date the query was raised.",
+          "aliases": [
+            "opened on"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#openedOn",
+          "must_exist": true
+        },
+        "text": {
+          "type": "STRING",
+          "description": "Free-text description.",
+          "aliases": [
+            "text"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#text"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "data-query-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "data_query_key"
+        }
+      }
+    },
+    "data-type": {
+      "labels": {
+        "identifier": "DataType",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "The data type of an item value: text, integer, float, date, datetime or boolean.",
+      "aliases": [
+        "Data type"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#DataType",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "reference data: uri + code",
+            "odm_elements": [
+              "ItemDef/@DataType"
+            ]
+          }
+        },
+        "display": {
+          "x": 0,
+          "y": 140,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "data-type-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "data_type_code"
+        }
+      }
+    },
+    "deviation-category": {
+      "labels": {
+        "identifier": "DeviationCategory",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "The kind of protocol deviation.",
+      "aliases": [
+        "Deviation category"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#DeviationCategory",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "conduct",
+            "identity": "reference data: uri + code"
+          }
+        },
+        "display": {
+          "x": 2720,
+          "y": 0,
+          "colour": "#57C7A4"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "deviation-category-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "deviation_category_code"
+        }
+      }
+    },
+    "deviation-class": {
+      "labels": {
+        "identifier": "DeviationClass",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "Whether a deviation is important: it may affect the subject's rights, safety or the key trial data (ICH E3).",
+      "aliases": [
+        "Deviation class"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#DeviationClass",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "conduct",
+            "identity": "reference data: uri + code"
+          }
+        },
+        "display": {
+          "x": 2980,
+          "y": 0,
+          "colour": "#57C7A4"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "deviation-class-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "deviation_class_code"
+        }
+      }
+    },
+    "dose-administration": {
+      "labels": {
+        "identifier": "DoseAdministration",
+        "implied": []
+      },
+      "description": "Study drug given to (or recorded as not given to) a subject on a date or over a period at one constant dose.",
+      "aliases": [
+        "Dose administration"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#DoseAdministration",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "dosing",
+            "identity": "business key ['key'] declared on DoseAdministration",
+            "fhir_elements": [
+              "MedicationAdministration"
+            ],
+            "rules": [
+              {
+                "severity": "Violation",
+                "message": "Dose given on {?d}, before any signed consent.",
+                "sparql": "SELECT $this ?d WHERE { $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:doseStartOn ?d . FILTER NOT EXISTS { ?c ct:consentOf ?s ; ct:signedOn ?sd . FILTER (?sd <= ?d) } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Dose given to a subject who has no assigned arm.",
+                "sparql": "SELECT $this WHERE { $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s . FILTER NOT EXISTS { ?s ct:assignedArm ?a } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Product {?p} is not in the regimen of the subject's arm.",
+                "sparql": "SELECT DISTINCT $this ?p WHERE { $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d . ?s ct:assignedArm ?arm . ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d) FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) } FILTER NOT EXISTS { ?rb ct:regimenForArm ?arm ; ct:regimenInVersion ?pv ; ct:regimenProduct ?p } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Product {?p} is not in the regimen of the subject's arm and no study-drug deviation is linked to the dose.",
+                "sparql": "SELECT DISTINCT $this ?p WHERE { $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d . ?s ct:assignedArm ?arm . ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d) FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) } FILTER NOT EXISTS { ?rb ct:regimenForArm ?arm ; ct:regimenInVersion ?pv ; ct:regimenProduct ?p } FILTER NOT EXISTS { ?dev ct:relatedDose $this ; ct:deviationCategory ct:DevStudyDrug } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Dose of {?amt} {?u} is higher than the planned {?plan}.",
+                "sparql": "SELECT DISTINCT $this ?amt ?plan ?u WHERE { $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d ; ct:doseAmount ?amt ; ct:doseUnit ?u . ?s ct:assignedArm ?arm . ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d) FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) } ?reg ct:regimenProduct ?p ; ct:plannedDose ?plan ; ct:doseUnit ?ru . FILTER (?u = ?ru && ?amt > ?plan) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "Dose of {?amt} {?u} is lower than the planned {?plan}, with no dose-reducing adverse event or study-drug deviation.",
+                "sparql": "SELECT DISTINCT $this ?amt ?plan ?u WHERE { $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d ; ct:doseAmount ?amt ; ct:doseUnit ?u . ?s ct:assignedArm ?arm . ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d) FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) } ?reg ct:regimenProduct ?p ; ct:plannedDose ?plan ; ct:doseUnit ?ru . FILTER (?u = ?ru && ?amt < ?plan) FILTER NOT EXISTS { ?ae ct:experiencedBy ?s ; ct:actionTaken ct:ActReduced ; ct:startedOn ?as . FILTER (?as <= ?d) } FILTER NOT EXISTS { ?dev ct:relatedDose $this ; ct:deviationCategory ct:DevStudyDrug } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "Dose is recorded in {?u} but the regimen uses {?ru}, so the amount can't be checked.",
+                "sparql": "SELECT DISTINCT $this ?u ?ru WHERE { $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d ; ct:doseAmount ?amt ; ct:doseUnit ?u . ?s ct:assignedArm ?arm . ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d) FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) } ?reg ct:regimenProduct ?p ; ct:plannedDose ?plan ; ct:doseUnit ?ru . FILTER (?u != ?ru) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Dose ended on {?e}, before it started on {?d}.",
+                "sparql": "SELECT $this ?d ?e WHERE { $this ct:doseStartOn ?d ; ct:doseEndOn ?e . FILTER (?e < ?d) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "Dose period starting {?d} overlaps another period of the same product for this subject.",
+                "sparql": "SELECT DISTINCT $this ?d WHERE { $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d ; ct:key ?k . ?b ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d2 ; ct:key ?k2 . FILTER (?k2 < ?k) FILTER NOT EXISTS { $this ct:doseEndOn ?e . FILTER (?e < ?d2) } FILTER NOT EXISTS { ?b ct:doseEndOn ?e2 . FILTER (?e2 < ?d) } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "Dose due on {?d} was not given and no reason is recorded.",
+                "sparql": "SELECT $this ?d WHERE { $this ct:doseStatus ct:DoseNotGiven ; ct:doseStartOn ?d . FILTER NOT EXISTS { $this ct:doseReason ?r . FILTER (STRLEN(?r) > 0) } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Dosing ran to {?e}, after the subject withdrew on {?w}.",
+                "sparql": "SELECT DISTINCT $this ?e ?w WHERE { $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:doseStartOn ?d . ?s ct:withdrawnOn ?w . OPTIONAL { $this ct:doseEndOn ?end } BIND (IF(BOUND(?end), ?end, ?d) AS ?e) FILTER (?e > ?w) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Dosing ran to {?e}, after the subject's fatal event ended on {?x}.",
+                "sparql": "SELECT DISTINCT $this ?e ?x WHERE { $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:doseStartOn ?d . ?a ct:experiencedBy ?s ; ct:aeOutcome ct:OutFatal ; ct:endedOn ?x . OPTIONAL { $this ct:doseEndOn ?end } BIND (IF(BOUND(?end), ?end, ?d) AS ?e) FILTER (?e > ?x) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Dosing started on {?d}, after an adverse event that ended on {?x} with study drug withdrawn.",
+                "sparql": "SELECT DISTINCT $this ?d ?x WHERE { $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:doseStartOn ?d . ?a ct:experiencedBy ?s ; ct:actionTaken ct:ActWithdrawn ; ct:endedOn ?x . FILTER (?d > ?x) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Dosing from the kit ran to {?e}; it expired on {?x}.",
+                "sparql": "SELECT DISTINCT $this ?e ?x WHERE { $this ct:doseStatus ct:DoseGiven ; ct:fromKit ?k ; ct:doseStartOn ?d . ?k ct:expiresOn ?x . OPTIONAL { $this ct:doseEndOn ?end } BIND (IF(BOUND(?end), ?end, ?d) AS ?e) FILTER (?e > ?x) }",
+                "cypher_check": "see cypher/checks.cypher"
+              }
+            ]
+          }
+        },
+        "display": {
+          "x": 7120,
+          "y": 0,
+          "colour": "#F79767"
+        }
+      },
+      "properties": {
+        "doseAmount": {
+          "type": "FLOAT",
+          "description": "Dose given per administration.",
+          "aliases": [
+            "dose amount"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#doseAmount"
+        },
+        "doseEndOn": {
+          "type": "DATE",
+          "description": "Last day at this dose. Absent while dosing continues.",
+          "aliases": [
+            "dose end"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#doseEndOn"
+        },
+        "doseId": {
+          "type": "STRING",
+          "description": "The dose record's number within the subject.",
+          "aliases": [
+            "dose ID"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#doseId"
+        },
+        "doseReason": {
+          "type": "STRING",
+          "description": "Why the dose was changed or not given.",
+          "aliases": [
+            "dose reason"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#doseReason"
+        },
+        "doseStartOn": {
+          "type": "DATE",
+          "description": "First day at this dose (or the day it was due).",
+          "aliases": [
+            "dose start"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#doseStartOn",
+          "must_exist": true
+        },
+        "doseUnit": {
+          "type": "STRING",
+          "description": "Unit of the planned or given dose, e.g. mg.",
+          "aliases": [
+            "dose unit"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#doseUnit"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "dose-administration-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "dose_administration_key"
+        }
+      }
+    },
+    "dose-status": {
+      "labels": {
+        "identifier": "DoseStatus",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "Whether the dose was given.",
+      "aliases": [
+        "Dose status"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#DoseStatus",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "dosing",
+            "identity": "reference data: uri + code",
+            "fhir_elements": [
+              "MedicationAdministration.status"
+            ]
+          }
+        },
+        "display": {
+          "x": 7380,
+          "y": 0,
+          "colour": "#F79767"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "dose-status-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "dose_status_code"
+        }
+      }
+    },
+    "dosing-regimen": {
+      "labels": {
+        "identifier": "DosingRegimen",
+        "implied": []
+      },
+      "description": "What an arm should be given under one protocol version: product, dose, units per day and the accepted compliance range.",
+      "aliases": [
+        "Dosing regimen"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#DosingRegimen",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "dosing",
+            "identity": "business key ['key'] declared on DosingRegimen",
+            "fhir_elements": [
+              "MedicationRequest / ActivityDefinition.dosage"
+            ]
+          }
+        },
+        "display": {
+          "x": 7640,
+          "y": 0,
+          "colour": "#F79767"
+        }
+      },
+      "properties": {
+        "doseUnit": {
+          "type": "STRING",
+          "description": "Unit of the planned or given dose, e.g. mg.",
+          "aliases": [
+            "dose unit"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#doseUnit"
+        },
+        "maxCompliancePercent": {
+          "type": "INTEGER",
+          "description": "Highest acceptable compliance in the protocol.",
+          "aliases": [
+            "maximum compliance (%)"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#maxCompliancePercent"
+        },
+        "minCompliancePercent": {
+          "type": "INTEGER",
+          "description": "Lowest acceptable compliance in the protocol.",
+          "aliases": [
+            "minimum compliance (%)"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#minCompliancePercent"
+        },
+        "plannedDose": {
+          "type": "FLOAT",
+          "description": "Dose per administration (0 for placebo).",
+          "aliases": [
+            "planned dose"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#plannedDose",
+          "must_exist": true
+        },
+        "unitsPerDay": {
+          "type": "INTEGER",
+          "description": "Capsules, tablets or other countable units a subject should use each day. Used to compute compliance.",
+          "aliases": [
+            "units per day"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#unitsPerDay",
+          "extensions": {
+            "custom": {
+              "open_ct": {
+                "value_range": {
+                  "minInclusive": 1
+                }
+              }
+            }
+          }
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "dosing-regimen-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "dosing_regimen_key"
+        }
+      }
+    },
+    "drug-kit": {
+      "labels": {
+        "identifier": "DrugKit",
+        "implied": []
+      },
+      "description": "One numbered container of study drug held at a site.",
+      "aliases": [
+        "Drug kit"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#DrugKit",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "dosing",
+            "identity": "business key ['key'] declared on DrugKit",
+            "fhir_elements": [
+              "Medication (batch)"
+            ],
+            "rules": [
+              {
+                "severity": "Violation",
+                "message": "Kit was dispensed on {?d} but expired on {?x}.",
+                "sparql": "SELECT $this ?d ?x WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d . $this ct:expiresOn ?x . FILTER (?d > ?x) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Kit was dispensed on {?d} while in quarantine since {?q}.",
+                "sparql": "SELECT $this ?d ?q WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d . $this ct:quarantinedOn ?q . FILTER (?d >= ?q) FILTER NOT EXISTS { $this ct:releasedOn ?rel . FILTER (?rel <= ?d) } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Kit was dispensed to more than one subject.",
+                "sparql": "SELECT DISTINCT $this WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:accountabilitySubject ?s1 . ?r2 ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:accountabilitySubject ?s2 . FILTER (?s1 != ?s2) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Kit is held at {?h} but was dispensed to a subject enrolled at {?e}.",
+                "sparql": "SELECT DISTINCT $this ?h ?e WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:accountabilitySubject ?s . $this ct:heldAt ?h . ?s ct:enrolledAt ?e . FILTER (?h != ?e) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Kit was dispensed on {?d} with no receipt at the site by then.",
+                "sparql": "SELECT $this ?d WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d . FILTER NOT EXISTS { ?x ct:recordOfKit $this ; ct:accountabilityType ct:AcctReceived ; ct:recordedOn ?rd . FILTER (?rd <= ?d) } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Kit was dispensed on {?d} to a subject whose arm does not get its product.",
+                "sparql": "SELECT DISTINCT $this ?d WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:accountabilitySubject ?s . $this ct:kitProduct ?p . ?s ct:assignedArm ?arm . ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d) FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) } FILTER NOT EXISTS { ?rb ct:regimenForArm ?arm ; ct:regimenInVersion ?pv ; ct:regimenProduct ?p } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Subject returned {?ur} units of a kit that had {?ud} dispensed.",
+                "sparql": "SELECT DISTINCT $this ?ud ?ur WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:units ?ud . ?x ct:recordOfKit $this ; ct:accountabilityType ct:AcctReturned ; ct:units ?ur . FILTER (?ur > ?ud) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "Kit dispensed on {?d} was never returned or recorded as lost, and the subject has left the study.",
+                "sparql": "SELECT DISTINCT $this ?d WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:accountabilitySubject ?s . ?s ct:subjectStatus ?st . FILTER (?st IN (ct:SubjectCompleted, ct:SubjectWithdrawn)) FILTER NOT EXISTS { ?x ct:recordOfKit $this ; ct:accountabilityType ?t ; ct:accountabilitySubject ?s . FILTER (?t IN (ct:AcctReturned, ct:AcctLost)) } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "{?due} units were due; the number used is outside {?lo}% to {?hi}%.",
+                "sparql": "SELECT DISTINCT $this ?due ?lo ?hi WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:units ?ud ; ct:accountabilitySubject ?s . ?x ct:recordOfKit $this ; ct:accountabilityType ct:AcctReturned ; ct:recordedOn ?rd ; ct:units ?ur ; ct:accountabilitySubject ?s . FILTER (?rd > ?d && ?ur <= ?ud) ?s ct:assignedArm ?arm . ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d) FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) } ?reg ct:unitsPerDay ?upd ; ct:minCompliancePercent ?lo ; ct:maxCompliancePercent ?hi ; ct:regimenProduct ?p . $this ct:kitProduct ?p . BIND (xsd:integer(REPLACE(STR(?rd - ?d), \"[^0-9]\", \"\")) AS ?days) BIND (100 * (?ud - ?ur) AS ?used) BIND (?days * ?upd AS ?due) FILTER (?used < ?lo * ?due || ?used > ?hi * ?due) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "Compliance is outside {?lo}% to {?hi}% and no study-drug deviation is linked to the kit.",
+                "sparql": "SELECT DISTINCT $this ?lo ?hi WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:units ?ud ; ct:accountabilitySubject ?s . ?x ct:recordOfKit $this ; ct:accountabilityType ct:AcctReturned ; ct:recordedOn ?rd ; ct:units ?ur ; ct:accountabilitySubject ?s . FILTER (?rd > ?d && ?ur <= ?ud) ?s ct:assignedArm ?arm . ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d) FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) } ?reg ct:unitsPerDay ?upd ; ct:minCompliancePercent ?lo ; ct:maxCompliancePercent ?hi ; ct:regimenProduct ?p . $this ct:kitProduct ?p . BIND (xsd:integer(REPLACE(STR(?rd - ?d), \"[^0-9]\", \"\")) AS ?days) BIND (100 * (?ud - ?ur) AS ?used) BIND (?days * ?upd AS ?due) FILTER (?used < ?lo * ?due || ?used > ?hi * ?due) FILTER NOT EXISTS { ?dev ct:relatedKit $this ; ct:deviationCategory ct:DevStudyDrug } }",
+                "cypher_check": "see cypher/checks.cypher"
+              }
+            ]
+          }
+        },
+        "display": {
+          "x": 6600,
+          "y": 140,
+          "colour": "#F79767"
+        }
+      },
+      "properties": {
+        "expiresOn": {
+          "type": "DATE",
+          "description": "Last day the kit may be used.",
+          "aliases": [
+            "expires on"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#expiresOn"
+        },
+        "kitNumber": {
+          "type": "STRING",
+          "description": "The number printed on the kit.",
+          "aliases": [
+            "kit number"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#kitNumber",
+          "must_exist": true
+        },
+        "lotNumber": {
+          "type": "STRING",
+          "description": "Manufacturing lot.",
+          "aliases": [
+            "lot number"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#lotNumber"
+        },
+        "quarantinedOn": {
+          "type": "DATE",
+          "description": "Date the kit was set aside, e.g. after a temperature excursion.",
+          "aliases": [
+            "quarantined on"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#quarantinedOn"
+        },
+        "releasedOn": {
+          "type": "DATE",
+          "description": "Date a quarantined kit was cleared for use.",
+          "aliases": [
+            "released on"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#releasedOn"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "drug-kit-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "drug_kit_key"
+        }
+      }
+    },
+    "eligibility-criterion": {
+      "labels": {
+        "identifier": "EligibilityCriterion",
+        "implied": []
+      },
+      "description": "An inclusion or exclusion criterion a subject must meet to enroll.",
+      "aliases": [
+        "Eligibility criterion"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#EligibilityCriterion",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on EligibilityCriterion",
+            "fhir_elements": [
+              "ResearchStudy.recruitment.eligibility"
+            ]
+          }
+        },
+        "display": {
+          "x": 260,
+          "y": 140,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "text": {
+          "type": "STRING",
+          "description": "Free-text description.",
+          "aliases": [
+            "text"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#text"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "eligibility-criterion-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "eligibility_criterion_key"
+        }
+      }
+    },
+    "epoch": {
+      "labels": {
+        "identifier": "Epoch",
+        "implied": []
+      },
+      "description": "A phase of the study's timeline, such as screening, treatment or follow-up.",
+      "reference": "https://w3id.org/open-ct/ontology#Epoch",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on Epoch",
+            "odm_elements": [
+              "Epoch (2.0)"
+            ]
+          }
+        },
+        "display": {
+          "x": 520,
+          "y": 140,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "name": {
+          "type": "STRING",
+          "description": "Display name.",
+          "aliases": [
+            "name"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#name"
+        },
+        "oid": {
+          "type": "STRING",
+          "description": "The object identifier from the source (ODM OID or FHIR id).",
+          "aliases": [
+            "OID"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#oid"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "epoch-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "epoch_key"
+        }
+      }
+    },
+    "epoch-type": {
+      "labels": {
+        "identifier": "EpochType",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "The kind of epoch: screening, run-in, treatment or follow-up.",
+      "aliases": [
+        "Epoch type"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#EpochType",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "reference data: uri + code"
+          }
+        },
+        "display": {
+          "x": 780,
+          "y": 140,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "epoch-type-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "epoch_type_code"
+        }
+      }
+    },
+    "form-definition": {
+      "labels": {
+        "identifier": "FormDefinition",
+        "implied": []
+      },
+      "description": "A case report form: a named set of item groups collected together.",
+      "aliases": [
+        "Form definition"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#FormDefinition",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on FormDefinition",
+            "fhir_elements": [
+              "Questionnaire"
+            ],
+            "odm_elements": [
+              "FormDef"
+            ],
+            "rules": [
+              {
+                "severity": "Violation",
+                "message": "Form has no item groups with items, so nothing can be collected on it.",
+                "sparql": "SELECT $this WHERE { $this a ct:FormDefinition . FILTER NOT EXISTS { $this ct:hasItemGroup/ct:hasItemRef ?r } }",
+                "cypher_check": "see cypher/checks.cypher"
+              }
+            ]
+          }
+        },
+        "display": {
+          "x": 1040,
+          "y": 140,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "name": {
+          "type": "STRING",
+          "description": "Display name.",
+          "aliases": [
+            "name"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#name"
+        },
+        "oid": {
+          "type": "STRING",
+          "description": "The object identifier from the source (ODM OID or FHIR id).",
+          "aliases": [
+            "OID"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#oid"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "form-definition-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "form_definition_key"
+        }
+      }
+    },
+    "form-instance": {
+      "labels": {
+        "identifier": "FormInstance",
+        "implied": []
+      },
+      "description": "A form completed for a subject at a visit.",
+      "aliases": [
+        "Form instance"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#FormInstance",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "conduct",
+            "identity": "business key ['key'] declared on FormInstance",
+            "fhir_elements": [
+              "QuestionnaireResponse"
+            ],
+            "odm_elements": [
+              "FormData"
+            ],
+            "rules": [
+              {
+                "severity": "Violation",
+                "message": "Mandatory item {?ioid} has no value.",
+                "sparql": "SELECT $this ?ioid WHERE { $this ct:instanceOf ?f . ?f ct:hasItemGroup/ct:hasItemRef ?r . ?r ct:mandatory true ; ct:refersTo ?i . ?i ct:oid ?ioid . FILTER NOT EXISTS { $this ct:hasItemValue ?iv . ?iv ct:valueFor ?i ; ct:value ?val . FILTER (STRLEN(?val) > 0) } }",
+                "cypher_check": "see cypher/checks.cypher"
+              }
+            ]
+          }
+        },
+        "display": {
+          "x": 3240,
+          "y": 0,
+          "colour": "#57C7A4"
+        }
+      },
+      "properties": {
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "form-instance-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "form_instance_key"
+        }
+      }
+    },
+    "informed-consent": {
+      "labels": {
+        "identifier": "InformedConsent",
+        "implied": []
+      },
+      "description": "A subject's signed consent to a specific protocol version.",
+      "aliases": [
+        "Informed consent"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#InformedConsent",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "conduct",
+            "identity": "business key ['key'] declared on InformedConsent",
+            "fhir_elements": [
+              "Consent / ResearchSubject.consent"
+            ]
+          }
+        },
+        "display": {
+          "x": 2200,
+          "y": 140,
+          "colour": "#57C7A4"
+        }
+      },
+      "properties": {
+        "signedOn": {
+          "type": "DATE",
+          "description": "Date the consent was signed.",
+          "aliases": [
+            "signed on"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#signedOn",
+          "must_exist": true
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "informed-consent-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "informed_consent_key"
+        }
+      }
+    },
+    "investigational-product": {
+      "labels": {
+        "identifier": "InvestigationalProduct",
+        "implied": []
+      },
+      "description": "A study drug, comparator or placebo used in the study.",
+      "aliases": [
+        "Investigational product"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#InvestigationalProduct",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "dosing",
+            "identity": "business key ['key'] declared on InvestigationalProduct",
+            "fhir_elements": [
+              "Medication"
+            ]
+          }
+        },
+        "display": {
+          "x": 6860,
+          "y": 140,
+          "colour": "#F79767"
+        }
+      },
+      "properties": {
+        "name": {
+          "type": "STRING",
+          "description": "Display name.",
+          "aliases": [
+            "name"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#name"
+        },
+        "productCode": {
+          "type": "STRING",
+          "description": "The product's code within the study.",
+          "aliases": [
+            "product code"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#productCode",
+          "must_exist": true
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "investigational-product-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "investigational_product_key"
+        }
+      }
+    },
+    "investigator": {
+      "labels": {
+        "identifier": "Investigator",
+        "implied": []
+      },
+      "description": "A clinician responsible for conducting the study at a site.",
+      "reference": "https://w3id.org/open-ct/ontology#Investigator",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['investigatorId'] declared on Investigator",
+            "fhir_elements": [
+              "Practitioner"
+            ],
+            "odm_elements": [
+              "AdminData/User (UserType=Investigator)"
+            ]
+          }
+        },
+        "display": {
+          "x": 0,
+          "y": 280,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "investigatorId": {
+          "type": "STRING",
+          "description": "The investigator's identifier.",
+          "aliases": [
+            "investigator ID"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#investigatorId"
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name.",
+          "aliases": [
+            "name"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#name"
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "investigator-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "investigatorId"
+          ],
+          "name": "investigator_key"
+        }
+      }
+    },
+    "item-definition": {
+      "labels": {
+        "identifier": "ItemDefinition",
+        "implied": []
+      },
+      "description": "A single data point: its question, data type, unit, allowed codes and allowed range.",
+      "aliases": [
+        "Item definition"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#ItemDefinition",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on ItemDefinition",
+            "fhir_elements": [
+              "Questionnaire.item"
+            ],
+            "odm_elements": [
+              "ItemDef"
+            ]
+          }
+        },
+        "display": {
+          "x": 260,
+          "y": 280,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "name": {
+          "type": "STRING",
+          "description": "Display name.",
+          "aliases": [
+            "name"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#name"
+        },
+        "oid": {
+          "type": "STRING",
+          "description": "The object identifier from the source (ODM OID or FHIR id).",
+          "aliases": [
+            "OID"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#oid",
+          "must_exist": true
+        },
+        "question": {
+          "type": "STRING",
+          "description": "The question text shown to the site.",
+          "aliases": [
+            "question"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#question"
+        },
+        "rangeHigh": {
+          "type": "FLOAT",
+          "description": "Highest plausible numeric value.",
+          "aliases": [
+            "range high"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#rangeHigh"
+        },
+        "rangeLow": {
+          "type": "FLOAT",
+          "description": "Lowest plausible numeric value.",
+          "aliases": [
+            "range low"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#rangeLow"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "item-definition-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "item_definition_key"
+        }
+      }
+    },
+    "item-group-definition": {
+      "labels": {
+        "identifier": "ItemGroupDefinition",
+        "implied": []
+      },
+      "description": "A group of items collected together, possibly repeating (e.g. one row per medication).",
+      "aliases": [
+        "Item group definition"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#ItemGroupDefinition",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on ItemGroupDefinition",
+            "odm_elements": [
+              "ItemGroupDef"
+            ]
+          }
+        },
+        "display": {
+          "x": 520,
+          "y": 280,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "name": {
+          "type": "STRING",
+          "description": "Display name.",
+          "aliases": [
+            "name"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#name"
+        },
+        "oid": {
+          "type": "STRING",
+          "description": "The object identifier from the source (ODM OID or FHIR id).",
+          "aliases": [
+            "OID"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#oid"
+        },
+        "repeating": {
+          "type": "BOOLEAN",
+          "description": "True if the visit or item group can occur more than once.",
+          "aliases": [
+            "repeating"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#repeating"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "item-group-definition-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "item_group_definition_key"
+        }
+      }
+    },
+    "item-ref": {
+      "labels": {
+        "identifier": "ItemRef",
+        "implied": []
+      },
+      "description": "The use of an item inside an item group, with its order and whether it is mandatory.",
+      "aliases": [
+        "Item reference"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#ItemRef",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on ItemRef",
+            "odm_elements": [
+              "ItemRef"
+            ]
+          }
+        },
+        "display": {
+          "x": 780,
+          "y": 280,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "mandatory": {
+          "type": "BOOLEAN",
+          "description": "True if the item must have a value whenever its group is collected.",
+          "aliases": [
+            "mandatory"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#mandatory"
+        },
+        "orderNumber": {
+          "type": "INTEGER",
+          "description": "Display order.",
+          "aliases": [
+            "order number"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#orderNumber"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "item-ref-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "item_ref_key"
+        }
+      }
+    },
+    "item-value": {
+      "labels": {
+        "identifier": "ItemValue",
+        "implied": []
+      },
+      "description": "One collected data point on a form instance.",
+      "aliases": [
+        "Item value"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#ItemValue",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "conduct",
+            "identity": "business key ['key'] declared on ItemValue",
+            "fhir_elements": [
+              "Observation / QuestionnaireResponse.item"
+            ],
+            "odm_elements": [
+              "ItemGroupData/ItemData"
+            ],
+            "rules": [
+              {
+                "severity": "Violation",
+                "message": "Value '{?val}' is not an allowed code.",
+                "sparql": "SELECT $this ?val WHERE { $this ct:valueFor ?i ; ct:value ?val . FILTER (STRLEN(?val) > 0) ?i ct:usesCodeList ?cl . FILTER NOT EXISTS { ?cl ct:hasCodeListItem ?ci . ?ci ct:codedValue ?cv . FILTER (STR(?cv) = STR(?val)) } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "Value {?val} is outside the plausible range for this item.",
+                "sparql": "SELECT $this ?val WHERE { $this ct:valueFor ?i ; ct:value ?val . ?i ct:dataType ?dt . FILTER (?dt IN (ct:TypeInteger, ct:TypeFloat)) OPTIONAL { ?i ct:rangeLow ?lo } OPTIONAL { ?i ct:rangeHigh ?hi } BIND (xsd:decimal(?val) AS ?n) FILTER (BOUND(?n) && ((BOUND(?lo) && ?n < ?lo) || (BOUND(?hi) && ?n > ?hi))) }",
+                "cypher_check": "see cypher/checks.cypher"
+              }
+            ]
+          }
+        },
+        "display": {
+          "x": 2460,
+          "y": 140,
+          "colour": "#57C7A4"
+        }
+      },
+      "properties": {
+        "value": {
+          "type": "STRING",
+          "description": "The collected value as text.",
+          "aliases": [
+            "value"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#value"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "item-value-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "item_value_key"
+        }
+      }
+    },
+    "measurement-unit": {
+      "labels": {
+        "identifier": "MeasurementUnit",
+        "implied": []
+      },
+      "description": "A unit of measure for numeric items, e.g. kg or mmHg.",
+      "aliases": [
+        "Measurement unit"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#MeasurementUnit",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on MeasurementUnit",
+            "odm_elements": [
+              "MeasurementUnit"
+            ]
+          }
+        },
+        "display": {
+          "x": 1040,
+          "y": 280,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "oid": {
+          "type": "STRING",
+          "description": "The object identifier from the source (ODM OID or FHIR id).",
+          "aliases": [
+            "OID"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#oid"
+        },
+        "symbol": {
+          "type": "STRING",
+          "description": "The unit symbol, e.g. 'kg'.",
+          "aliases": [
+            "symbol"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#symbol"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "measurement-unit-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "measurement_unit_key"
+        }
+      }
+    },
+    "objective": {
+      "labels": {
+        "identifier": "Objective",
+        "implied": []
+      },
+      "description": "A question the study is designed to answer, primary or secondary.",
+      "reference": "https://w3id.org/open-ct/ontology#Objective",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on Objective",
+            "fhir_elements": [
+              "ResearchStudy.objective"
+            ]
+          }
+        },
+        "display": {
+          "x": 0,
+          "y": 420,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "text": {
+          "type": "STRING",
+          "description": "Free-text description.",
+          "aliases": [
+            "text"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#text"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "objective-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "objective_key"
+        }
+      }
+    },
+    "objective-type": {
+      "labels": {
+        "identifier": "ObjectiveType",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "Primary, secondary or exploratory.",
+      "aliases": [
+        "Objective type"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#ObjectiveType",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "reference data: uri + code"
+          }
+        },
+        "display": {
+          "x": 260,
+          "y": 420,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "objective-type-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "objective_type_code"
+        }
+      }
+    },
+    "organization": {
+      "labels": {
+        "identifier": "Organization",
+        "implied": []
+      },
+      "description": "A company or institution that takes part in a study.",
+      "reference": "https://w3id.org/open-ct/ontology#Organization",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on Organization",
+            "fhir_elements": [
+              "Organization"
+            ]
+          }
+        },
+        "display": {
+          "x": 520,
+          "y": 420,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "organization-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "organization_key"
+        }
+      }
+    },
+    "planned-activity": {
+      "labels": {
+        "identifier": "PlannedActivity",
+        "implied": []
+      },
+      "description": "Something done to or collected from a subject: a lab draw, a vital sign, a questionnaire, dosing.",
+      "aliases": [
+        "Planned activity"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#PlannedActivity",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on PlannedActivity",
+            "fhir_elements": [
+              "ActivityDefinition (StudyActivitySoa) or activity PlanDefinition"
+            ],
+            "rules": [
+              {
+                "severity": "Warning",
+                "message": "Activity is defined but not scheduled at any visit.",
+                "sparql": "SELECT $this WHERE { $this a ct:PlannedActivity . FILTER NOT EXISTS { ?sa ct:ofActivity $this } }",
+                "cypher_check": "see cypher/checks.cypher"
+              }
+            ]
+          }
+        },
+        "display": {
+          "x": 780,
+          "y": 420,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "name": {
+          "type": "STRING",
+          "description": "Display name.",
+          "aliases": [
+            "name"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#name"
+        },
+        "oid": {
+          "type": "STRING",
+          "description": "The object identifier from the source (ODM OID or FHIR id).",
+          "aliases": [
+            "OID"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#oid"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "planned-activity-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "planned_activity_key"
+        }
+      }
+    },
+    "planned-visit": {
+      "labels": {
+        "identifier": "PlannedVisit",
+        "implied": []
+      },
+      "description": "A visit in the schedule of activities: when it should happen and what is done there.",
+      "aliases": [
+        "Planned visit"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#PlannedVisit",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on PlannedVisit",
+            "fhir_elements": [
+              "PlanDefinition (StudyVisitSoa), referenced from the protocol's action.definition"
+            ],
+            "odm_elements": [
+              "StudyEventDef"
+            ],
+            "rules": [
+              {
+                "severity": "Warning",
+                "message": "Scheduled visit {?oid} has no timing constraint, so its window can't be checked.",
+                "sparql": "SELECT $this ?oid WHERE { $this ct:visitType ct:VisitScheduled ; ct:oid ?oid . FILTER NOT EXISTS { $this ct:isAnchor true } FILTER NOT EXISTS { ?t ct:constrains $this } }",
+                "cypher_check": "see cypher/checks.cypher"
+              }
+            ]
+          }
+        },
+        "display": {
+          "x": 1040,
+          "y": 420,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "isAnchor": {
+          "type": "BOOLEAN",
+          "description": "True for the index visit that defines study day 0 (FHIR action id 'Index-Activity-Event').",
+          "aliases": [
+            "is anchor"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#isAnchor"
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name.",
+          "aliases": [
+            "name"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#name"
+        },
+        "oid": {
+          "type": "STRING",
+          "description": "The object identifier from the source (ODM OID or FHIR id).",
+          "aliases": [
+            "OID"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#oid",
+          "must_exist": true
+        },
+        "orderNumber": {
+          "type": "INTEGER",
+          "description": "Display order.",
+          "aliases": [
+            "order number"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#orderNumber"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "planned-visit-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "planned_visit_key"
+        }
+      }
+    },
+    "protocol-deviation": {
+      "labels": {
+        "identifier": "ProtocolDeviation",
+        "implied": []
+      },
+      "description": "A recorded departure from the protocol, such as a visit outside its window or a missed visit.",
+      "aliases": [
+        "Protocol deviation"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#ProtocolDeviation",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "conduct",
+            "identity": "business key ['key'] declared on ProtocolDeviation",
+            "rules": [
+              {
+                "severity": "Warning",
+                "message": "Deviation has not been classified as important or not important.",
+                "sparql": "SELECT $this WHERE { $this a ct:ProtocolDeviation . FILTER NOT EXISTS { $this ct:deviationClass ?c } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Deviation was reported on {?r}, before it happened on {?o}.",
+                "sparql": "SELECT $this ?r ?o WHERE { $this ct:reportedOn ?r ; ct:occurredOn ?o . FILTER (?r < ?o) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "Important deviation has been unresolved for {?days} days (reported {?r}).",
+                "sparql": "SELECT $this ?days ?r WHERE { $this ct:deviationClass ct:DevImportant ; ct:reportedOn ?r . FILTER NOT EXISTS { $this ct:resolvedOn ?x } ct:AsOf ct:asOfDate ?today . FILTER (?today >= ?r) BIND (xsd:integer(REPLACE(STR(?today - ?r), \"[^0-9]\", \"\")) AS ?days) FILTER (?days > 30) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "Visit fell on day {?d}, inside its window {?e}..{?l}, so this window deviation looks wrong.",
+                "sparql": "SELECT $this ?d ?e ?l WHERE { $this ct:deviationCategory ct:DevVisitWindow ; ct:relatedVisit ?o . ?o ct:studyDay ?d ; ct:occurrenceOf ?v . ?t ct:constrains ?v ; ct:relativeTo/ct:isAnchor true ; ct:earliestOffsetDays ?e ; ct:latestOffsetDays ?l . FILTER (?d >= ?e && ?d <= ?l) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "Visit {?oid} was completed, so this missed-visit deviation looks wrong.",
+                "sparql": "SELECT DISTINCT $this ?oid WHERE { $this ct:deviationCategory ct:DevMissedVisit ; ct:deviationOf ?s ; ct:relatedPlannedVisit/ct:oid ?oid . ?o ct:forSubject ?s ; ct:visitStatus ct:VisitCompleted ; ct:occurrenceOf/ct:oid ?oid }",
+                "cypher_check": "see cypher/checks.cypher"
+              }
+            ]
+          }
+        },
+        "display": {
+          "x": 2720,
+          "y": 140,
+          "colour": "#57C7A4"
+        }
+      },
+      "properties": {
+        "correctiveAction": {
+          "type": "STRING",
+          "description": "What was done about the deviation and to stop it happening again.",
+          "aliases": [
+            "corrective action"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#correctiveAction"
+        },
+        "occurredOn": {
+          "type": "DATE",
+          "description": "Date the deviation happened.",
+          "aliases": [
+            "occurred on"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#occurredOn"
+        },
+        "reportedOn": {
+          "type": "DATE",
+          "description": "Date the deviation was recorded.",
+          "aliases": [
+            "reported on"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#reportedOn"
+        },
+        "resolvedOn": {
+          "type": "DATE",
+          "description": "Date the deviation was closed, with any corrective action done.",
+          "aliases": [
+            "resolved on"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#resolvedOn"
+        },
+        "text": {
+          "type": "STRING",
+          "description": "Free-text description.",
+          "aliases": [
+            "text"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#text"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "protocol-deviation-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "protocol_deviation_key"
+        }
+      }
+    },
+    "protocol-version": {
+      "labels": {
+        "identifier": "ProtocolVersion",
+        "implied": []
+      },
+      "description": "One approved version of the protocol (original or amendment) with its own schedule and forms.",
+      "aliases": [
+        "Protocol version"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#ProtocolVersion",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on ProtocolVersion",
+            "fhir_elements": [
+              "PlanDefinition (StudyProtocolSoa, type clinical-protocol)"
+            ],
+            "odm_elements": [
+              "MetaDataVersion"
+            ],
+            "rules": [
+              {
+                "severity": "Violation",
+                "message": "Protocol version has scheduled visits but no anchor visit to define day 0.",
+                "sparql": "SELECT DISTINCT $this WHERE { ?v ct:inProtocolVersion $this ; ct:visitType ct:VisitScheduled . FILTER NOT EXISTS { ?a ct:inProtocolVersion $this ; ct:isAnchor true } }",
+                "cypher_check": "see cypher/checks.cypher"
+              }
+            ]
+          }
+        },
+        "display": {
+          "x": 0,
+          "y": 560,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "effectiveFrom": {
+          "type": "DATE",
+          "description": "Date the version took effect; subjects seen after this date need consent to it.",
+          "aliases": [
+            "effective from"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#effectiveFrom"
+        },
+        "versionId": {
+          "type": "STRING",
+          "description": "The protocol version identifier (ODM MetaDataVersion OID).",
+          "aliases": [
+            "version ID"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#versionId",
+          "must_exist": true
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "protocol-version-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "protocol_version_key"
+        }
+      }
+    },
+    "query-status": {
+      "labels": {
+        "identifier": "QueryStatus",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "Open, answered or closed.",
+      "aliases": [
+        "Query status"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#QueryStatus",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "conduct",
+            "identity": "reference data: uri + code"
+          }
+        },
+        "display": {
+          "x": 2980,
+          "y": 140,
+          "colour": "#57C7A4"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "query-status-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "query_status_code"
+        }
+      }
+    },
+    "report-recipient": {
+      "labels": {
+        "identifier": "ReportRecipient",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "Who a safety report was sent to.",
+      "aliases": [
+        "Safety report recipient"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#ReportRecipient",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "safety",
+            "identity": "reference data: uri + code"
+          }
+        },
+        "display": {
+          "x": 4400,
+          "y": 140,
+          "colour": "#DA7194"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "report-recipient-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "report_recipient_code"
+        }
+      }
+    },
+    "safety-report": {
+      "labels": {
+        "identifier": "SafetyReport",
+        "implied": []
+      },
+      "description": "One report about a serious adverse event sent to the sponsor, a regulator or an ethics committee (initial or follow-up).",
+      "aliases": [
+        "Safety report"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#SafetyReport",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "safety",
+            "identity": "business key ['key'] declared on SafetyReport"
+          }
+        },
+        "display": {
+          "x": 4660,
+          "y": 140,
+          "colour": "#DA7194"
+        }
+      },
+      "properties": {
+        "submittedOn": {
+          "type": "DATE",
+          "description": "Date the report was sent. The first report to the sponsor starts the regulator's reporting clock.",
+          "aliases": [
+            "submitted on"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#submittedOn",
+          "must_exist": true
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "safety-report-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "safety_report_key"
+        }
+      }
+    },
+    "safety-report-type": {
+      "labels": {
+        "identifier": "SafetyReportType",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "Initial or follow-up.",
+      "aliases": [
+        "Safety report type"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#SafetyReportType",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "safety",
+            "identity": "reference data: uri + code"
+          }
+        },
+        "display": {
+          "x": 4920,
+          "y": 140,
+          "colour": "#DA7194"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "safety-report-type-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "safety_report_type_code"
+        }
+      }
+    },
+    "scheduled-activity": {
+      "labels": {
+        "identifier": "ScheduledActivity",
+        "implied": []
+      },
+      "description": "One cell of the schedule of activities: a planned activity at a planned visit.",
+      "aliases": [
+        "Scheduled activity"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#ScheduledActivity",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on ScheduledActivity",
+            "fhir_elements": [
+              "visit PlanDefinition.action"
+            ]
+          }
+        },
+        "display": {
+          "x": 260,
+          "y": 560,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "required": {
+          "type": "BOOLEAN",
+          "description": "False when the activity is optional or conditional at this visit.",
+          "aliases": [
+            "required"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#required"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "scheduled-activity-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "scheduled_activity_key"
+        }
+      }
+    },
+    "seriousness-criterion": {
+      "labels": {
+        "identifier": "SeriousnessCriterion",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "Why an event is serious (ICH E2A): death, life-threatening, hospitalization and so on.",
+      "aliases": [
+        "Seriousness criterion"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#SeriousnessCriterion",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "safety",
+            "identity": "reference data: uri + code",
+            "fhir_elements": [
+              "seriousness-criteria extension"
+            ]
+          }
+        },
+        "display": {
+          "x": 5180,
+          "y": 140,
+          "colour": "#DA7194"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "seriousness-criterion-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "seriousness_criterion_code"
+        }
+      }
+    },
+    "site": {
+      "labels": {
+        "identifier": "Site",
+        "implied": [
+          "Organization"
+        ]
+      },
+      "description": "A clinic or hospital that enrolls and sees study subjects.",
+      "reference": "https://w3id.org/open-ct/ontology#Site",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['siteId'] declared on Site",
+            "fhir_elements": [
+              "ResearchStudy.site / Location"
+            ],
+            "odm_elements": [
+              "AdminData/Location (LocationType=Site), SiteRef"
+            ]
+          }
+        },
+        "display": {
+          "x": 260,
+          "y": 700,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "name": {
+          "type": "STRING",
+          "description": "Display name.",
+          "aliases": [
+            "name"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#name"
+        },
+        "siteId": {
+          "type": "STRING",
+          "description": "The site's identifier (ODM Location OID or site number).",
+          "aliases": [
+            "site ID"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#siteId"
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "site-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "siteId"
+          ],
+          "name": "site_key"
+        }
+      }
+    },
+    "sponsor": {
+      "labels": {
+        "identifier": "Sponsor",
+        "implied": [
+          "Organization"
+        ]
+      },
+      "description": "The organization that initiates, manages or finances the study.",
+      "reference": "https://w3id.org/open-ct/ontology#Sponsor",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on Organization",
+            "fhir_elements": [
+              "ResearchStudy.associatedParty (sponsor)"
+            ]
+          }
+        },
+        "display": {
+          "x": 520,
+          "y": 700,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "name": {
+          "type": "STRING",
+          "description": "Display name.",
+          "aliases": [
+            "name"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#name"
+        }
+      }
+    },
+    "study": {
+      "labels": {
+        "identifier": "Study",
+        "implied": []
+      },
+      "description": "A clinical trial, identified by its protocol number.",
+      "reference": "https://w3id.org/open-ct/ontology#Study",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['studyId'] declared on Study",
+            "fhir_elements": [
+              "ResearchStudy (ResearchStudySoa)"
+            ],
+            "odm_elements": [
+              "Study"
+            ]
+          }
+        },
+        "display": {
+          "x": 520,
+          "y": 560,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "studyId": {
+          "type": "STRING",
+          "description": "The protocol number, e.g. 'H2Q-MC-LZZT'. Copied onto subjects so it can be part of their key.",
+          "aliases": [
+            "study ID"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#studyId",
+          "must_exist": true
+        },
+        "title": {
+          "type": "STRING",
+          "description": "Official title.",
+          "aliases": [
+            "title"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#title"
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "study-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "studyId"
+          ],
+          "name": "study_key"
+        }
+      }
+    },
+    "study-phase": {
+      "labels": {
+        "identifier": "StudyPhase",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "The development phase of the study (phase 1 to 4).",
+      "aliases": [
+        "Study phase"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#StudyPhase",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "reference data: uri + code",
+            "fhir_elements": [
+              "ResearchStudy.phase"
+            ]
+          }
+        },
+        "display": {
+          "x": 780,
+          "y": 560,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "study-phase-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "study_phase_code"
+        }
+      }
+    },
+    "study-subject": {
+      "labels": {
+        "identifier": "StudySubject",
+        "implied": []
+      },
+      "description": "Key: protocol number + subject key. Subject keys are unique within a study, not across studies.",
+      "aliases": [
+        "Study subject"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#StudySubject",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "conduct",
+            "identity": "business key ['studyId', 'subjectKey'] declared on StudySubject",
+            "fhir_elements": [
+              "ResearchSubject"
+            ],
+            "odm_elements": [
+              "ClinicalData/SubjectData"
+            ],
+            "rules": [
+              {
+                "severity": "Warning",
+                "message": "Subject had a visit on or after {?ef}, when protocol version {?vid} took effect, but hasn't consented to it.",
+                "sparql": "SELECT DISTINCT $this ?ef ?vid WHERE { $this ct:inStudy ?study . ?study ct:hasProtocolVersion ?pv . ?pv ct:effectiveFrom ?ef ; ct:versionId ?vid . ?o ct:forSubject $this ; ct:visitDate ?d . FILTER (?d >= ?ef) FILTER NOT EXISTS { ?c ct:consentOf $this ; ct:consentedVersion ?cv . FILTER (?cv = ?pv || EXISTS { ?cv ct:supersedes+ ?pv }) } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Subject is enrolled or completed but has no assigned arm.",
+                "sparql": "SELECT $this WHERE { $this ct:subjectStatus ?st . FILTER (?st IN (ct:SubjectEnrolled, ct:SubjectCompleted)) FILTER NOT EXISTS { $this ct:assignedArm ?a } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Subject is a screen failure but has a visit in the treatment epoch ({?oid}).",
+                "sparql": "SELECT $this ?oid WHERE { $this ct:subjectStatus ct:SubjectScreenFailed . ?o ct:forSubject $this ; ct:occurrenceOf ?v . ?v ct:inEpoch/ct:epochType ct:EpochTreatment ; ct:oid ?oid }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "Visit {?oid}'s window closed (day {?l}; subject is on day {?days}) with no visit and no missed-visit deviation.",
+                "sparql": "SELECT $this ?oid ?l ?days WHERE { $this ct:subjectStatus ct:SubjectEnrolled ; ct:referenceStartDate ?ref . ?c ct:consentOf $this ; ct:consentedVersion ?pv . FILTER NOT EXISTS { ?c2 ct:consentOf $this ; ct:consentedVersion ?pv2 . ?pv2 ct:supersedes+ ?pv } ?v ct:inProtocolVersion ?pv ; ct:visitType ct:VisitScheduled ; ct:oid ?oid . ?t ct:constrains ?v ; ct:relativeTo ?r ; ct:latestOffsetDays ?l . ?r ct:isAnchor true . FILTER NOT EXISTS { ?v ct:forArm ?anyArm . FILTER NOT EXISTS { $this ct:assignedArm ?anyArm } } ct:AsOf ct:asOfDate ?today . FILTER (?today >= ?ref) BIND (xsd:integer(REPLACE(STR(?today - ?ref), \"[^0-9]\", \"\")) AS ?days) FILTER (?days > ?l) FILTER NOT EXISTS { ?o ct:forSubject $this ; ct:occurrenceOf/ct:oid ?oid } FILTER NOT EXISTS { ?dev ct:deviationOf $this ; ct:deviationCategory ct:DevMissedVisit ; ct:relatedPlannedVisit/ct:oid ?oid } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Subject has a fatal adverse event but is still in screening or enrolled.",
+                "sparql": "SELECT DISTINCT $this WHERE { $this ct:subjectStatus ?st . FILTER (?st IN (ct:SubjectScreening, ct:SubjectEnrolled)) ?a ct:experiencedBy $this ; ct:aeOutcome ct:OutFatal }",
+                "cypher_check": "see cypher/checks.cypher"
+              }
+            ]
+          }
+        },
+        "display": {
+          "x": 3240,
+          "y": 140,
+          "colour": "#57C7A4"
+        }
+      },
+      "properties": {
+        "referenceStartDate": {
+          "type": "DATE",
+          "description": "The date of the subject's anchor visit, which is study day 0 for this subject.",
+          "aliases": [
+            "reference start date"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#referenceStartDate"
+        },
+        "screenedOn": {
+          "type": "DATE",
+          "description": "Date screening started.",
+          "aliases": [
+            "screened on"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#screenedOn"
+        },
+        "studyId": {
+          "type": "STRING",
+          "description": "The protocol number, e.g. 'H2Q-MC-LZZT'. Copied onto subjects so it can be part of their key.",
+          "aliases": [
+            "study ID"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#studyId",
+          "must_exist": true
+        },
+        "subjectKey": {
+          "type": "STRING",
+          "description": "The pseudonymous subject number. Never a name or medical record number.",
+          "aliases": [
+            "subject key"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#subjectKey",
+          "must_exist": true
+        },
+        "withdrawnOn": {
+          "type": "DATE",
+          "description": "Date the subject withdrew or was withdrawn.",
+          "aliases": [
+            "withdrawn on"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#withdrawnOn"
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "study-subject-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "studyId",
+            "subjectKey"
+          ],
+          "name": "study_subject_key"
+        }
+      }
+    },
+    "subject-status": {
+      "labels": {
+        "identifier": "SubjectStatus",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "Where a subject is in the study: screening, screen failed, enrolled, completed or withdrawn.",
+      "aliases": [
+        "Subject status"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#SubjectStatus",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "conduct",
+            "identity": "reference data: uri + code",
+            "fhir_elements": [
+              "ResearchSubject.progress"
+            ]
+          }
+        },
+        "display": {
+          "x": 2200,
+          "y": 280,
+          "colour": "#57C7A4"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "subject-status-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "subject_status_code"
+        }
+      }
+    },
+    "timing-constraint": {
+      "labels": {
+        "identifier": "TimingConstraint",
+        "implied": []
+      },
+      "description": "When a visit should happen relative to another visit: a target offset and an allowed window, all in\ndays. Offsets are signed: negative means before the related visit.",
+      "aliases": [
+        "Timing constraint"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#TimingConstraint",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "business key ['key'] declared on TimingConstraint",
+            "fhir_elements": [
+              "PlanDefinition.action.relatedAction (offsetDuration + AcceptableOffsetRangeSoa extension)"
+            ],
+            "odm_elements": [
+              "RelativeTimingConstraint (2.0)"
+            ],
+            "rules": [
+              {
+                "severity": "Violation",
+                "message": "Target offset {?t} is outside its own window {?e}..{?l}.",
+                "sparql": "SELECT $this ?t ?e ?l WHERE { $this ct:targetOffsetDays ?t ; ct:earliestOffsetDays ?e ; ct:latestOffsetDays ?l . FILTER (?e > ?t || ?l < ?t) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Visit {?v} is timed relative to {?r}, which belongs to a different protocol version.",
+                "sparql": "SELECT $this ?v ?r WHERE { $this ct:constrains ?v ; ct:relativeTo ?r . ?v ct:inProtocolVersion ?p1 . ?r ct:inProtocolVersion ?p2 . FILTER (?p1 != ?p2) }",
+                "cypher_check": "see cypher/checks.cypher"
+              }
+            ]
+          }
+        },
+        "display": {
+          "x": 1040,
+          "y": 560,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "earliestOffsetDays": {
+          "type": "INTEGER",
+          "description": "Start of the allowed window, in days from the related visit.",
+          "aliases": [
+            "earliest offset (days)"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#earliestOffsetDays",
+          "must_exist": true
+        },
+        "latestOffsetDays": {
+          "type": "INTEGER",
+          "description": "End of the allowed window, in days from the related visit.",
+          "aliases": [
+            "latest offset (days)"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#latestOffsetDays",
+          "must_exist": true
+        },
+        "targetOffsetDays": {
+          "type": "INTEGER",
+          "description": "Planned days from the related visit; negative means before.",
+          "aliases": [
+            "target offset (days)"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#targetOffsetDays",
+          "must_exist": true
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "timing-constraint-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "timing_constraint_key"
+        }
+      }
+    },
+    "transaction-type": {
+      "labels": {
+        "identifier": "TransactionType",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "Insert, update, remove, upsert or context.",
+      "aliases": [
+        "Transaction type"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#TransactionType",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "conduct",
+            "identity": "reference data: uri + code",
+            "odm_elements": [
+              "@TransactionType"
+            ]
+          }
+        },
+        "display": {
+          "x": 2460,
+          "y": 280,
+          "colour": "#57C7A4"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "transaction-type-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "transaction_type_code"
+        }
+      }
+    },
+    "visit-occurrence": {
+      "labels": {
+        "identifier": "VisitOccurrence",
+        "implied": []
+      },
+      "description": "A visit that took place (or was recorded as not done) for a subject.",
+      "aliases": [
+        "Visit occurrence"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#VisitOccurrence",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "conduct",
+            "identity": "business key ['key'] declared on VisitOccurrence",
+            "fhir_elements": [
+              "Encounter"
+            ],
+            "odm_elements": [
+              "StudyEventData"
+            ],
+            "rules": [
+              {
+                "severity": "Violation",
+                "message": "Visit on {?d} took place before any signed informed consent.",
+                "sparql": "SELECT $this ?d WHERE { $this ct:forSubject ?s ; ct:visitDate ?d . FILTER NOT EXISTS { ?c ct:consentOf ?s ; ct:signedOn ?sd . FILTER (?sd <= ?d) } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "Visit fell on day {?day} relative to its reference visit; the window is {?e}..{?l}.",
+                "sparql": "SELECT $this ?day ?e ?l WHERE { $this ct:forSubject ?s ; ct:occurrenceOf ?v ; ct:studyDay ?sd . ?t ct:constrains ?v ; ct:relativeTo ?r ; ct:earliestOffsetDays ?e ; ct:latestOffsetDays ?l . { ?r ct:isAnchor true . BIND (0 AS ?base) } UNION { ?o2 ct:forSubject ?s ; ct:occurrenceOf ?r ; ct:studyDay ?base . FILTER NOT EXISTS { ?r ct:isAnchor true } } BIND (?sd - ?base AS ?day) FILTER (?day < ?e || ?day > ?l) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Visit fell on day {?day} (window {?e}..{?l}) and no visit-window deviation was recorded.",
+                "sparql": "SELECT $this ?day ?e ?l WHERE { $this ct:forSubject ?s ; ct:occurrenceOf ?v ; ct:studyDay ?sd . ?t ct:constrains ?v ; ct:relativeTo ?r ; ct:earliestOffsetDays ?e ; ct:latestOffsetDays ?l . { ?r ct:isAnchor true . BIND (0 AS ?base) } UNION { ?o2 ct:forSubject ?s ; ct:occurrenceOf ?r ; ct:studyDay ?base . FILTER NOT EXISTS { ?r ct:isAnchor true } } BIND (?sd - ?base AS ?day) FILTER (?day < ?e || ?day > ?l) FILTER NOT EXISTS { ?dev ct:relatedVisit $this ; ct:deviationCategory ct:DevVisitWindow } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Visit {?oid} is only for other arms, not the subject's assigned arm.",
+                "sparql": "SELECT $this ?oid WHERE { $this ct:forSubject ?s ; ct:occurrenceOf ?v . ?v ct:oid ?oid ; ct:forArm ?x . ?s ct:assignedArm ?arm . FILTER NOT EXISTS { ?v ct:forArm ?arm } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Visit on {?d} is after the subject withdrew on {?w}.",
+                "sparql": "SELECT $this ?d ?w WHERE { $this ct:forSubject ?s ; ct:visitDate ?d ; ct:occurrenceOf ?v . ?s ct:withdrawnOn ?w . FILTER (?d > ?w) FILTER NOT EXISTS { ?v ct:visitType ?vt . FILTER (?vt IN (ct:VisitEarlyTermination, ct:VisitFollowUp)) } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "Visit {?oid} is not repeating but was recorded more than once for this subject.",
+                "sparql": "SELECT $this ?oid WHERE { $this ct:forSubject ?s ; ct:occurrenceOf ?v ; ct:key ?k . ?v ct:oid ?oid . FILTER NOT EXISTS { ?v ct:repeating true } ?o2 ct:forSubject ?s ; ct:occurrenceOf ?v ; ct:key ?k2 . FILTER (?k2 < ?k) }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Warning",
+                "message": "Visit is missing expected form {?foid}.",
+                "sparql": "SELECT $this ?foid WHERE { $this ct:visitStatus ct:VisitCompleted ; ct:occurrenceOf ?v . ?v ct:expectsForm ?f . ?f ct:oid ?foid . FILTER NOT EXISTS { ?fi ct:collectedAt $this ; ct:instanceOf ?f } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Visit on {?d} took place before consent and no consent deviation was recorded.",
+                "sparql": "SELECT $this ?d WHERE { $this ct:forSubject ?s ; ct:visitDate ?d . FILTER NOT EXISTS { ?c ct:consentOf ?s ; ct:signedOn ?sd . FILTER (?sd <= ?d) } FILTER NOT EXISTS { ?dev ct:relatedVisit $this ; ct:deviationCategory ct:DevConsent } }",
+                "cypher_check": "see cypher/checks.cypher"
+              },
+              {
+                "severity": "Violation",
+                "message": "Visit on {?d} is after the subject's fatal event ended on {?e}.",
+                "sparql": "SELECT $this ?d ?e WHERE { $this ct:forSubject ?s ; ct:visitDate ?d . ?a ct:experiencedBy ?s ; ct:aeOutcome ct:OutFatal ; ct:endedOn ?e . FILTER (?d > ?e) }",
+                "cypher_check": "see cypher/checks.cypher"
+              }
+            ]
+          }
+        },
+        "display": {
+          "x": 2720,
+          "y": 280,
+          "colour": "#57C7A4"
+        }
+      },
+      "properties": {
+        "repeatKey": {
+          "type": "STRING",
+          "description": "Distinguishes repeats of the same visit or item group.",
+          "aliases": [
+            "repeat key"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#repeatKey"
+        },
+        "studyDay": {
+          "type": "INTEGER",
+          "description": "Days from the subject's reference start date (anchor visit = 0, negative before it). Computed by the\nloader. Unlike SDTM --DY there is no gap at zero, so offsets subtract cleanly.",
+          "aliases": [
+            "study day"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#studyDay"
+        },
+        "visitDate": {
+          "type": "DATE",
+          "description": "The date the visit took place.",
+          "aliases": [
+            "visit date"
+          ],
+          "reference": "https://w3id.org/open-ct/ontology#visitDate"
+        },
+        "key": {
+          "type": "STRING",
+          "description": "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."
+        },
+        "name": {
+          "type": "STRING",
+          "description": "Display name."
+        },
+        "sourceRef": {
+          "type": "STRING",
+          "description": "Where the record came from (file and element), for traceability."
+        }
+      },
+      "constraints": {
+        "visit-occurrence-key": {
+          "type": "UNIQUE",
+          "properties": [
+            "key"
+          ],
+          "name": "visit_occurrence_key"
+        }
+      }
+    },
+    "visit-status": {
+      "labels": {
+        "identifier": "VisitStatus",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "Whether a visit was completed or recorded as not done.",
+      "aliases": [
+        "Visit status"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#VisitStatus",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "conduct",
+            "identity": "reference data: uri + code"
+          }
+        },
+        "display": {
+          "x": 2980,
+          "y": 280,
+          "colour": "#57C7A4"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "visit-status-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "visit_status_code"
+        }
+      }
+    },
+    "visit-type": {
+      "labels": {
+        "identifier": "VisitType",
+        "implied": [
+          "Reference"
+        ]
+      },
+      "description": "Whether a visit is scheduled, unscheduled, an early-termination visit or a follow-up contact.",
+      "aliases": [
+        "Visit type"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#VisitType",
+      "extensions": {
+        "custom": {
+          "open_ct": {
+            "module": "design",
+            "identity": "reference data: uri + code",
+            "odm_elements": [
+              "StudyEventDef/@Type"
+            ]
+          }
+        },
+        "display": {
+          "x": 0,
+          "y": 700,
+          "colour": "#4C8EDA"
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "STRING",
+          "description": "Short stable code for this reference instance."
+        }
+      },
+      "constraints": {
+        "visit-type-code": {
+          "type": "UNIQUE",
+          "properties": [
+            "code"
+          ],
+          "name": "visit_type_code"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "accountability-subject": {
+      "type": "ACCOUNTABILITY_SUBJECT",
+      "from": {
+        "node": "accountability-record",
+        "max_count": 1
+      },
+      "to": {
+        "node": "study-subject"
+      },
+      "description": "The subject the kit was dispensed to, returned by or lost by.",
+      "aliases": [
+        "accountability subject"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#accountabilitySubject"
+    },
+    "accountability-type": {
+      "type": "ACCOUNTABILITY_TYPE",
+      "from": {
+        "node": "accountability-record",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "accountability-type"
+      },
+      "description": "Received, dispensed, returned, lost or destroyed.",
+      "aliases": [
+        "accountability type"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#accountabilityType"
+    },
+    "action-taken": {
+      "type": "ACTION_TAKEN",
+      "from": {
+        "node": "adverse-event",
+        "max_count": 1
+      },
+      "to": {
+        "node": "action-taken"
+      },
+      "description": "Action taken with the study drug because of the event.",
+      "aliases": [
+        "action taken"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#actionTaken"
+    },
+    "activity-code": {
+      "type": "ACTIVITY_CODE",
+      "from": {
+        "node": "planned-activity"
+      },
+      "to": {
+        "node": "code"
+      },
+      "description": "A standard code for the activity (ActivityDefinition.code).",
+      "aliases": [
+        "activity code"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#activityCode"
+    },
+    "ae-outcome": {
+      "type": "AE_OUTCOME",
+      "from": {
+        "node": "adverse-event",
+        "max_count": 1
+      },
+      "to": {
+        "node": "ae-outcome"
+      },
+      "description": "Outcome of the event.",
+      "aliases": [
+        "outcome"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#aeOutcome"
+    },
+    "ae-severity": {
+      "type": "AE_SEVERITY",
+      "from": {
+        "node": "adverse-event",
+        "max_count": 1
+      },
+      "to": {
+        "node": "ae-severity"
+      },
+      "description": "Mild, moderate or severe.",
+      "aliases": [
+        "severity"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#aeSeverity"
+    },
+    "assigned-arm": {
+      "type": "ASSIGNED_ARM",
+      "from": {
+        "node": "study-subject",
+        "max_count": 1
+      },
+      "to": {
+        "node": "arm"
+      },
+      "description": "The arm the subject was randomized to.",
+      "aliases": [
+        "assigned arm"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#assignedArm"
+    },
+    "at-visit": {
+      "type": "AT_VISIT",
+      "from": {
+        "node": "scheduled-activity",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "planned-visit"
+      },
+      "description": "The visit where the activity is done.",
+      "aliases": [
+        "at visit"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#atVisit"
+    },
+    "causality": {
+      "type": "CAUSALITY",
+      "from": {
+        "node": "adverse-event",
+        "max_count": 1
+      },
+      "to": {
+        "node": "ae-causality"
+      },
+      "description": "The investigator's causality assessment.",
+      "aliases": [
+        "causality"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#causality"
+    },
+    "collected-at": {
+      "type": "COLLECTED_AT",
+      "from": {
+        "node": "form-instance",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "visit-occurrence"
+      },
+      "description": "The visit the form was collected at.",
+      "aliases": [
+        "collected at"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#collectedAt"
+    },
+    "collected-on": {
+      "type": "COLLECTED_ON",
+      "from": {
+        "node": "planned-activity"
+      },
+      "to": {
+        "node": "form-definition"
+      },
+      "description": "The form the activity's results are recorded on.",
+      "aliases": [
+        "collected on"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#collectedOn"
+    },
+    "condition": {
+      "type": "CONDITION",
+      "from": {
+        "node": "study"
+      },
+      "to": {
+        "node": "code"
+      },
+      "description": "A condition the study investigates.",
+      "aliases": [
+        "condition"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#condition"
+    },
+    "consent-of": {
+      "type": "CONSENT_OF",
+      "from": {
+        "node": "informed-consent",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "study-subject"
+      },
+      "description": "The subject who signed.",
+      "aliases": [
+        "consent of"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#consentOf"
+    },
+    "consented-version": {
+      "type": "CONSENTED_VERSION",
+      "from": {
+        "node": "informed-consent",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "protocol-version"
+      },
+      "description": "The protocol version the consent covers.",
+      "aliases": [
+        "consented version"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#consentedVersion"
+    },
+    "constrains": {
+      "type": "CONSTRAINS",
+      "from": {
+        "node": "timing-constraint",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "planned-visit"
+      },
+      "description": "The visit whose timing this constraint sets.",
+      "aliases": [
+        "constrains"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#constrains"
+    },
+    "criterion-type": {
+      "type": "CRITERION_TYPE",
+      "from": {
+        "node": "eligibility-criterion"
+      },
+      "to": {
+        "node": "criterion-type"
+      },
+      "description": "Inclusion or exclusion.",
+      "aliases": [
+        "criterion type"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#criterionType"
+    },
+    "data-type": {
+      "type": "DATA_TYPE",
+      "from": {
+        "node": "item-definition",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "data-type"
+      },
+      "description": "The item's data type.",
+      "aliases": [
+        "data type"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#dataType"
+    },
+    "deviation-category": {
+      "type": "DEVIATION_CATEGORY",
+      "from": {
+        "node": "protocol-deviation",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "deviation-category"
+      },
+      "description": "The kind of deviation.",
+      "aliases": [
+        "deviation category"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#deviationCategory"
+    },
+    "deviation-class": {
+      "type": "DEVIATION_CLASS",
+      "from": {
+        "node": "protocol-deviation",
+        "max_count": 1
+      },
+      "to": {
+        "node": "deviation-class"
+      },
+      "description": "Important or not important, as classified by the study team.",
+      "aliases": [
+        "deviation class"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#deviationClass"
+    },
+    "deviation-of": {
+      "type": "DEVIATION_OF",
+      "from": {
+        "node": "protocol-deviation",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "study-subject"
+      },
+      "description": "The subject the deviation concerns.",
+      "aliases": [
+        "deviation of"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#deviationOf"
+    },
+    "dose-status": {
+      "type": "DOSE_STATUS",
+      "from": {
+        "node": "dose-administration",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "dose-status"
+      },
+      "description": "Given or not given.",
+      "aliases": [
+        "dose status"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#doseStatus"
+    },
+    "dosed-subject": {
+      "type": "DOSED_SUBJECT",
+      "from": {
+        "node": "dose-administration",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "study-subject"
+      },
+      "description": "The subject who was (or was not) given the dose.",
+      "aliases": [
+        "dosed subject"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#dosedSubject"
+    },
+    "enrolled-at": {
+      "type": "ENROLLED_AT",
+      "from": {
+        "node": "study-subject",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "site"
+      },
+      "description": "The site that enrolled the subject.",
+      "aliases": [
+        "enrolled at"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#enrolledAt"
+    },
+    "epoch-type": {
+      "type": "EPOCH_TYPE",
+      "from": {
+        "node": "epoch"
+      },
+      "to": {
+        "node": "epoch-type"
+      },
+      "description": "Screening, run-in, treatment or follow-up.",
+      "aliases": [
+        "epoch type"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#epochType"
+    },
+    "event-code": {
+      "type": "EVENT_CODE",
+      "from": {
+        "node": "adverse-event"
+      },
+      "to": {
+        "node": "code"
+      },
+      "description": "A dictionary code for the event (MedDRA, SNOMED CT...). The dictionary itself is licensed and\nnot part of this project; only the code carried by the source is kept.",
+      "aliases": [
+        "event code"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#eventCode"
+    },
+    "expects-form": {
+      "type": "EXPECTS_FORM",
+      "from": {
+        "node": "planned-visit"
+      },
+      "to": {
+        "node": "form-definition"
+      },
+      "description": "A form that should be completed at this visit.",
+      "aliases": [
+        "expects form"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#expectsForm"
+    },
+    "experienced-by": {
+      "type": "EXPERIENCED_BY",
+      "from": {
+        "node": "adverse-event",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "study-subject"
+      },
+      "description": "The subject who had the event.",
+      "aliases": [
+        "experienced by"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#experiencedBy"
+    },
+    "for-arm": {
+      "type": "FOR_ARM",
+      "from": {
+        "node": "planned-visit"
+      },
+      "to": {
+        "node": "arm"
+      },
+      "description": "An arm this visit applies to. A visit with no arm applies to every arm.",
+      "aliases": [
+        "for arm"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#forArm"
+    },
+    "for-subject": {
+      "type": "FOR_SUBJECT",
+      "from": {
+        "node": "visit-occurrence",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "study-subject"
+      },
+      "description": "The subject seen at the visit.",
+      "aliases": [
+        "for subject"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#forSubject"
+    },
+    "from-kit": {
+      "type": "FROM_KIT",
+      "from": {
+        "node": "dose-administration",
+        "max_count": 1
+      },
+      "to": {
+        "node": "drug-kit"
+      },
+      "description": "The kit the dose came from, where recorded.",
+      "aliases": [
+        "from kit"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#fromKit"
+    },
+    "has-arm": {
+      "type": "HAS_ARM",
+      "from": {
+        "node": "study"
+      },
+      "to": {
+        "node": "arm"
+      },
+      "description": "An arm of the study.",
+      "aliases": [
+        "has arm"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#hasArm"
+    },
+    "has-audit": {
+      "type": "HAS_AUDIT",
+      "from": {
+        "node": "item-value"
+      },
+      "to": {
+        "node": "audit-record"
+      },
+      "description": "An audit record for this value.",
+      "aliases": [
+        "has audit"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#hasAudit"
+    },
+    "has-code-list-item": {
+      "type": "HAS_CODE_LIST_ITEM",
+      "from": {
+        "node": "code-list",
+        "min_count": 1
+      },
+      "to": {
+        "node": "code-list-item"
+      },
+      "description": "An allowed value in the code list.",
+      "aliases": [
+        "has code list item"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#hasCodeListItem"
+    },
+    "has-criterion": {
+      "type": "HAS_CRITERION",
+      "from": {
+        "node": "protocol-version"
+      },
+      "to": {
+        "node": "eligibility-criterion"
+      },
+      "description": "An eligibility criterion in this protocol version.",
+      "aliases": [
+        "has criterion"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#hasCriterion"
+    },
+    "has-epoch": {
+      "type": "HAS_EPOCH",
+      "from": {
+        "node": "study"
+      },
+      "to": {
+        "node": "epoch"
+      },
+      "description": "An epoch of the study.",
+      "aliases": [
+        "has epoch"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#hasEpoch"
+    },
+    "has-item-group": {
+      "type": "HAS_ITEM_GROUP",
+      "from": {
+        "node": "form-definition"
+      },
+      "to": {
+        "node": "item-group-definition"
+      },
+      "description": "An item group on the form.",
+      "aliases": [
+        "has item group"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#hasItemGroup"
+    },
+    "has-item-ref": {
+      "type": "HAS_ITEM_REF",
+      "from": {
+        "node": "item-group-definition"
+      },
+      "to": {
+        "node": "item-ref"
+      },
+      "description": "An item used in the group.",
+      "aliases": [
+        "has item ref"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#hasItemRef"
+    },
+    "has-item-value": {
+      "type": "HAS_ITEM_VALUE",
+      "from": {
+        "node": "form-instance"
+      },
+      "to": {
+        "node": "item-value"
+      },
+      "description": "A value collected on the form.",
+      "aliases": [
+        "has item value"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#hasItemValue"
+    },
+    "has-objective": {
+      "type": "HAS_OBJECTIVE",
+      "from": {
+        "node": "study"
+      },
+      "to": {
+        "node": "objective"
+      },
+      "description": "An objective of the study.",
+      "aliases": [
+        "has objective"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#hasObjective"
+    },
+    "has-protocol-version": {
+      "type": "HAS_PROTOCOL_VERSION",
+      "from": {
+        "node": "study",
+        "min_count": 1
+      },
+      "to": {
+        "node": "protocol-version"
+      },
+      "description": "A version of the study's protocol.",
+      "aliases": [
+        "has protocol version"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#hasProtocolVersion"
+    },
+    "held-at": {
+      "type": "HELD_AT",
+      "from": {
+        "node": "drug-kit",
+        "max_count": 1
+      },
+      "to": {
+        "node": "site"
+      },
+      "description": "The site the kit was shipped to.",
+      "aliases": [
+        "held at"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#heldAt"
+    },
+    "in-epoch": {
+      "type": "IN_EPOCH",
+      "from": {
+        "node": "planned-visit",
+        "max_count": 1
+      },
+      "to": {
+        "node": "epoch"
+      },
+      "description": "The epoch a visit falls in.",
+      "aliases": [
+        "in epoch"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#inEpoch"
+    },
+    "in-protocol-version": {
+      "type": "IN_PROTOCOL_VERSION",
+      "from": {
+        "node": "form-definition"
+      },
+      "to": {
+        "node": "protocol-version"
+      },
+      "description": "The protocol version a visit, form or activity definition belongs to.",
+      "aliases": [
+        "in protocol version"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#inProtocolVersion"
+    },
+    "in-protocol-version--planned-activity--protocol-version": {
+      "type": "IN_PROTOCOL_VERSION",
+      "from": {
+        "node": "planned-activity"
+      },
+      "to": {
+        "node": "protocol-version"
+      },
+      "description": "The protocol version a visit, form or activity definition belongs to.",
+      "aliases": [
+        "in protocol version"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#inProtocolVersion"
+    },
+    "in-protocol-version--planned-visit--protocol-version": {
+      "type": "IN_PROTOCOL_VERSION",
+      "from": {
+        "node": "planned-visit",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "protocol-version"
+      },
+      "description": "The protocol version a visit, form or activity definition belongs to.",
+      "aliases": [
+        "in protocol version"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#inProtocolVersion"
+    },
+    "in-study": {
+      "type": "IN_STUDY",
+      "from": {
+        "node": "study-subject",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "study"
+      },
+      "description": "The study the subject is in.",
+      "aliases": [
+        "in study"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#inStudy"
+    },
+    "instance-of": {
+      "type": "INSTANCE_OF",
+      "from": {
+        "node": "form-instance",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "form-definition"
+      },
+      "description": "The form definition.",
+      "aliases": [
+        "instance of"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#instanceOf"
+    },
+    "kit-product": {
+      "type": "KIT_PRODUCT",
+      "from": {
+        "node": "drug-kit",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "investigational-product"
+      },
+      "description": "What the kit contains.",
+      "aliases": [
+        "kit product"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#kitProduct"
+    },
+    "objective-type": {
+      "type": "OBJECTIVE_TYPE",
+      "from": {
+        "node": "objective"
+      },
+      "to": {
+        "node": "objective-type"
+      },
+      "description": "Primary, secondary or exploratory.",
+      "aliases": [
+        "objective type"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#objectiveType"
+    },
+    "occurrence-of": {
+      "type": "OCCURRENCE_OF",
+      "from": {
+        "node": "visit-occurrence",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "planned-visit"
+      },
+      "description": "The planned visit this occurrence fulfils.",
+      "aliases": [
+        "occurrence of"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#occurrenceOf"
+    },
+    "of-activity": {
+      "type": "OF_ACTIVITY",
+      "from": {
+        "node": "scheduled-activity",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "planned-activity"
+      },
+      "description": "The activity done at the visit.",
+      "aliases": [
+        "of activity"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#ofActivity"
+    },
+    "participates-in": {
+      "type": "PARTICIPATES_IN",
+      "from": {
+        "node": "site"
+      },
+      "to": {
+        "node": "study"
+      },
+      "description": "A site taking part in a study.",
+      "aliases": [
+        "participates in"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#participatesIn"
+    },
+    "phase": {
+      "type": "PHASE",
+      "from": {
+        "node": "study"
+      },
+      "to": {
+        "node": "study-phase"
+      },
+      "description": "The study's development phase.",
+      "aliases": [
+        "phase"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#phase"
+    },
+    "principal-investigator": {
+      "type": "PRINCIPAL_INVESTIGATOR",
+      "from": {
+        "node": "site"
+      },
+      "to": {
+        "node": "investigator"
+      },
+      "description": "The investigator responsible for the study at this site.",
+      "aliases": [
+        "principal investigator"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#principalInvestigator"
+    },
+    "product-given": {
+      "type": "PRODUCT_GIVEN",
+      "from": {
+        "node": "dose-administration",
+        "max_count": 1
+      },
+      "to": {
+        "node": "investigational-product"
+      },
+      "description": "The product given.",
+      "aliases": [
+        "product given"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#productGiven"
+    },
+    "query-status": {
+      "type": "QUERY_STATUS",
+      "from": {
+        "node": "data-query",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "query-status"
+      },
+      "description": "Open, answered or closed.",
+      "aliases": [
+        "query status"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#queryStatus"
+    },
+    "raised-on": {
+      "type": "RAISED_ON",
+      "from": {
+        "node": "data-query",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "item-value"
+      },
+      "description": "The value the query is about.",
+      "aliases": [
+        "raised on"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#raisedOn"
+    },
+    "record-of-kit": {
+      "type": "RECORD_OF_KIT",
+      "from": {
+        "node": "accountability-record",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "drug-kit"
+      },
+      "description": "The kit that moved.",
+      "aliases": [
+        "record of kit"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#recordOfKit"
+    },
+    "refers-to": {
+      "type": "REFERS_TO",
+      "from": {
+        "node": "item-ref",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "item-definition"
+      },
+      "description": "The item this reference uses.",
+      "aliases": [
+        "refers to"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#refersTo"
+    },
+    "regimen-for-arm": {
+      "type": "REGIMEN_FOR_ARM",
+      "from": {
+        "node": "dosing-regimen",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "arm"
+      },
+      "description": "The arm the regimen applies to.",
+      "aliases": [
+        "regimen for arm"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#regimenForArm"
+    },
+    "regimen-in-version": {
+      "type": "REGIMEN_IN_VERSION",
+      "from": {
+        "node": "dosing-regimen",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "protocol-version"
+      },
+      "description": "The protocol version that defines the regimen. The regimen in force on a date is the latest effective version's.",
+      "aliases": [
+        "regimen in version"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#regimenInVersion"
+    },
+    "regimen-product": {
+      "type": "REGIMEN_PRODUCT",
+      "from": {
+        "node": "dosing-regimen",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "investigational-product"
+      },
+      "description": "The product to give.",
+      "aliases": [
+        "regimen product"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#regimenProduct"
+    },
+    "related-adverse-event": {
+      "type": "RELATED_ADVERSE_EVENT",
+      "from": {
+        "node": "protocol-deviation"
+      },
+      "to": {
+        "node": "adverse-event"
+      },
+      "description": "The adverse event a deviation is about or led to, e.g. a serious event reported late.",
+      "aliases": [
+        "related adverse event"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#relatedAdverseEvent"
+    },
+    "related-dose": {
+      "type": "RELATED_DOSE",
+      "from": {
+        "node": "protocol-deviation"
+      },
+      "to": {
+        "node": "dose-administration"
+      },
+      "description": "The dose a deviation is about.",
+      "aliases": [
+        "related dose"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#relatedDose"
+    },
+    "related-kit": {
+      "type": "RELATED_KIT",
+      "from": {
+        "node": "protocol-deviation"
+      },
+      "to": {
+        "node": "drug-kit"
+      },
+      "description": "The kit a deviation is about.",
+      "aliases": [
+        "related kit"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#relatedKit"
+    },
+    "related-planned-visit": {
+      "type": "RELATED_PLANNED_VISIT",
+      "from": {
+        "node": "protocol-deviation"
+      },
+      "to": {
+        "node": "planned-visit"
+      },
+      "description": "The planned visit the deviation is about (for missed visits, which have no occurrence).",
+      "aliases": [
+        "related planned visit"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#relatedPlannedVisit"
+    },
+    "related-visit": {
+      "type": "RELATED_VISIT",
+      "from": {
+        "node": "protocol-deviation"
+      },
+      "to": {
+        "node": "visit-occurrence"
+      },
+      "description": "The visit occurrence the deviation is about (for out-of-window visits).",
+      "aliases": [
+        "related visit"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#relatedVisit"
+    },
+    "relative-to": {
+      "type": "RELATIVE_TO",
+      "from": {
+        "node": "timing-constraint",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "planned-visit"
+      },
+      "description": "The visit the offsets are measured from (FHIR relatedAction.targetId).",
+      "aliases": [
+        "relative to"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#relativeTo"
+    },
+    "report-of": {
+      "type": "REPORT_OF",
+      "from": {
+        "node": "safety-report",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "adverse-event"
+      },
+      "description": "The adverse event the report is about.",
+      "aliases": [
+        "report of"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#reportOf"
+    },
+    "report-recipient": {
+      "type": "REPORT_RECIPIENT",
+      "from": {
+        "node": "safety-report",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "report-recipient"
+      },
+      "description": "Who received the report.",
+      "aliases": [
+        "report recipient"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#reportRecipient"
+    },
+    "report-type": {
+      "type": "REPORT_TYPE",
+      "from": {
+        "node": "safety-report",
+        "max_count": 1
+      },
+      "to": {
+        "node": "safety-report-type"
+      },
+      "description": "Initial or follow-up.",
+      "aliases": [
+        "report type"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#reportType"
+    },
+    "seriousness-criterion": {
+      "type": "SERIOUSNESS_CRITERION",
+      "from": {
+        "node": "adverse-event"
+      },
+      "to": {
+        "node": "seriousness-criterion"
+      },
+      "description": "A criterion that makes the event serious. There can be several.",
+      "aliases": [
+        "seriousness criterion"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#seriousnessCriterion"
+    },
+    "sponsored-by": {
+      "type": "SPONSORED_BY",
+      "from": {
+        "node": "study"
+      },
+      "to": {
+        "node": "sponsor"
+      },
+      "description": "The study's sponsor.",
+      "aliases": [
+        "sponsored by"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#sponsoredBy"
+    },
+    "subject-status": {
+      "type": "SUBJECT_STATUS",
+      "from": {
+        "node": "study-subject",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "subject-status"
+      },
+      "description": "The subject's current status.",
+      "aliases": [
+        "subject status"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#subjectStatus"
+    },
+    "supersedes": {
+      "type": "SUPERSEDES",
+      "from": {
+        "node": "protocol-version"
+      },
+      "to": {
+        "node": "protocol-version"
+      },
+      "description": "The protocol version this amendment replaces.",
+      "aliases": [
+        "supersedes"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#supersedes"
+    },
+    "transaction-type": {
+      "type": "TRANSACTION_TYPE",
+      "from": {
+        "node": "audit-record",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "transaction-type"
+      },
+      "description": "Insert, update, remove, upsert or context.",
+      "aliases": [
+        "transaction type"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#transactionType"
+    },
+    "unit": {
+      "type": "UNIT",
+      "from": {
+        "node": "item-definition"
+      },
+      "to": {
+        "node": "measurement-unit"
+      },
+      "description": "The unit for a numeric item.",
+      "aliases": [
+        "unit"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#unit"
+    },
+    "uses-code-list": {
+      "type": "USES_CODE_LIST",
+      "from": {
+        "node": "item-definition",
+        "max_count": 1
+      },
+      "to": {
+        "node": "code-list"
+      },
+      "description": "The code list that limits the item's values.",
+      "aliases": [
+        "uses code list"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#usesCodeList"
+    },
+    "value-for": {
+      "type": "VALUE_FOR",
+      "from": {
+        "node": "item-value",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "item-definition"
+      },
+      "description": "The item the value answers.",
+      "aliases": [
+        "value for"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#valueFor"
+    },
+    "visit-status": {
+      "type": "VISIT_STATUS",
+      "from": {
+        "node": "visit-occurrence",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "visit-status"
+      },
+      "description": "Completed or not done.",
+      "aliases": [
+        "visit status"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#visitStatus"
+    },
+    "visit-type": {
+      "type": "VISIT_TYPE",
+      "from": {
+        "node": "planned-visit",
+        "min_count": 1,
+        "max_count": 1
+      },
+      "to": {
+        "node": "visit-type"
+      },
+      "description": "Scheduled, unscheduled, early termination or follow-up.",
+      "aliases": [
+        "visit type"
+      ],
+      "reference": "https://w3id.org/open-ct/ontology#visitType"
+    },
+    "broader": {
+      "type": "BROADER",
+      "from": {
+        "node": "denial-category"
+      },
+      "to": {
+        "node": "denial-category"
+      },
+      "description": "SKOS broader: the parent category in the denial taxonomy.",
+      "reference": "http://www.w3.org/2004/02/skos/core#broader"
+    }
+  },
+  "extensions": {
+    "custom": {
+      "open_ct": {
+        "source": [
+          "ct.ttl",
+          "ct-conduct.ttl",
+          "ct-safety.ttl",
+          "ct-dosing.ttl",
+          "reference/design-reference.ttl",
+          "reference/conduct-reference.ttl",
+          "reference/safety-reference.ttl",
+          "reference/dosing-reference.ttl",
+          "ct-shapes.ttl",
+          "rules/rules-shacl.ttl"
+        ],
+        "translator": "cypher/owl_to_cypher.py",
+        "unattached_datatype_properties": []
+      }
+    }
+  }
+}

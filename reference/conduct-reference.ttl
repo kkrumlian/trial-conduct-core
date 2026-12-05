@@ -1,0 +1,37 @@
+# Trial Conduct reference data: conduct module.
+@prefix ct:   <https://w3id.org/open-ct/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Subject status (aligned with FHIR ResearchSubject progress / CDISC disposition, simplified)
+ct:SubjectScreening    a ct:SubjectStatus ; ct:code "SCREENING" ; rdfs:label "Screening"@en .
+ct:SubjectScreenFailed a ct:SubjectStatus ; ct:code "SCREEN_FAILED" ; rdfs:label "Screen failed"@en .
+ct:SubjectEnrolled     a ct:SubjectStatus ; ct:code "ENROLLED" ; rdfs:label "Enrolled (randomized)"@en .
+ct:SubjectCompleted    a ct:SubjectStatus ; ct:code "COMPLETED" ; rdfs:label "Completed"@en .
+ct:SubjectWithdrawn    a ct:SubjectStatus ; ct:code "WITHDRAWN" ; rdfs:label "Withdrawn"@en .
+
+ct:VisitCompleted a ct:VisitStatus ; ct:code "VISIT_COMPLETED" ; rdfs:label "Completed"@en .
+ct:VisitNotDone   a ct:VisitStatus ; ct:code "VISIT_NOT_DONE" ; rdfs:label "Not done"@en .
+
+# ODM @TransactionType
+ct:TxInsert  a ct:TransactionType ; ct:code "Insert" ; rdfs:label "Insert"@en .
+ct:TxUpdate  a ct:TransactionType ; ct:code "Update" ; rdfs:label "Update"@en .
+ct:TxRemove  a ct:TransactionType ; ct:code "Remove" ; rdfs:label "Remove"@en .
+ct:TxUpsert  a ct:TransactionType ; ct:code "Upsert" ; rdfs:label "Upsert"@en .
+ct:TxContext a ct:TransactionType ; ct:code "Context" ; rdfs:label "Context"@en .
+
+ct:DevVisitWindow a ct:DeviationCategory ; ct:code "DEV_VISIT_WINDOW" ; rdfs:label "Visit out of window"@en .
+ct:DevMissedVisit a ct:DeviationCategory ; ct:code "DEV_MISSED_VISIT" ; rdfs:label "Missed visit"@en .
+ct:DevConsent     a ct:DeviationCategory ; ct:code "DEV_CONSENT" ; rdfs:label "Informed consent"@en .
+ct:DevEligibility a ct:DeviationCategory ; ct:code "DEV_ELIGIBILITY" ; rdfs:label "Eligibility"@en .
+ct:DevProcedure   a ct:DeviationCategory ; ct:code "DEV_PROCEDURE" ; rdfs:label "Procedure not done as planned"@en .
+ct:DevSafetyReporting a ct:DeviationCategory ; ct:code "DEV_SAFETY_REPORTING" ; rdfs:label "Safety reporting"@en .
+ct:DevStudyDrug   a ct:DeviationCategory ; ct:code "DEV_STUDY_DRUG" ; rdfs:label "Study drug"@en .
+ct:DevOther       a ct:DeviationCategory ; ct:code "DEV_OTHER" ; rdfs:label "Other"@en .
+
+# Important = may significantly affect the subject's rights, safety or wellbeing, or the key data (ICH E3 Q&A)
+ct:DevImportant    a ct:DeviationClass ; ct:code "IMPORTANT" ; rdfs:label "Important (major)"@en .
+ct:DevNotImportant a ct:DeviationClass ; ct:code "NOT_IMPORTANT" ; rdfs:label "Not important (minor)"@en .
+
+ct:QueryOpen     a ct:QueryStatus ; ct:code "QUERY_OPEN" ; rdfs:label "Open"@en .
+ct:QueryAnswered a ct:QueryStatus ; ct:code "QUERY_ANSWERED" ; rdfs:label "Answered"@en .
+ct:QueryClosed   a ct:QueryStatus ; ct:code "QUERY_CLOSED" ; rdfs:label "Closed"@en .

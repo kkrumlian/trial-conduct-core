@@ -1,0 +1,4 @@
+# A record typed as both a study subject and a site: disjoint classes, so the reasoner must report it.
+@prefix ct: <https://w3id.org/open-ct/ontology#> .
+@prefix ex: <https://example.org/ct-test/> .
+ex:x a ct:StudySubject, ct:Site .

@@ -1,0 +1,21 @@
+{
+ "resourceType": "PlanDefinition",
+ "id": "SE.PK",
+ "title": "Week 4 PK sampling",
+ "status": "active",
+ "meta": {
+  "profile": [
+   "http://hl7.org/fhir/uv/vulcan-schedule/StructureDefinition/StudyVisitSoa"
+  ]
+ },
+ "action": [
+  {
+   "title": "Record visit date",
+   "definitionCanonical": "http://example.org/fhir/ActivityDefinition/ACT.VISDAT"
+  },
+  {
+   "title": "PK blood sample",
+   "definitionCanonical": "http://example.org/fhir/ActivityDefinition/ACT.PK"
+  }
+ ]
+}

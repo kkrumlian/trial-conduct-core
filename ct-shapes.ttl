@@ -1,0 +1,171 @@
+# Structural SHACL shapes for Trial Conduct: required links, cardinalities and datatypes.
+# Business rules (cross-record checks) are in rules/rules.yaml.
+@prefix ct:   <https://w3id.org/open-ct/ontology#> .
+@prefix ctsh: <https://w3id.org/open-ct/shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+ctsh:StudyShape a sh:NodeShape ; sh:targetClass ct:Study ;
+    sh:property [ sh:path ct:studyId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+                  sh:message "A study needs exactly one study ID (protocol number)." ] ;
+    sh:property [ sh:path ct:hasProtocolVersion ; sh:minCount 1 ; sh:class ct:ProtocolVersion ;
+                  sh:message "A study needs at least one protocol version." ] .
+
+ctsh:ProtocolVersionShape a sh:NodeShape ; sh:targetClass ct:ProtocolVersion ;
+    sh:property [ sh:path ct:versionId ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "A protocol version needs one version ID." ] ;
+    sh:property [ sh:path ct:effectiveFrom ; sh:maxCount 1 ; sh:datatype xsd:date ;
+                  sh:message "A protocol version has at most one effective date." ] .
+
+ctsh:PlannedVisitShape a sh:NodeShape ; sh:targetClass ct:PlannedVisit ;
+    sh:property [ sh:path ct:oid ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "A planned visit needs one OID." ] ;
+    sh:property [ sh:path ct:inProtocolVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:ProtocolVersion ;
+                  sh:message "A planned visit belongs to exactly one protocol version." ] ;
+    sh:property [ sh:path ct:visitType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:VisitType ;
+                  sh:message "A planned visit needs exactly one visit type." ] ;
+    sh:property [ sh:path ct:inEpoch ; sh:maxCount 1 ; sh:class ct:Epoch ;
+                  sh:message "A planned visit falls in at most one epoch." ] .
+
+ctsh:TimingConstraintShape a sh:NodeShape ; sh:targetClass ct:TimingConstraint ;
+    sh:property [ sh:path ct:constrains ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:PlannedVisit ;
+                  sh:message "A timing constraint applies to exactly one visit." ] ;
+    sh:property [ sh:path ct:relativeTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:PlannedVisit ;
+                  sh:message "A timing constraint is measured from exactly one visit." ] ;
+    sh:property [ sh:path ct:targetOffsetDays ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+                  sh:message "A timing constraint needs one integer target offset in days." ] ;
+    sh:property [ sh:path ct:earliestOffsetDays ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+                  sh:message "A timing constraint needs one integer earliest offset in days." ] ;
+    sh:property [ sh:path ct:latestOffsetDays ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+                  sh:message "A timing constraint needs one integer latest offset in days." ] .
+
+ctsh:ScheduledActivityShape a sh:NodeShape ; sh:targetClass ct:ScheduledActivity ;
+    sh:property [ sh:path ct:atVisit ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:PlannedVisit ;
+                  sh:message "A scheduled activity is at exactly one visit." ] ;
+    sh:property [ sh:path ct:ofActivity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:PlannedActivity ;
+                  sh:message "A scheduled activity names exactly one activity." ] .
+
+ctsh:ItemRefShape a sh:NodeShape ; sh:targetClass ct:ItemRef ;
+    sh:property [ sh:path ct:refersTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:ItemDefinition ;
+                  sh:message "An item reference points to exactly one item definition." ] ;
+    sh:property [ sh:path ct:mandatory ; sh:maxCount 1 ; sh:datatype xsd:boolean ;
+                  sh:message "Mandatory is a single true/false value." ] .
+
+ctsh:ItemDefinitionShape a sh:NodeShape ; sh:targetClass ct:ItemDefinition ;
+    sh:property [ sh:path ct:oid ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "An item definition needs one OID." ] ;
+    sh:property [ sh:path ct:dataType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:DataType ;
+                  sh:message "An item definition needs exactly one data type." ] ;
+    sh:property [ sh:path ct:usesCodeList ; sh:maxCount 1 ; sh:class ct:CodeList ;
+                  sh:message "An item uses at most one code list." ] .
+
+ctsh:CodeListShape a sh:NodeShape ; sh:targetClass ct:CodeList ;
+    sh:property [ sh:path ct:hasCodeListItem ; sh:minCount 1 ; sh:class ct:CodeListItem ;
+                  sh:message "A code list needs at least one item." ] .
+ctsh:CodeListItemShape a sh:NodeShape ; sh:targetClass ct:CodeListItem ;
+    sh:property [ sh:path ct:codedValue ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "A code list item needs exactly one coded value." ] .
+
+ctsh:StudySubjectShape a sh:NodeShape ; sh:targetClass ct:StudySubject ;
+    sh:property [ sh:path ct:subjectKey ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "A subject needs one subject key." ] ;
+    sh:property [ sh:path ct:studyId ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "A subject needs the study ID (part of its key)." ] ;
+    sh:property [ sh:path ct:inStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:Study ; sh:message "A subject is in exactly one study." ] ;
+    sh:property [ sh:path ct:enrolledAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:Site ; sh:message "A subject is enrolled at exactly one site." ] ;
+    sh:property [ sh:path ct:subjectStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:SubjectStatus ;
+                  sh:message "A subject needs exactly one status." ] ;
+    sh:property [ sh:path ct:assignedArm ; sh:maxCount 1 ; sh:class ct:Arm ; sh:message "A subject is assigned to at most one arm." ] .
+
+ctsh:InformedConsentShape a sh:NodeShape ; sh:targetClass ct:InformedConsent ;
+    sh:property [ sh:path ct:consentOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:StudySubject ; sh:message "A consent belongs to exactly one subject." ] ;
+    sh:property [ sh:path ct:signedOn ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "A consent needs one signature date." ] ;
+    sh:property [ sh:path ct:consentedVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:ProtocolVersion ;
+                  sh:message "A consent covers exactly one protocol version." ] .
+
+ctsh:VisitOccurrenceShape a sh:NodeShape ; sh:targetClass ct:VisitOccurrence ;
+    sh:property [ sh:path ct:forSubject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:StudySubject ; sh:message "A visit occurrence is for exactly one subject." ] ;
+    sh:property [ sh:path ct:occurrenceOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:PlannedVisit ; sh:message "A visit occurrence fulfils exactly one planned visit." ] ;
+    sh:property [ sh:path ct:visitStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:VisitStatus ; sh:message "A visit occurrence needs exactly one status." ] ;
+    sh:property [ sh:path ct:visitDate ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "A visit has at most one date." ] ;
+    sh:property [ sh:path ct:studyDay ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:message "A visit has at most one study day." ] .
+
+ctsh:FormInstanceShape a sh:NodeShape ; sh:targetClass ct:FormInstance ;
+    sh:property [ sh:path ct:instanceOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:FormDefinition ; sh:message "A form instance has exactly one form definition." ] ;
+    sh:property [ sh:path ct:collectedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:VisitOccurrence ; sh:message "A form instance is collected at exactly one visit." ] .
+
+ctsh:ItemValueShape a sh:NodeShape ; sh:targetClass ct:ItemValue ;
+    sh:property [ sh:path ct:valueFor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:ItemDefinition ; sh:message "An item value answers exactly one item." ] ;
+    sh:property [ sh:path ct:value ; sh:maxCount 1 ; sh:message "An item value has at most one value." ] .
+
+ctsh:AuditRecordShape a sh:NodeShape ; sh:targetClass ct:AuditRecord ;
+    sh:property [ sh:path ct:transactionType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:TransactionType ; sh:message "An audit record needs one transaction type." ] ;
+    sh:property [ sh:path ct:changedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "An audit record needs one timestamp." ] .
+
+ctsh:ProtocolDeviationShape a sh:NodeShape ; sh:targetClass ct:ProtocolDeviation ;
+    sh:property [ sh:path ct:deviationOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:StudySubject ; sh:message "A deviation concerns exactly one subject." ] ;
+    sh:property [ sh:path ct:deviationCategory ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:DeviationCategory ; sh:message "A deviation needs exactly one category." ] ;
+    sh:property [ sh:path ct:deviationClass ; sh:maxCount 1 ; sh:class ct:DeviationClass ; sh:message "A deviation has at most one class." ] ;
+    sh:property [ sh:path ct:occurredOn ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "A deviation has at most one occurrence date." ] ;
+    sh:property [ sh:path ct:reportedOn ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "A deviation has at most one reported date." ] ;
+    sh:property [ sh:path ct:resolvedOn ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "A deviation has at most one resolved date." ] ;
+    sh:property [ sh:path ct:relatedDose ; sh:class ct:DoseAdministration ; sh:message "A deviation's related dose must be a dose administration." ] ;
+    sh:property [ sh:path ct:relatedKit ; sh:class ct:DrugKit ; sh:message "A deviation's related kit must be a drug kit." ] ;
+    sh:property [ sh:path ct:relatedAdverseEvent ; sh:class ct:AdverseEvent ; sh:message "A deviation's related adverse event must be an adverse event." ] .
+
+ctsh:DataQueryShape a sh:NodeShape ; sh:targetClass ct:DataQuery ;
+    sh:property [ sh:path ct:raisedOn ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:ItemValue ; sh:message "A query is about exactly one value." ] ;
+    sh:property [ sh:path ct:queryStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:QueryStatus ; sh:message "A query needs exactly one status." ] ;
+    sh:property [ sh:path ct:openedOn ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "A query needs one opened date." ] .
+
+ctsh:AdverseEventShape a sh:NodeShape ; sh:targetClass ct:AdverseEvent ;
+    sh:property [ sh:path ct:experiencedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:StudySubject ; sh:message "An adverse event belongs to exactly one subject." ] ;
+    sh:property [ sh:path ct:verbatimTerm ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "An adverse event needs exactly one verbatim term." ] ;
+    sh:property [ sh:path ct:startedOn ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "An adverse event has at most one start date." ] ;
+    sh:property [ sh:path ct:endedOn ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "An adverse event has at most one end date." ] ;
+    sh:property [ sh:path ct:awareOn ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "An adverse event has at most one awareness date." ] ;
+    sh:property [ sh:path ct:serious ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:message "An adverse event must be marked serious or not serious." ] ;
+    sh:property [ sh:path ct:expected ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:message "Expectedness is a single true/false value." ] ;
+    sh:property [ sh:path ct:toxicityGrade ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 5 ; sh:message "A toxicity grade is 1 to 5." ] ;
+    sh:property [ sh:path ct:aeSeverity ; sh:maxCount 1 ; sh:class ct:AeSeverity ; sh:message "An adverse event has at most one severity." ] ;
+    sh:property [ sh:path ct:causality ; sh:maxCount 1 ; sh:class ct:AeCausality ; sh:message "An adverse event has at most one causality assessment." ] ;
+    sh:property [ sh:path ct:aeOutcome ; sh:maxCount 1 ; sh:class ct:AeOutcome ; sh:message "An adverse event has at most one outcome." ] ;
+    sh:property [ sh:path ct:actionTaken ; sh:maxCount 1 ; sh:class ct:ActionTaken ; sh:message "An adverse event has at most one action taken." ] ;
+    sh:property [ sh:path ct:seriousnessCriterion ; sh:class ct:SeriousnessCriterion ; sh:message "A seriousness criterion must come from the list." ] .
+
+ctsh:SafetyReportShape a sh:NodeShape ; sh:targetClass ct:SafetyReport ;
+    sh:property [ sh:path ct:reportOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:AdverseEvent ; sh:message "A safety report is about exactly one adverse event." ] ;
+    sh:property [ sh:path ct:reportRecipient ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:ReportRecipient ; sh:message "A safety report has exactly one recipient." ] ;
+    sh:property [ sh:path ct:reportType ; sh:maxCount 1 ; sh:class ct:SafetyReportType ; sh:message "A safety report has at most one type." ] ;
+    sh:property [ sh:path ct:submittedOn ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "A safety report needs one submission date." ] .
+
+ctsh:InvestigationalProductShape a sh:NodeShape ; sh:targetClass ct:InvestigationalProduct ;
+    sh:property [ sh:path ct:productCode ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "A product needs one product code." ] .
+
+ctsh:DosingRegimenShape a sh:NodeShape ; sh:targetClass ct:DosingRegimen ;
+    sh:property [ sh:path ct:regimenForArm ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:Arm ; sh:message "A regimen is for exactly one arm." ] ;
+    sh:property [ sh:path ct:regimenInVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:ProtocolVersion ; sh:message "A regimen belongs to exactly one protocol version." ] ;
+    sh:property [ sh:path ct:regimenProduct ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:InvestigationalProduct ; sh:message "A regimen gives exactly one product." ] ;
+    sh:property [ sh:path ct:plannedDose ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:message "A regimen needs one planned dose." ] ;
+    sh:property [ sh:path ct:unitsPerDay ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:message "Units per day is a whole number of at least 1." ] ;
+    sh:property [ sh:path ct:minCompliancePercent ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:message "Minimum compliance is one whole number." ] ;
+    sh:property [ sh:path ct:maxCompliancePercent ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:message "Maximum compliance is one whole number." ] .
+
+ctsh:DoseAdministrationShape a sh:NodeShape ; sh:targetClass ct:DoseAdministration ;
+    sh:property [ sh:path ct:dosedSubject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:StudySubject ; sh:message "A dose is for exactly one subject." ] ;
+    sh:property [ sh:path ct:doseStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:DoseStatus ; sh:message "A dose needs exactly one status." ] ;
+    sh:property [ sh:path ct:doseStartOn ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "A dose needs one start date." ] ;
+    sh:property [ sh:path ct:doseEndOn ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "A dose has at most one end date." ] ;
+    sh:property [ sh:path ct:doseAmount ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:message "A dose has at most one amount." ] ;
+    sh:property [ sh:path ct:productGiven ; sh:maxCount 1 ; sh:class ct:InvestigationalProduct ; sh:message "A dose is of at most one product." ] ;
+    sh:property [ sh:path ct:fromKit ; sh:maxCount 1 ; sh:class ct:DrugKit ; sh:message "A dose record names at most one kit." ] .
+
+ctsh:DrugKitShape a sh:NodeShape ; sh:targetClass ct:DrugKit ;
+    sh:property [ sh:path ct:kitNumber ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "A kit needs one kit number." ] ;
+    sh:property [ sh:path ct:kitProduct ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:InvestigationalProduct ; sh:message "A kit contains exactly one product." ] ;
+    sh:property [ sh:path ct:heldAt ; sh:maxCount 1 ; sh:class ct:Site ; sh:message "A kit is held at no more than one site." ] ;
+    sh:property [ sh:path ct:expiresOn ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "A kit has at most one expiry date." ] .
+
+ctsh:AccountabilityRecordShape a sh:NodeShape ; sh:targetClass ct:AccountabilityRecord ;
+    sh:property [ sh:path ct:recordOfKit ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:DrugKit ; sh:message "An accountability record is about exactly one kit." ] ;
+    sh:property [ sh:path ct:accountabilityType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ct:AccountabilityType ; sh:message "An accountability record needs one type." ] ;
+    sh:property [ sh:path ct:accountabilitySubject ; sh:maxCount 1 ; sh:class ct:StudySubject ; sh:message "An accountability record names at most one subject." ] ;
+    sh:property [ sh:path ct:recordedOn ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "An accountability record needs one date." ] ;
+    sh:property [ sh:path ct:units ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "Units is a whole number of 0 or more." ] .

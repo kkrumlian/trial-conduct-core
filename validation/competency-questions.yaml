@@ -1,0 +1,218 @@
+# Competency questions: what the ontology must be able to answer.
+# Each answerable question has a SPARQL query (run over the ontology + examples + cq-fixtures.ttl)
+# and the rows it must return. Gap questions document what the model can't answer yet.
+# Run: python validation/run_competency.py
+prefixes: |
+  PREFIX ct: <https://w3id.org/open-ct/ontology#>
+  PREFIX ex: <https://example.org/ct-demo/>
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+  PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+questions:
+- id: CQ01
+  area: schedule
+  question: Which visits in protocol v1 have a timing window, and what are the target day and window?
+  query: |
+    SELECT ?oid ?target ?lo ?hi WHERE { ?v ct:inProtocolVersion ex:pv1 ; ct:oid ?oid .
+      ?t ct:constrains ?v ; ct:targetOffsetDays ?target ; ct:earliestOffsetDays ?lo ; ct:latestOffsetDays ?hi . }
+  expect: [["SE.SCR", "-14", "-21", "-1"], ["SE.W2", "14", "12", "16"]]
+- id: CQ02
+  area: schedule
+  question: Which visit is day 0 (the anchor) for each protocol version?
+  query: |
+    SELECT ?pv ?v WHERE { ?v ct:isAnchor true ; ct:inProtocolVersion ?pv . }
+  expect: [[ex:pv1, ex:vBL]]
+- id: CQ03
+  area: schedule
+  question: Which activities are done at which visits (the schedule of activities grid)?
+  query: |
+    SELECT ?visit ?act WHERE { ?sa ct:atVisit/ct:oid ?visit ; ct:ofActivity/ct:oid ?act ; ct:required true . }
+  expect: [["SE.BL", "ACT.VS"], ["SE.SCR", "ACT.VS"], ["SE.W2", "ACT.VS"]]
+- id: CQ04
+  area: forms
+  question: Which forms are expected at baseline, and which items on them are mandatory?
+  query: |
+    SELECT ?form ?item WHERE { ex:vBL ct:expectsForm ?f . ?f ct:oid ?form ; ct:hasItemGroup/ct:hasItemRef ?r .
+      ?r ct:mandatory true ; ct:refersTo/ct:oid ?item . }
+  expect: [["F.VS", "I.SYSBP"]]
+- id: CQ05
+  area: forms
+  question: What values may be entered for 'vital signs performed'?
+  query: |
+    SELECT ?v ?label WHERE { ex:iPERF ct:usesCodeList/ct:hasCodeListItem ?ci . ?ci ct:codedValue ?v ; ct:decode ?label . }
+  expect: [["N", "No"], ["Y", "Yes"]]
+- id: CQ06
+  area: design
+  question: Which arms and which epochs (by type) does the study have?
+  query: |
+    SELECT ?arm ?epochType WHERE { ex:study ct:hasArm/ct:oid ?arm ; ct:hasEpoch/ct:epochType/ct:code ?epochType . }
+  expect: [["ARM.ACT", "FOLLOW_UP"], ["ARM.ACT", "SCREENING"], ["ARM.ACT", "TREATMENT"],
+           ["ARM.PBO", "FOLLOW_UP"], ["ARM.PBO", "SCREENING"], ["ARM.PBO", "TREATMENT"]]
+- id: CQ07
+  area: design
+  question: Which protocol amendment replaces which version, and from when?
+  query: |
+    SELECT ?new ?old ?from WHERE { ?n ct:supersedes ?o ; ct:versionId ?new ; ct:effectiveFrom ?from . ?o ct:versionId ?old . }
+  expect: [["v2", "v1", "2026-09-01"]]
+- id: CQ08
+  area: subjects
+  question: Which subjects are in the study, with their site, arm and status?
+  query: |
+    SELECT ?key ?site ?arm ?st WHERE { ?s ct:subjectKey ?key ; ct:enrolledAt/ct:siteId ?site ;
+      ct:assignedArm/ct:oid ?arm ; ct:subjectStatus/ct:code ?st . }
+  expect: [["1001", "SITE-01", "ARM.ACT", "COMPLETED"], ["1002", "SITE-01", "ARM.PBO", "COMPLETED"]]
+- id: CQ09
+  area: subjects
+  question: Which protocol version did each subject consent to, and when?
+  query: |
+    SELECT ?key ?ver ?d WHERE { ?c ct:consentOf/ct:subjectKey ?key ; ct:consentedVersion/ct:versionId ?ver ; ct:signedOn ?d . }
+  expect: [["1001", "v1", "2026-02-02"], ["1002", "v1", "2026-03-01"]]
+- id: CQ10
+  area: visits
+  question: On which study day did each subject's visits happen?
+  query: |
+    SELECT ?key ?oid ?day WHERE { ?o ct:forSubject/ct:subjectKey ?key ; ct:occurrenceOf/ct:oid ?oid ; ct:studyDay ?day . }
+  expect: [["1001", "SE.BL", "0"], ["1001", "SE.SCR", "-14"], ["1001", "SE.W2", "13"],
+           ["1002", "SE.BL", "0"], ["1002", "SE.SCR", "-14"], ["1002", "SE.W2", "21"]]
+- id: CQ11
+  area: visits
+  question: Which visits fell outside their window, measured from the anchor visit?
+  query: |
+    SELECT ?key ?oid ?day ?lo ?hi WHERE { ?o ct:forSubject/ct:subjectKey ?key ; ct:occurrenceOf ?v ; ct:studyDay ?day .
+      ?v ct:oid ?oid . ?t ct:constrains ?v ; ct:relativeTo/ct:isAnchor true ; ct:earliestOffsetDays ?lo ; ct:latestOffsetDays ?hi .
+      FILTER (?day < ?lo || ?day > ?hi) }
+  expect: [["1002", "SE.W2", "21", "12", "16"]]
+- id: CQ12
+  area: data
+  question: Which collected values are outside the item's plausible range?
+  query: |
+    SELECT ?key ?visit ?item ?val WHERE { ?fi ct:hasItemValue ?iv ; ct:collectedAt ?o .
+      ?o ct:forSubject/ct:subjectKey ?key ; ct:occurrenceOf/ct:oid ?visit .
+      ?iv ct:valueFor ?i ; ct:value ?val . ?i ct:oid ?item ; ct:rangeHigh ?hi . FILTER (xsd:decimal(?val) > ?hi) }
+  expect: [["1002", "SE.BL", "I.SYSBP", "290"]]
+- id: CQ13
+  area: data
+  question: Which values were changed after entry, by whom and why?
+  query: |
+    SELECT ?item ?who ?why WHERE { ?iv ct:hasAudit ?a ; ct:valueFor/ct:oid ?item .
+      ?a ct:transactionType ct:TxUpdate ; ct:changedBy ?who ; ct:reasonForChange ?why . }
+  expect: [["I.SYSBP", "U.SITE01", "Transcription error"]]
+- id: CQ14
+  area: data
+  question: How many days did each closed query take to resolve?
+  query: |
+    SELECT ?q ?days WHERE { ?q ct:queryStatus ct:QueryClosed ; ct:openedOn ?o ; ct:closedOn ?c .
+      BIND (xsd:integer(REPLACE(STR(?c - ?o), "[^0-9]", "")) AS ?days) }
+  expect: [[ex:q1, "7"]]
+- id: CQ15
+  area: data
+  question: Which queries are still open, and on which item?
+  query: |
+    SELECT ?q ?item WHERE { ?q ct:queryStatus ct:QueryOpen ; ct:raisedOn/ct:valueFor/ct:oid ?item . }
+  expect: [[ex:q2, "I.VSPERF"]]
+- id: CQ16
+  area: deviations
+  question: Which protocol deviations were recorded, by subject and category?
+  query: |
+    SELECT ?key ?cat WHERE { ?d ct:deviationOf/ct:subjectKey ?key ; ct:deviationCategory/ct:code ?cat . }
+  expect: [["1001", "DEV_PROCEDURE"], ["1001", "DEV_SAFETY_REPORTING"], ["1001", "DEV_STUDY_DRUG"], ["1002", "DEV_MISSED_VISIT"]]
+- id: CQ17
+  area: design
+  question: Which inclusion criteria and primary objectives does the study have?
+  query: |
+    SELECT ?kind ?text WHERE {
+      { ex:pv1 ct:hasCriterion ?x . ?x ct:criterionType ct:Inclusion ; ct:text ?text . BIND ("inclusion" AS ?kind) }
+      UNION { ex:study ct:hasObjective ?x . ?x ct:objectiveType ct:ObjectivePrimary ; ct:text ?text . BIND ("primary objective" AS ?kind) } }
+  expect: [["inclusion", "Age 50 to 85 years"], ["primary objective", "Change from baseline in score Z at week 4"]]
+- id: CQ18
+  area: safety
+  question: Which adverse events did each subject have, how severe were they, and were they serious?
+  query: |
+    SELECT ?key ?term ?sev ?ser WHERE { ?a ct:experiencedBy/ct:subjectKey ?key ; ct:preferredTerm ?term ;
+      ct:aeSeverity/ct:code ?sev ; ct:serious ?ser . }
+  expect: [["1001", "Syncope", "MODERATE", "true"], ["1002", "Headache", "MILD", "false"]]
+- id: CQ19
+  area: safety
+  question: Which adverse events are treatment-emergent (started on or after day 0), by arm and causality?
+  query: |
+    SELECT ?arm ?term ?caus WHERE { ?a ct:experiencedBy ?s ; ct:startedOn ?d ; ct:preferredTerm ?term ; ct:causality/ct:code ?caus .
+      ?s ct:referenceStartDate ?ref ; ct:assignedArm/ct:oid ?arm . FILTER (?d >= ?ref) }
+  expect: [["ARM.ACT", "Syncope", "POSSIBLE"], ["ARM.PBO", "Headache", "UNLIKELY"]]
+- id: CQ20
+  area: safety
+  question: How many days after the site became aware was each serious event first reported, and to whom?
+  query: |
+    SELECT ?term ?to ?days WHERE { ?r ct:reportOf ?a ; ct:reportType ct:ReportInitial ; ct:reportRecipient/ct:code ?to ; ct:submittedOn ?sub .
+      ?a ct:serious true ; ct:preferredTerm ?term ; ct:awareOn ?aw .
+      BIND (xsd:integer(REPLACE(STR(?sub - ?aw), "[^0-9]", "")) AS ?days) }
+  expect: [["Syncope", "RECIPIENT_REGULATOR", "14"], ["Syncope", "RECIPIENT_SPONSOR", "4"]]
+- id: CQ21
+  area: safety
+  question: Which serious events are suspected unexpected reactions (SUSARs), and why are they serious?
+  query: |
+    SELECT ?key ?term ?crit WHERE { ?a ct:experiencedBy/ct:subjectKey ?key ; ct:preferredTerm ?term ; ct:serious true ; ct:expected false ;
+      ct:causality ?c ; ct:seriousnessCriterion/ct:code ?crit .
+      FILTER (?c IN (ct:CausPossible, ct:CausProbable, ct:CausDefinite, ct:CausRelated)) }
+  expect: [["1001", "Syncope", "SER_HOSPITALIZATION"]]
+- id: CQ22
+  area: deviations
+  question: Which important deviations were recorded, when were they resolved, and which adverse event are they about?
+  query: |
+    SELECT ?dev ?done ?term WHERE { ?dev ct:deviationClass ct:DevImportant ; ct:resolvedOn ?done ; ct:relatedAdverseEvent/ct:preferredTerm ?term . }
+  expect: [[ex:dev3, "2026-03-10", "Syncope"]]
+- id: CQ23
+  area: safety
+  question: What was done with study drug because of an adverse event, and how did the event end?
+  query: |
+    SELECT ?term ?act ?out WHERE { ?a ct:preferredTerm ?term ; ct:actionTaken/ct:code ?act ; ct:aeOutcome/ct:code ?out . }
+  expect: [["Headache", "DOSE_NOT_CHANGED", "RECOVERED"], ["Syncope", "DRUG_INTERRUPTED", "RECOVERED"]]
+- id: CQ24
+  area: dosing
+  question: What should each arm be given under protocol v1?
+  query: |
+    SELECT ?arm ?prod ?dose ?unit ?upd WHERE { ?r ct:regimenInVersion ex:pv1 ; ct:regimenForArm/ct:oid ?arm ; ct:regimenProduct/ct:productCode ?prod ;
+      ct:plannedDose ?dose ; ct:doseUnit ?unit ; ct:unitsPerDay ?upd . }
+  expect: [["ARM.ACT", "DRUGX10", "10.00", "mg", "1"], ["ARM.PBO", "PBO", "0.00", "mg", "1"]]
+- id: CQ25
+  area: dosing
+  question: Was each dose given as planned, and if not, why?
+  query: |
+    SELECT ?key ?start ?st ?why WHERE { ?d ct:dosedSubject/ct:subjectKey ?key ; ct:doseStartOn ?start ; ct:doseStatus/ct:code ?st .
+      OPTIONAL { ?d ct:doseReason ?reason } BIND (COALESCE(?reason, "") AS ?why) }
+  expect: [["1001", "2026-02-17", "DOSE_GIVEN", ""], ["1001", "2026-02-26", "DOSE_NOT_GIVEN", "Held while in hospital"]]
+- id: CQ26
+  area: accountability
+  question: For each kit, how many units were dispensed, returned and used, over how many days?
+  query: |
+    SELECT ?kit ?out ?back ?used ?days WHERE { ?a ct:recordOfKit ?k ; ct:accountabilityType ct:AcctDispensed ; ct:units ?out ; ct:recordedOn ?d1 .
+      ?b ct:recordOfKit ?k ; ct:accountabilityType ct:AcctReturned ; ct:units ?back ; ct:recordedOn ?d2 . ?k ct:kitNumber ?kit .
+      BIND (?out - ?back AS ?used) BIND (xsd:integer(REPLACE(STR(?d2 - ?d1), "[^0-9]", "")) AS ?days) }
+  expect: [["K0001", "20", "8", "12", "13"]]
+- id: CQ27
+  area: accountability
+  question: If a lot is recalled, which subjects received drug from it?
+  query: |
+    SELECT ?key ?kit WHERE { ?k ct:lotNumber "LOT-7" ; ct:kitNumber ?kit . ?r ct:recordOfKit ?k ; ct:accountabilityType ct:AcctDispensed ;
+      ct:accountabilitySubject/ct:subjectKey ?key . }
+  expect: [["1001", "K0001"]]
+- id: CQ28
+  area: accountability
+  question: Which kits were quarantined, where are they held, and when were they released?
+  query: |
+    SELECT ?kit ?site ?q ?r WHERE { ?k ct:kitNumber ?kit ; ct:heldAt/ct:siteId ?site ; ct:quarantinedOn ?q ; ct:releasedOn ?r . }
+  expect: [["K0001", "SITE-01", "2026-02-03", "2026-02-06"]]
+- id: CQ29
+  area: deviations
+  question: Which study-drug deviations concern which dose and kit?
+  query: |
+    SELECT ?dev ?dose ?kit WHERE { ?dev ct:relatedDose/ct:doseId ?dose ; ct:relatedKit/ct:kitNumber ?kit . }
+  expect: [[ex:dev4, "2", "K0001"]]
+gaps:
+- id: GAP03
+  question: Which schedule-of-activities items are billable to insurance versus paid by the sponsor?
+  why: trial billing / coverage analysis is out of scope for this version (the RCM ontology is a separate project)
+- id: GAP04
+  question: Did each subject meet every eligibility criterion at screening?
+  why: criteria are modelled, but subject-level eligibility assessments are not
+- id: GAP05
+  question: When is each active subject's next visit due, and how many visits are due this week across sites?
+  why: answerable in Cypher (agent tool) but not as a static competency query; needs the as-of date and date arithmetic

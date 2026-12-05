@@ -1,0 +1,47 @@
+# Trial Conduct reference data: safety module. Codes follow CDISC controlled terminology where it has a code list
+# (AESEV, OUT, ACN); seriousness criteria carry the NCI Thesaurus code the FHIR AE Clinical Research IG uses.
+@prefix ct:   <https://w3id.org/open-ct/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ct:SevMild     a ct:AeSeverity ; ct:code "MILD" ; rdfs:label "Mild"@en .
+ct:SevModerate a ct:AeSeverity ; ct:code "MODERATE" ; rdfs:label "Moderate"@en .
+ct:SevSevere   a ct:AeSeverity ; ct:code "SEVERE" ; rdfs:label "Severe"@en .
+
+ct:SerDeath           a ct:SeriousnessCriterion ; ct:code "SER_DEATH" ; rdfs:label "Results in death"@en ; rdfs:seeAlso "NCIt C48275" .
+ct:SerLifeThreatening a ct:SeriousnessCriterion ; ct:code "SER_LIFE_THREATENING" ; rdfs:label "Is life threatening"@en ; rdfs:seeAlso "NCIt C84266" .
+ct:SerHospitalization a ct:SeriousnessCriterion ; ct:code "SER_HOSPITALIZATION" ; rdfs:label "Requires or prolongs hospitalization"@en ; rdfs:seeAlso "NCIt C83052" .
+ct:SerDisability      a ct:SeriousnessCriterion ; ct:code "SER_DISABILITY" ; rdfs:label "Persistent or significant disability"@en ; rdfs:seeAlso "NCIt C11338" .
+ct:SerCongenital      a ct:SeriousnessCriterion ; ct:code "SER_CONGENITAL" ; rdfs:label "Congenital anomaly or birth defect"@en ; rdfs:seeAlso "NCIt C83117" .
+ct:SerMedImportant    a ct:SeriousnessCriterion ; ct:code "SER_MED_IMPORTANT" ; rdfs:label "Other medically important condition"@en ; rdfs:seeAlso "NCIt C82521" .
+ct:SerIntervention    a ct:SeriousnessCriterion ; ct:code "SER_INTERVENTION" ; rdfs:label "Required intervention to prevent impairment"@en ; rdfs:seeAlso "NCIt C201939" .
+
+# AEREL is sponsor-defined in SDTM; RELATED covers two-level scales.
+ct:CausNotRelated a ct:AeCausality ; ct:code "NOT_RELATED" ; rdfs:label "Not related"@en .
+ct:CausUnlikely   a ct:AeCausality ; ct:code "UNLIKELY" ; rdfs:label "Unlikely related"@en .
+ct:CausPossible   a ct:AeCausality ; ct:code "POSSIBLE" ; rdfs:label "Possibly related"@en .
+ct:CausProbable   a ct:AeCausality ; ct:code "PROBABLE" ; rdfs:label "Probably related"@en .
+ct:CausDefinite   a ct:AeCausality ; ct:code "DEFINITE" ; rdfs:label "Definitely related"@en .
+ct:CausRelated    a ct:AeCausality ; ct:code "RELATED" ; rdfs:label "Related"@en .
+
+# CDISC OUT
+ct:OutRecovered    a ct:AeOutcome ; ct:code "RECOVERED" ; rdfs:label "Recovered/resolved"@en .
+ct:OutSequelae     a ct:AeOutcome ; ct:code "RECOVERED_SEQUELAE" ; rdfs:label "Recovered/resolved with sequelae"@en .
+ct:OutRecovering   a ct:AeOutcome ; ct:code "RECOVERING" ; rdfs:label "Recovering/resolving"@en .
+ct:OutNotRecovered a ct:AeOutcome ; ct:code "NOT_RECOVERED" ; rdfs:label "Not recovered/not resolved"@en .
+ct:OutFatal        a ct:AeOutcome ; ct:code "FATAL" ; rdfs:label "Fatal"@en .
+ct:OutUnknown      a ct:AeOutcome ; ct:code "OUTCOME_UNKNOWN" ; rdfs:label "Unknown"@en .
+
+# CDISC ACN
+ct:ActNotChanged  a ct:ActionTaken ; ct:code "DOSE_NOT_CHANGED" ; rdfs:label "Dose not changed"@en .
+ct:ActReduced     a ct:ActionTaken ; ct:code "DOSE_REDUCED" ; rdfs:label "Dose reduced"@en .
+ct:ActIncreased   a ct:ActionTaken ; ct:code "DOSE_INCREASED" ; rdfs:label "Dose increased"@en .
+ct:ActInterrupted a ct:ActionTaken ; ct:code "DRUG_INTERRUPTED" ; rdfs:label "Drug interrupted"@en .
+ct:ActWithdrawn   a ct:ActionTaken ; ct:code "DRUG_WITHDRAWN" ; rdfs:label "Drug withdrawn"@en .
+ct:ActNotApplicable a ct:ActionTaken ; ct:code "ACTION_NOT_APPLICABLE" ; rdfs:label "Not applicable"@en .
+ct:ActUnknown     a ct:ActionTaken ; ct:code "ACTION_UNKNOWN" ; rdfs:label "Unknown"@en .
+
+ct:RecipientSponsor   a ct:ReportRecipient ; ct:code "RECIPIENT_SPONSOR" ; rdfs:label "Sponsor"@en .
+ct:RecipientRegulator a ct:ReportRecipient ; ct:code "RECIPIENT_REGULATOR" ; rdfs:label "Regulatory authority"@en .
+ct:RecipientEthics    a ct:ReportRecipient ; ct:code "RECIPIENT_ETHICS" ; rdfs:label "Ethics committee / IRB"@en .
+ct:ReportInitial  a ct:SafetyReportType ; ct:code "REPORT_INITIAL" ; rdfs:label "Initial"@en .
+ct:ReportFollowUp a ct:SafetyReportType ; ct:code "REPORT_FOLLOW_UP" ; rdfs:label "Follow-up"@en .

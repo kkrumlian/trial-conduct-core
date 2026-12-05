@@ -1,0 +1,110 @@
+@prefix ct:   <https://w3id.org/open-ct/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<https://w3id.org/open-ct/ontology/dosing> a owl:Ontology ;
+    owl:imports <https://w3id.org/open-ct/ontology/conduct> ;
+    dct:title "Trial Conduct Ontology: dosing and drug accountability"@en ;
+    dct:description """What each arm should be given (per protocol version), what each subject was given, and where every
+kit of study drug went. Aligned with CDISC SDTM EX and DA and FHIR MedicationAdministration. Compliance, wrong
+treatment and overdue returns are conclusions: rules and queries compute them, they are never stored."""@en ;
+    owl:versionInfo "0.1.0" .
+
+#################################################################
+# 1. Classes
+#################################################################
+
+ct:InvestigationalProduct a owl:Class ; rdfs:label "Investigational product"@en ; ct:fhirElement "Medication" ; ct:sdtmElement "EXTRT" ;
+    rdfs:comment "A study drug, comparator or placebo used in the study."@en .
+ct:DosingRegimen a owl:Class ; rdfs:label "Dosing regimen"@en ; ct:fhirElement "MedicationRequest / ActivityDefinition.dosage" ;
+    rdfs:comment "What an arm should be given under one protocol version: product, dose, units per day and the accepted compliance range."@en .
+ct:DoseAdministration a owl:Class ; rdfs:label "Dose administration"@en ; ct:fhirElement "MedicationAdministration" ; ct:sdtmElement "EX" ;
+    rdfs:comment "Study drug given to (or recorded as not given to) a subject on a date or over a period at one constant dose."@en .
+ct:DrugKit a owl:Class ; rdfs:label "Drug kit"@en ; ct:fhirElement "Medication (batch)" ;
+    rdfs:comment "One numbered container of study drug held at a site."@en .
+ct:AccountabilityRecord a owl:Class ; rdfs:label "Accountability record"@en ; ct:fhirElement "MedicationDispense / SupplyDelivery" ; ct:sdtmElement "DA" ;
+    rdfs:comment "A movement of a kit: received at site, dispensed, returned, lost or destroyed, with the number of units."@en .
+ct:DoseStatus a owl:Class ; rdfs:label "Dose status"@en ; ct:referenceData true ; ct:fhirElement "MedicationAdministration.status" ; ct:sdtmElement "ECOCCUR" ;
+    rdfs:comment "Whether the dose was given."@en .
+ct:AccountabilityType a owl:Class ; rdfs:label "Accountability type"@en ; ct:referenceData true ; ct:sdtmElement "DATESTCD" ;
+    rdfs:comment "The kind of kit movement."@en .
+
+#################################################################
+# 2. Object properties
+#################################################################
+
+ct:regimenForArm a owl:ObjectProperty ; rdfs:label "regimen for arm"@en ; rdfs:domain ct:DosingRegimen ; rdfs:range ct:Arm ;
+    rdfs:comment "The arm the regimen applies to."@en .
+ct:regimenInVersion a owl:ObjectProperty ; rdfs:label "regimen in version"@en ; rdfs:domain ct:DosingRegimen ; rdfs:range ct:ProtocolVersion ;
+    rdfs:comment "The protocol version that defines the regimen. The regimen in force on a date is the latest effective version's."@en .
+ct:regimenProduct a owl:ObjectProperty ; rdfs:label "regimen product"@en ; rdfs:domain ct:DosingRegimen ; rdfs:range ct:InvestigationalProduct ;
+    rdfs:comment "The product to give."@en .
+ct:dosedSubject a owl:ObjectProperty ; rdfs:label "dosed subject"@en ; rdfs:domain ct:DoseAdministration ; rdfs:range ct:StudySubject ;
+    ct:sdtmElement "USUBJID" ; ct:fhirElement "MedicationAdministration.subject" ; rdfs:comment "The subject who was (or was not) given the dose."@en .
+ct:productGiven a owl:ObjectProperty ; rdfs:label "product given"@en ; rdfs:domain ct:DoseAdministration ; rdfs:range ct:InvestigationalProduct ;
+    ct:sdtmElement "EXTRT" ; ct:fhirElement "MedicationAdministration.medication" ; rdfs:comment "The product given."@en .
+ct:doseStatus a owl:ObjectProperty ; rdfs:label "dose status"@en ; rdfs:domain ct:DoseAdministration ; rdfs:range ct:DoseStatus ;
+    rdfs:comment "Given or not given."@en .
+ct:fromKit a owl:ObjectProperty ; rdfs:label "from kit"@en ; rdfs:domain ct:DoseAdministration ; rdfs:range ct:DrugKit ;
+    ct:sdtmElement "EXREFID" ; rdfs:comment "The kit the dose came from, where recorded."@en .
+ct:kitProduct a owl:ObjectProperty ; rdfs:label "kit product"@en ; rdfs:domain ct:DrugKit ; rdfs:range ct:InvestigationalProduct ;
+    rdfs:comment "What the kit contains."@en .
+ct:heldAt a owl:ObjectProperty ; rdfs:label "held at"@en ; rdfs:domain ct:DrugKit ; rdfs:range ct:Site ;
+    rdfs:comment "The site the kit was shipped to."@en .
+ct:recordOfKit a owl:ObjectProperty ; rdfs:label "record of kit"@en ; rdfs:domain ct:AccountabilityRecord ; rdfs:range ct:DrugKit ;
+    ct:sdtmElement "DAREFID" ; rdfs:comment "The kit that moved."@en .
+ct:accountabilityType a owl:ObjectProperty ; rdfs:label "accountability type"@en ; rdfs:domain ct:AccountabilityRecord ; rdfs:range ct:AccountabilityType ;
+    rdfs:comment "Received, dispensed, returned, lost or destroyed."@en .
+ct:accountabilitySubject a owl:ObjectProperty ; rdfs:label "accountability subject"@en ; rdfs:domain ct:AccountabilityRecord ; rdfs:range ct:StudySubject ;
+    rdfs:comment "The subject the kit was dispensed to, returned by or lost by."@en .
+ct:relatedDose a owl:ObjectProperty ; rdfs:label "related dose"@en ; rdfs:domain ct:ProtocolDeviation ; rdfs:range ct:DoseAdministration ;
+    rdfs:comment "The dose a deviation is about."@en .
+ct:relatedKit a owl:ObjectProperty ; rdfs:label "related kit"@en ; rdfs:domain ct:ProtocolDeviation ; rdfs:range ct:DrugKit ;
+    rdfs:comment "The kit a deviation is about."@en .
+
+#################################################################
+# 3. Datatype properties
+#################################################################
+
+ct:productCode a owl:DatatypeProperty ; rdfs:label "product code"@en ; rdfs:domain ct:InvestigationalProduct ; rdfs:range xsd:string ;
+    rdfs:comment "The product's code within the study."@en .
+ct:plannedDose a owl:DatatypeProperty ; rdfs:label "planned dose"@en ; rdfs:domain ct:DosingRegimen ; rdfs:range xsd:decimal ;
+    rdfs:comment "Dose per administration (0 for placebo)."@en .
+ct:doseUnit a owl:DatatypeProperty ; rdfs:label "dose unit"@en ; rdfs:range xsd:string ; ct:sdtmElement "EXDOSU" ;
+    rdfs:comment "Unit of the planned or given dose, e.g. mg."@en .
+ct:unitsPerDay a owl:DatatypeProperty ; rdfs:label "units per day"@en ; rdfs:domain ct:DosingRegimen ; rdfs:range xsd:integer ;
+    rdfs:comment "Capsules, tablets or other countable units a subject should use each day. Used to compute compliance."@en .
+ct:minCompliancePercent a owl:DatatypeProperty ; rdfs:label "minimum compliance (%)"@en ; rdfs:domain ct:DosingRegimen ; rdfs:range xsd:integer ;
+    rdfs:comment "Lowest acceptable compliance in the protocol."@en .
+ct:maxCompliancePercent a owl:DatatypeProperty ; rdfs:label "maximum compliance (%)"@en ; rdfs:domain ct:DosingRegimen ; rdfs:range xsd:integer ;
+    rdfs:comment "Highest acceptable compliance in the protocol."@en .
+ct:doseId a owl:DatatypeProperty ; rdfs:label "dose ID"@en ; rdfs:domain ct:DoseAdministration ; rdfs:range xsd:string ;
+    ct:sdtmElement "EXSPID, else EXSEQ" ; rdfs:comment "The dose record's number within the subject."@en .
+ct:doseStartOn a owl:DatatypeProperty ; rdfs:label "dose start"@en ; rdfs:domain ct:DoseAdministration ; rdfs:range xsd:date ;
+    ct:sdtmElement "EXSTDTC" ; rdfs:comment "First day at this dose (or the day it was due)."@en .
+ct:doseEndOn a owl:DatatypeProperty ; rdfs:label "dose end"@en ; rdfs:domain ct:DoseAdministration ; rdfs:range xsd:date ;
+    ct:sdtmElement "EXENDTC" ; rdfs:comment "Last day at this dose. Absent while dosing continues."@en .
+ct:doseAmount a owl:DatatypeProperty ; rdfs:label "dose amount"@en ; rdfs:domain ct:DoseAdministration ; rdfs:range xsd:decimal ;
+    ct:sdtmElement "EXDOSE" ; rdfs:comment "Dose given per administration."@en .
+ct:doseReason a owl:DatatypeProperty ; rdfs:label "dose reason"@en ; rdfs:domain ct:DoseAdministration ; rdfs:range xsd:string ;
+    ct:sdtmElement "EXADJ" ; ct:fhirElement "MedicationAdministration.statusReason" ; rdfs:comment "Why the dose was changed or not given."@en .
+ct:kitNumber a owl:DatatypeProperty ; rdfs:label "kit number"@en ; rdfs:domain ct:DrugKit ; rdfs:range xsd:string ;
+    rdfs:comment "The number printed on the kit."@en .
+ct:lotNumber a owl:DatatypeProperty ; rdfs:label "lot number"@en ; rdfs:domain ct:DrugKit ; rdfs:range xsd:string ;
+    ct:sdtmElement "EXLOT" ; rdfs:comment "Manufacturing lot."@en .
+ct:expiresOn a owl:DatatypeProperty ; rdfs:label "expires on"@en ; rdfs:domain ct:DrugKit ; rdfs:range xsd:date ;
+    rdfs:comment "Last day the kit may be used."@en .
+ct:quarantinedOn a owl:DatatypeProperty ; rdfs:label "quarantined on"@en ; rdfs:domain ct:DrugKit ; rdfs:range xsd:date ;
+    rdfs:comment "Date the kit was set aside, e.g. after a temperature excursion."@en .
+ct:releasedOn a owl:DatatypeProperty ; rdfs:label "released on"@en ; rdfs:domain ct:DrugKit ; rdfs:range xsd:date ;
+    rdfs:comment "Date a quarantined kit was cleared for use."@en .
+ct:recordedOn a owl:DatatypeProperty ; rdfs:label "recorded on"@en ; rdfs:domain ct:AccountabilityRecord ; rdfs:range xsd:date ;
+    ct:sdtmElement "DADTC" ; rdfs:comment "Date of the movement."@en .
+ct:units a owl:DatatypeProperty ; rdfs:label "units"@en ; rdfs:domain ct:AccountabilityRecord ; rdfs:range xsd:integer ;
+    ct:sdtmElement "DASTRESN" ; rdfs:comment "Number of units (capsules, tablets, vials) moved."@en .
+
+[] a owl:AllDisjointClasses ; owl:members (
+    ct:InvestigationalProduct ct:DosingRegimen ct:DoseAdministration ct:DrugKit ct:AccountabilityRecord ct:DoseStatus
+    ct:AccountabilityType ct:StudySubject ct:VisitOccurrence ct:ProtocolDeviation ct:Arm ct:ProtocolVersion ct:Organization ct:Study ) .

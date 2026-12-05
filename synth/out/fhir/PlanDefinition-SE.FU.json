@@ -1,0 +1,21 @@
+{
+ "resourceType": "PlanDefinition",
+ "id": "SE.FU",
+ "title": "Follow-up",
+ "status": "active",
+ "meta": {
+  "profile": [
+   "http://hl7.org/fhir/uv/vulcan-schedule/StructureDefinition/StudyVisitSoa"
+  ]
+ },
+ "action": [
+  {
+   "title": "Record visit date",
+   "definitionCanonical": "http://example.org/fhir/ActivityDefinition/ACT.VISDAT"
+  },
+  {
+   "title": "Vital signs",
+   "definitionCanonical": "http://example.org/fhir/ActivityDefinition/ACT.VS"
+  }
+ ]
+}

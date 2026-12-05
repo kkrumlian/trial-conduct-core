@@ -1,0 +1,15 @@
+{
+ "resourceType": "ActivityDefinition",
+ "id": "ACT.ECG",
+ "title": "12-lead ECG",
+ "status": "active",
+ "kind": "ServiceRequest",
+ "code": {
+  "coding": [
+   {
+    "system": "http://snomed.info/sct",
+    "code": "29303009"
+   }
+  ]
+ }
+}

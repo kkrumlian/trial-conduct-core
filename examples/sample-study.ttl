@@ -1,0 +1,151 @@
+# Fictional sample study EX-001: design, schedule of activities, forms and two subjects.
+# Planted problems (for the demo): subject 1002's week-2 visit is 5 days late with no deviation recorded,
+# one systolic blood pressure value is outside the plausible range, and a serious adverse event was reported late
+# (with a deviation recorded).
+@prefix ct:  <https://w3id.org/open-ct/ontology#> .
+@prefix ex:  <https://example.org/ct-demo/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:sponsor a ct:Sponsor ; ct:name "Example Pharma (fictional)" .
+ex:pi1 a ct:Investigator ; ct:investigatorId "INV-01" ; ct:name "Dr. Example Investigator" .
+ex:site01 a ct:Site ; ct:siteId "SITE-01" ; ct:name "Example Research Clinic" ; ct:participatesIn ex:study ; ct:principalInvestigator ex:pi1 .
+
+ex:study a ct:Study ; ct:studyId "EX-001" ; ct:title "A fictional phase 2 study of drug X in condition Y" ;
+    ct:phase ct:Phase2 ; ct:sponsoredBy ex:sponsor ; ct:condition ex:condY ;
+    ct:hasProtocolVersion ex:pv1, ex:pv2 ; ct:hasArm ex:armPbo, ex:armAct ; ct:hasEpoch ex:epScr, ex:epTrt, ex:epFu ;
+    ct:hasObjective ex:obj1 .
+ex:condY a ct:Code ; ct:codeSystem "http://snomed.info/sct" ; ct:codeValue "26929004" .
+ex:obj1 a ct:Objective ; ct:text "Change from baseline in score Z at week 4" ; ct:objectiveType ct:ObjectivePrimary ; ct:key "OBJ|EX-001|1" .
+ex:pv1 a ct:ProtocolVersion ; ct:versionId "v1" ; ct:effectiveFrom "2026-01-01"^^xsd:date ; ct:key "PV|EX-001|v1" ;
+    ct:hasCriterion ex:inc1 .
+ex:pv2 a ct:ProtocolVersion ; ct:versionId "v2" ; ct:effectiveFrom "2026-09-01"^^xsd:date ; ct:supersedes ex:pv1 ; ct:key "PV|EX-001|v2" .
+ex:inc1 a ct:EligibilityCriterion ; ct:text "Age 50 to 85 years" ; ct:criterionType ct:Inclusion ; ct:key "CRIT|EX-001|v1|I1" .
+
+ex:armPbo a ct:Arm ; ct:name "Placebo" ; ct:oid "ARM.PBO" ; ct:key "ARM|EX-001|ARM.PBO" .
+ex:armAct a ct:Arm ; ct:name "Drug X 10 mg" ; ct:oid "ARM.ACT" ; ct:key "ARM|EX-001|ARM.ACT" .
+ex:epScr a ct:Epoch ; ct:name "Screening" ; ct:epochType ct:EpochScreening ; ct:oid "EP.SCR" ; ct:key "EP|EX-001|EP.SCR" .
+ex:epTrt a ct:Epoch ; ct:name "Treatment" ; ct:epochType ct:EpochTreatment ; ct:oid "EP.TRT" ; ct:key "EP|EX-001|EP.TRT" .
+ex:epFu  a ct:Epoch ; ct:name "Follow-up" ; ct:epochType ct:EpochFollowUp ; ct:oid "EP.FU" ; ct:key "EP|EX-001|EP.FU" .
+
+# Schedule of activities (protocol v1)
+ex:vSCR a ct:PlannedVisit ; ct:oid "SE.SCR" ; ct:name "Screening" ; ct:visitType ct:VisitScheduled ; ct:inEpoch ex:epScr ;
+    ct:inProtocolVersion ex:pv1 ; ct:orderNumber 1 ; ct:expectsForm ex:fVS ; ct:key "VIS|EX-001|v1|SE.SCR" .
+ex:vBL a ct:PlannedVisit ; ct:oid "SE.BL" ; ct:name "Baseline (Day 0)" ; ct:visitType ct:VisitScheduled ; ct:inEpoch ex:epTrt ;
+    ct:isAnchor true ; ct:inProtocolVersion ex:pv1 ; ct:orderNumber 2 ; ct:expectsForm ex:fVS ; ct:key "VIS|EX-001|v1|SE.BL" .
+ex:vW2 a ct:PlannedVisit ; ct:oid "SE.W2" ; ct:name "Week 2" ; ct:visitType ct:VisitScheduled ; ct:inEpoch ex:epTrt ;
+    ct:inProtocolVersion ex:pv1 ; ct:orderNumber 3 ; ct:expectsForm ex:fVS ; ct:key "VIS|EX-001|v1|SE.W2" .
+ex:vET a ct:PlannedVisit ; ct:oid "SE.ET" ; ct:name "Early termination" ; ct:visitType ct:VisitEarlyTermination ;
+    ct:inProtocolVersion ex:pv1 ; ct:orderNumber 9 ; ct:key "VIS|EX-001|v1|SE.ET" .
+ex:tSCR a ct:TimingConstraint ; ct:constrains ex:vSCR ; ct:relativeTo ex:vBL ;
+    ct:targetOffsetDays -14 ; ct:earliestOffsetDays -21 ; ct:latestOffsetDays -1 ; ct:key "TC|EX-001|v1|SE.SCR" .
+ex:tW2 a ct:TimingConstraint ; ct:constrains ex:vW2 ; ct:relativeTo ex:vBL ;
+    ct:targetOffsetDays 14 ; ct:earliestOffsetDays 12 ; ct:latestOffsetDays 16 ; ct:key "TC|EX-001|v1|SE.W2" .
+
+ex:aVS a ct:PlannedActivity ; ct:name "Vital signs" ; ct:oid "ACT.VS" ; ct:activityCode ex:codeVS ; ct:collectedOn ex:fVS ; ct:key "ACT|EX-001|v1|ACT.VS" ;
+    ct:inProtocolVersion ex:pv1 .
+ex:codeVS a ct:Code ; ct:codeSystem "http://snomed.info/sct" ; ct:codeValue "61746007" .
+ex:saSCRvs a ct:ScheduledActivity ; ct:atVisit ex:vSCR ; ct:ofActivity ex:aVS ; ct:required true ; ct:key "SA|EX-001|v1|SE.SCR|ACT.VS" .
+ex:saBLvs  a ct:ScheduledActivity ; ct:atVisit ex:vBL ; ct:ofActivity ex:aVS ; ct:required true ; ct:key "SA|EX-001|v1|SE.BL|ACT.VS" .
+ex:saW2vs  a ct:ScheduledActivity ; ct:atVisit ex:vW2 ; ct:ofActivity ex:aVS ; ct:required true ; ct:key "SA|EX-001|v1|SE.W2|ACT.VS" .
+
+# Forms (ODM metadata)
+ex:fVS a ct:FormDefinition ; ct:oid "F.VS" ; ct:name "Vital signs" ; ct:inProtocolVersion ex:pv1 ; ct:hasItemGroup ex:igVS ; ct:key "FORM|EX-001|v1|F.VS" .
+ex:igVS a ct:ItemGroupDefinition ; ct:oid "IG.VS" ; ct:name "Vital signs" ; ct:repeating false ;
+    ct:hasItemRef ex:irSYS, ex:irPERF ; ct:key "IG|EX-001|v1|IG.VS" .
+ex:irSYS a ct:ItemRef ; ct:refersTo ex:iSYS ; ct:mandatory true ; ct:orderNumber 1 ; ct:key "IR|EX-001|v1|IG.VS|I.SYSBP" .
+ex:irPERF a ct:ItemRef ; ct:refersTo ex:iPERF ; ct:mandatory false ; ct:orderNumber 2 ; ct:key "IR|EX-001|v1|IG.VS|I.VSPERF" .
+ex:iSYS a ct:ItemDefinition ; ct:oid "I.SYSBP" ; ct:name "Systolic BP" ; ct:question "Systolic blood pressure" ;
+    ct:dataType ct:TypeInteger ; ct:unit ex:mmHg ; ct:rangeLow 60.0 ; ct:rangeHigh 250.0 ; ct:key "ITEM|EX-001|v1|I.SYSBP" .
+ex:iPERF a ct:ItemDefinition ; ct:oid "I.VSPERF" ; ct:name "Vital signs performed" ; ct:dataType ct:TypeText ;
+    ct:usesCodeList ex:clNY ; ct:key "ITEM|EX-001|v1|I.VSPERF" .
+ex:mmHg a ct:MeasurementUnit ; ct:oid "MU.MMHG" ; ct:symbol "mmHg" ; ct:key "MU|EX-001|v1|MU.MMHG" .
+ex:clNY a ct:CodeList ; ct:oid "CL.NY" ; ct:name "No/Yes" ; ct:hasCodeListItem ex:clN, ex:clY ; ct:key "CL|EX-001|v1|CL.NY" .
+ex:clN a ct:CodeListItem ; ct:codedValue "N" ; ct:decode "No" ; ct:key "CLI|EX-001|v1|CL.NY|N" .
+ex:clY a ct:CodeListItem ; ct:codedValue "Y" ; ct:decode "Yes" ; ct:key "CLI|EX-001|v1|CL.NY|Y" .
+
+# Subjects
+ex:s1001 a ct:StudySubject ; ct:studyId "EX-001" ; ct:subjectKey "1001" ; ct:inStudy ex:study ; ct:enrolledAt ex:site01 ;
+    ct:assignedArm ex:armAct ; ct:subjectStatus ct:SubjectCompleted ; ct:screenedOn "2026-02-02"^^xsd:date ;
+    ct:referenceStartDate "2026-02-17"^^xsd:date .
+ex:c1001 a ct:InformedConsent ; ct:consentOf ex:s1001 ; ct:signedOn "2026-02-02"^^xsd:date ; ct:consentedVersion ex:pv1 ; ct:key "IC|EX-001|1001|v1" .
+ex:o1001scr a ct:VisitOccurrence ; ct:forSubject ex:s1001 ; ct:occurrenceOf ex:vSCR ; ct:repeatKey "1" ; ct:visitStatus ct:VisitCompleted ;
+    ct:visitDate "2026-02-03"^^xsd:date ; ct:studyDay -14 ; ct:key "VO|EX-001|1001|SE.SCR|1" .
+ex:o1001bl a ct:VisitOccurrence ; ct:forSubject ex:s1001 ; ct:occurrenceOf ex:vBL ; ct:repeatKey "1" ; ct:visitStatus ct:VisitCompleted ;
+    ct:visitDate "2026-02-17"^^xsd:date ; ct:studyDay 0 ; ct:key "VO|EX-001|1001|SE.BL|1" .
+ex:o1001w2 a ct:VisitOccurrence ; ct:forSubject ex:s1001 ; ct:occurrenceOf ex:vW2 ; ct:repeatKey "1" ; ct:visitStatus ct:VisitCompleted ;
+    ct:visitDate "2026-03-02"^^xsd:date ; ct:studyDay 13 ; ct:key "VO|EX-001|1001|SE.W2|1" .
+ex:fi1001scr a ct:FormInstance ; ct:instanceOf ex:fVS ; ct:collectedAt ex:o1001scr ; ct:hasItemValue ex:v1001scrSys ; ct:key "FI|EX-001|1001|SE.SCR|1|F.VS" .
+ex:v1001scrSys a ct:ItemValue ; ct:valueFor ex:iSYS ; ct:value "128" ; ct:key "IV|EX-001|1001|SE.SCR|1|F.VS|1|I.SYSBP" ;
+    ct:hasAudit ex:au1 .
+ex:au1 a ct:AuditRecord ; ct:transactionType ct:TxInsert ; ct:changedBy "U.SITE01" ; ct:changedAt "2026-02-03T10:15:00"^^xsd:dateTime ; ct:key "AU|1" .
+ex:fi1001bl a ct:FormInstance ; ct:instanceOf ex:fVS ; ct:collectedAt ex:o1001bl ; ct:hasItemValue ex:v1001blSys ; ct:key "FI|EX-001|1001|SE.BL|1|F.VS" .
+ex:v1001blSys a ct:ItemValue ; ct:valueFor ex:iSYS ; ct:value "131" ; ct:key "IV|EX-001|1001|SE.BL|1|F.VS|1|I.SYSBP" .
+ex:fi1001w2 a ct:FormInstance ; ct:instanceOf ex:fVS ; ct:collectedAt ex:o1001w2 ; ct:hasItemValue ex:v1001w2Sys, ex:v1001w2Perf ; ct:key "FI|EX-001|1001|SE.W2|1|F.VS" .
+ex:v1001w2Sys a ct:ItemValue ; ct:valueFor ex:iSYS ; ct:value "126" ; ct:key "IV|EX-001|1001|SE.W2|1|F.VS|1|I.SYSBP" .
+ex:v1001w2Perf a ct:ItemValue ; ct:valueFor ex:iPERF ; ct:value "Y" ; ct:key "IV|EX-001|1001|SE.W2|1|F.VS|1|I.VSPERF" .
+
+ex:s1002 a ct:StudySubject ; ct:studyId "EX-001" ; ct:subjectKey "1002" ; ct:inStudy ex:study ; ct:enrolledAt ex:site01 ;
+    ct:assignedArm ex:armPbo ; ct:subjectStatus ct:SubjectCompleted ; ct:screenedOn "2026-03-01"^^xsd:date ;
+    ct:referenceStartDate "2026-03-16"^^xsd:date .
+ex:c1002 a ct:InformedConsent ; ct:consentOf ex:s1002 ; ct:signedOn "2026-03-01"^^xsd:date ; ct:consentedVersion ex:pv1 ; ct:key "IC|EX-001|1002|v1" .
+ex:o1002scr a ct:VisitOccurrence ; ct:forSubject ex:s1002 ; ct:occurrenceOf ex:vSCR ; ct:repeatKey "1" ; ct:visitStatus ct:VisitCompleted ;
+    ct:visitDate "2026-03-02"^^xsd:date ; ct:studyDay -14 ; ct:key "VO|EX-001|1002|SE.SCR|1" .
+ex:o1002bl a ct:VisitOccurrence ; ct:forSubject ex:s1002 ; ct:occurrenceOf ex:vBL ; ct:repeatKey "1" ; ct:visitStatus ct:VisitCompleted ;
+    ct:visitDate "2026-03-16"^^xsd:date ; ct:studyDay 0 ; ct:key "VO|EX-001|1002|SE.BL|1" .
+ex:o1002w2 a ct:VisitOccurrence ; ct:forSubject ex:s1002 ; ct:occurrenceOf ex:vW2 ; ct:repeatKey "1" ; ct:visitStatus ct:VisitCompleted ;
+    ct:visitDate "2026-04-06"^^xsd:date ; ct:studyDay 21 ; ct:key "VO|EX-001|1002|SE.W2|1" .
+ex:fi1002scr a ct:FormInstance ; ct:instanceOf ex:fVS ; ct:collectedAt ex:o1002scr ; ct:hasItemValue ex:v1002scrSys ; ct:key "FI|EX-001|1002|SE.SCR|1|F.VS" .
+ex:v1002scrSys a ct:ItemValue ; ct:valueFor ex:iSYS ; ct:value "141" ; ct:key "IV|EX-001|1002|SE.SCR|1|F.VS|1|I.SYSBP" .
+ex:fi1002bl a ct:FormInstance ; ct:instanceOf ex:fVS ; ct:collectedAt ex:o1002bl ; ct:hasItemValue ex:v1002blSys ; ct:key "FI|EX-001|1002|SE.BL|1|F.VS" .
+ex:v1002blSys a ct:ItemValue ; ct:valueFor ex:iSYS ; ct:value "290" ; ct:key "IV|EX-001|1002|SE.BL|1|F.VS|1|I.SYSBP" .
+ex:q1 a ct:DataQuery ; ct:raisedOn ex:v1002blSys ; ct:queryStatus ct:QueryClosed ; ct:openedOn "2026-03-18"^^xsd:date ;
+    ct:closedOn "2026-03-25"^^xsd:date ; ct:text "Please confirm systolic BP of 290." ; ct:key "Q|EX-001|1" .
+ex:fi1002w2 a ct:FormInstance ; ct:instanceOf ex:fVS ; ct:collectedAt ex:o1002w2 ; ct:hasItemValue ex:v1002w2Sys ; ct:key "FI|EX-001|1002|SE.W2|1|F.VS" .
+ex:v1002w2Sys a ct:ItemValue ; ct:valueFor ex:iSYS ; ct:value "138" ; ct:key "IV|EX-001|1002|SE.W2|1|F.VS|1|I.SYSBP" ;
+    ct:hasAudit ex:au2 .
+ex:au2 a ct:AuditRecord ; ct:transactionType ct:TxUpdate ; ct:changedBy "U.SITE01" ; ct:changedAt "2026-04-07T09:00:00"^^xsd:dateTime ;
+    ct:reasonForChange "Transcription error" ; ct:key "AU|2" .
+ex:dev1 a ct:ProtocolDeviation ; ct:deviationOf ex:s1001 ; ct:deviationCategory ct:DevProcedure ; ct:reportedOn "2026-03-05"^^xsd:date ;
+    ct:text "Weight not measured at week 2" ; ct:key "DEV|EX-001|1" ;
+    ct:deviationClass ct:DevNotImportant ; ct:occurredOn "2026-03-02"^^xsd:date ; ct:resolvedOn "2026-03-20"^^xsd:date ;
+    ct:correctiveAction "Site reminded to weigh subjects at every visit" .
+
+# Dosing: regimens per arm, one subject's doses and kit (with a missed day explained)
+ex:ipX a ct:InvestigationalProduct ; ct:productCode "DRUGX10" ; ct:name "Drug X 10 mg tablet" ; ct:key "IP|EX-001|DRUGX10" .
+ex:ipP a ct:InvestigationalProduct ; ct:productCode "PBO" ; ct:name "Placebo tablet" ; ct:key "IP|EX-001|PBO" .
+ex:regX a ct:DosingRegimen ; ct:regimenForArm ex:armAct ; ct:regimenInVersion ex:pv1 ; ct:regimenProduct ex:ipX ; ct:plannedDose 10.0 ;
+    ct:doseUnit "mg" ; ct:unitsPerDay 1 ; ct:minCompliancePercent 80 ; ct:maxCompliancePercent 120 ; ct:key "REG|EX-001|v1|ARM.ACT|DRUGX10" .
+ex:regP a ct:DosingRegimen ; ct:regimenForArm ex:armPbo ; ct:regimenInVersion ex:pv1 ; ct:regimenProduct ex:ipP ; ct:plannedDose 0.0 ;
+    ct:doseUnit "mg" ; ct:unitsPerDay 1 ; ct:minCompliancePercent 80 ; ct:maxCompliancePercent 120 ; ct:key "REG|EX-001|v1|ARM.PBO|PBO" .
+ex:kit1 a ct:DrugKit ; ct:kitNumber "K0001" ; ct:kitProduct ex:ipX ; ct:heldAt ex:site01 ; ct:lotNumber "LOT-7" ; ct:expiresOn "2027-01-31"^^xsd:date ;
+    ct:quarantinedOn "2026-02-03"^^xsd:date ; ct:releasedOn "2026-02-06"^^xsd:date ; ct:key "KIT|EX-001|K0001" .
+ex:acct1 a ct:AccountabilityRecord ; ct:recordOfKit ex:kit1 ; ct:accountabilityType ct:AcctReceived ; ct:recordedOn "2026-02-01"^^xsd:date ; ct:units 20 ; ct:key "ACCT|EX-001|1" .
+ex:acct2 a ct:AccountabilityRecord ; ct:recordOfKit ex:kit1 ; ct:accountabilityType ct:AcctDispensed ; ct:accountabilitySubject ex:s1001 ;
+    ct:recordedOn "2026-02-17"^^xsd:date ; ct:units 20 ; ct:key "ACCT|EX-001|2" .
+ex:acct3 a ct:AccountabilityRecord ; ct:recordOfKit ex:kit1 ; ct:accountabilityType ct:AcctReturned ; ct:accountabilitySubject ex:s1001 ;
+    ct:recordedOn "2026-03-02"^^xsd:date ; ct:units 8 ; ct:key "ACCT|EX-001|3" .
+ex:dose1 a ct:DoseAdministration ; ct:dosedSubject ex:s1001 ; ct:doseId "1" ; ct:doseStatus ct:DoseGiven ; ct:productGiven ex:ipX ; ct:fromKit ex:kit1 ;
+    ct:doseStartOn "2026-02-17"^^xsd:date ; ct:doseEndOn "2026-02-25"^^xsd:date ; ct:doseAmount 10.0 ; ct:doseUnit "mg" ; ct:key "DOSE|EX-001|1001|1" .
+ex:dose2 a ct:DoseAdministration ; ct:dosedSubject ex:s1001 ; ct:doseId "2" ; ct:doseStatus ct:DoseNotGiven ; ct:productGiven ex:ipX ;
+    ct:doseStartOn "2026-02-26"^^xsd:date ; ct:doseEndOn "2026-02-26"^^xsd:date ; ct:doseReason "Held while in hospital" ; ct:key "DOSE|EX-001|1001|2" .
+ex:dev4 a ct:ProtocolDeviation ; ct:deviationOf ex:s1001 ; ct:deviationCategory ct:DevStudyDrug ; ct:deviationClass ct:DevNotImportant ;
+    ct:relatedDose ex:dose2 ; ct:relatedKit ex:kit1 ; ct:occurredOn "2026-02-26"^^xsd:date ; ct:reportedOn "2026-03-02"^^xsd:date ; ct:resolvedOn "2026-03-02"^^xsd:date ;
+    ct:text "One dose missed" ; ct:key "DEV|EX-001|4" .
+
+# Safety: a mild headache, and a serious event (syncope) that the site reported to the sponsor four days after hearing of it
+ex:ae1 a ct:AdverseEvent ; ct:experiencedBy ex:s1002 ; ct:aeId "1" ; ct:verbatimTerm "bad headache" ; ct:preferredTerm "Headache" ;
+    ct:bodySystem "Nervous system disorders" ; ct:startedOn "2026-03-18"^^xsd:date ; ct:endedOn "2026-03-19"^^xsd:date ; ct:serious false ;
+    ct:aeSeverity ct:SevMild ; ct:causality ct:CausUnlikely ; ct:aeOutcome ct:OutRecovered ; ct:actionTaken ct:ActNotChanged ;
+    ct:toxicityGrade 1 ; ct:eventCode ex:codeHeadache ; ct:key "AE|EX-001|1002|1" .
+ex:codeHeadache a ct:Code ; ct:codeSystem "http://snomed.info/sct" ; ct:codeValue "25064002" .
+ex:ae2 a ct:AdverseEvent ; ct:experiencedBy ex:s1001 ; ct:aeId "1" ; ct:verbatimTerm "fainted, admitted overnight" ; ct:preferredTerm "Syncope" ;
+    ct:bodySystem "Nervous system disorders" ; ct:startedOn "2026-02-25"^^xsd:date ; ct:endedOn "2026-02-26"^^xsd:date ;
+    ct:awareOn "2026-02-26"^^xsd:date ; ct:serious true ; ct:seriousnessCriterion ct:SerHospitalization ; ct:aeSeverity ct:SevModerate ;
+    ct:causality ct:CausPossible ; ct:expected false ; ct:aeOutcome ct:OutRecovered ; ct:actionTaken ct:ActInterrupted ; ct:key "AE|EX-001|1001|1" .
+ex:sr1 a ct:SafetyReport ; ct:reportOf ex:ae2 ; ct:reportRecipient ct:RecipientSponsor ; ct:reportType ct:ReportInitial ;
+    ct:submittedOn "2026-03-02"^^xsd:date ; ct:key "SR|EX-001|1" .
+ex:sr2 a ct:SafetyReport ; ct:reportOf ex:ae2 ; ct:reportRecipient ct:RecipientRegulator ; ct:reportType ct:ReportInitial ;
+    ct:submittedOn "2026-03-12"^^xsd:date ; ct:key "SR|EX-001|2" .
+ex:dev3 a ct:ProtocolDeviation ; ct:deviationOf ex:s1001 ; ct:deviationCategory ct:DevSafetyReporting ; ct:deviationClass ct:DevImportant ;
+    ct:relatedAdverseEvent ex:ae2 ; ct:occurredOn "2026-02-28"^^xsd:date ; ct:reportedOn "2026-03-03"^^xsd:date ; ct:resolvedOn "2026-03-10"^^xsd:date ;
+    ct:text "Serious event reported to sponsor after 4 days" ; ct:correctiveAction "Site retrained on 24-hour reporting" ; ct:key "DEV|EX-001|3" .

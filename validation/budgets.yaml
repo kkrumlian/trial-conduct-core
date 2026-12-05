@@ -1,0 +1,19 @@
+# Complexity budgets for the Trial Conduct ontology. quality_report.py fails if any is exceeded.
+# Hard limits: fixed numbers. Ratchets: may never get worse than budgets-baseline.json
+# (run `python validation/quality_report.py --update-baseline` after an intentional improvement).
+hard:
+  max_classes_per_module: 60        # split a module before it passes this
+  max_hierarchy_depth: 3            # subclass only when behaviour or rules differ
+  classes_without_definition: 0
+  classes_without_label: 0
+  properties_without_label: 0
+  undeclared_terms: 0               # typos: terms used but never declared
+  reference_individuals_in_modules: 0   # reference data belongs in reference/, not in the schema
+  deprecated_terms_in_use: 0
+  unexpected_punning: 0             # classes used as values
+allow:
+  punned_properties: []
+ratchet:
+  - untested_classes                # classes with no instance in examples, test files or reference data
+  - unexercised_properties          # properties no example, rule or competency question uses
+  - empty_competency_questions      # questions whose expected answer is empty (prove nothing)

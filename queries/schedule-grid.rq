@@ -1,0 +1,3 @@
+# Schedule of activities: visit x activity
+PREFIX ct: <https://w3id.org/open-ct/ontology#>
+SELECT ?visit ?activity WHERE { ?sa ct:atVisit/ct:oid ?visit ; ct:ofActivity/ct:name ?activity . } ORDER BY ?visit ?activity

@@ -1,0 +1,7 @@
+{
+ "resourceType": "ActivityDefinition",
+ "id": "ACT.DM",
+ "title": "Demographics",
+ "status": "active",
+ "kind": "ServiceRequest"
+}

@@ -1,0 +1,163 @@
+@prefix ct:   <https://w3id.org/open-ct/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<https://w3id.org/open-ct/ontology/conduct> a owl:Ontology ;
+    owl:imports <https://w3id.org/open-ct/ontology> ;
+    dct:title "Trial Conduct Ontology: conduct (subjects, visits, collected data, deviations, queries)"@en ;
+    dct:description """What actually happened in a study: subjects and their consent, visits that took place, the forms
+and item values collected (ODM ClinicalData), audit trail, protocol deviations and data queries."""@en ;
+    owl:versionInfo "0.1.0" .
+
+#################################################################
+# 1. Subjects and consent
+#################################################################
+
+ct:StudySubject a owl:Class ; rdfs:label "Study subject"@en ;
+    ct:fhirElement "ResearchSubject" ; ct:odmElement "ClinicalData/SubjectData" ;
+    rdfs:comment "A person taking part in a study, known only by a pseudonymous subject key."@en .
+ct:InformedConsent a owl:Class ; rdfs:label "Informed consent"@en ; ct:fhirElement "Consent / ResearchSubject.consent" ;
+    rdfs:comment "A subject's signed consent to a specific protocol version."@en .
+
+#################################################################
+# 2. What happened
+#################################################################
+
+ct:VisitOccurrence a owl:Class ; rdfs:label "Visit occurrence"@en ;
+    ct:fhirElement "Encounter" ; ct:odmElement "StudyEventData" ;
+    rdfs:comment "A visit that took place (or was recorded as not done) for a subject."@en .
+ct:FormInstance a owl:Class ; rdfs:label "Form instance"@en ; ct:odmElement "FormData" ; ct:fhirElement "QuestionnaireResponse" ;
+    rdfs:comment "A form completed for a subject at a visit."@en .
+ct:ItemValue a owl:Class ; rdfs:label "Item value"@en ; ct:odmElement "ItemGroupData/ItemData" ; ct:fhirElement "Observation / QuestionnaireResponse.item" ;
+    rdfs:comment "One collected data point on a form instance."@en .
+ct:AuditRecord a owl:Class ; rdfs:label "Audit record"@en ; ct:odmElement "AuditRecord" ; ct:fhirElement "Provenance" ;
+    rdfs:comment "Who changed a value, when, how (insert, update, remove) and why."@en .
+ct:ProtocolDeviation a owl:Class ; rdfs:label "Protocol deviation"@en ; ct:sdtmElement "DV" ;
+    rdfs:comment "A recorded departure from the protocol, such as a visit outside its window or a missed visit."@en .
+ct:DataQuery a owl:Class ; rdfs:label "Data query"@en ;
+    rdfs:comment "A question raised about a collected value, which the site must answer before it is closed."@en .
+
+#################################################################
+# 3. Reference lists (instances in reference/conduct-reference.ttl)
+#################################################################
+
+ct:SubjectStatus a owl:Class ; rdfs:label "Subject status"@en ; ct:fhirElement "ResearchSubject.progress" ;
+    rdfs:comment "Where a subject is in the study: screening, screen failed, enrolled, completed or withdrawn."@en .
+ct:VisitStatus a owl:Class ; rdfs:label "Visit status"@en ;
+    rdfs:comment "Whether a visit was completed or recorded as not done."@en .
+ct:TransactionType a owl:Class ; rdfs:label "Transaction type"@en ; ct:odmElement "@TransactionType" ;
+    rdfs:comment "Insert, update, remove, upsert or context."@en .
+ct:DeviationCategory a owl:Class ; rdfs:label "Deviation category"@en ;
+    rdfs:comment "The kind of protocol deviation."@en .
+ct:DeviationClass a owl:Class ; rdfs:label "Deviation class"@en ; ct:sdtmElement "DVCAT" ;
+    rdfs:comment "Whether a deviation is important: it may affect the subject's rights, safety or the key trial data (ICH E3)."@en .
+ct:QueryStatus a owl:Class ; rdfs:label "Query status"@en ;
+    rdfs:comment "Open, answered or closed."@en .
+
+#################################################################
+# Object properties
+#################################################################
+
+ct:inStudy a owl:ObjectProperty ; rdfs:label "in study"@en ; rdfs:domain ct:StudySubject ; rdfs:range ct:Study ;
+    rdfs:comment "The study the subject is in."@en .
+ct:enrolledAt a owl:ObjectProperty ; rdfs:label "enrolled at"@en ; rdfs:domain ct:StudySubject ; rdfs:range ct:Site ;
+    ct:odmElement "SubjectData/SiteRef" ; rdfs:comment "The site that enrolled the subject."@en .
+ct:assignedArm a owl:ObjectProperty ; rdfs:label "assigned arm"@en ; rdfs:domain ct:StudySubject ; rdfs:range ct:Arm ;
+    ct:fhirElement "ResearchSubject.assignedComparisonGroup" ; rdfs:comment "The arm the subject was randomized to."@en .
+ct:subjectStatus a owl:ObjectProperty ; rdfs:label "subject status"@en ; rdfs:domain ct:StudySubject ; rdfs:range ct:SubjectStatus ;
+    rdfs:comment "The subject's current status."@en .
+ct:consentOf a owl:ObjectProperty ; rdfs:label "consent of"@en ; rdfs:domain ct:InformedConsent ; rdfs:range ct:StudySubject ;
+    rdfs:comment "The subject who signed."@en .
+ct:consentedVersion a owl:ObjectProperty ; rdfs:label "consented version"@en ; rdfs:domain ct:InformedConsent ; rdfs:range ct:ProtocolVersion ;
+    rdfs:comment "The protocol version the consent covers."@en .
+ct:forSubject a owl:ObjectProperty ; rdfs:label "for subject"@en ; rdfs:domain ct:VisitOccurrence ; rdfs:range ct:StudySubject ;
+    rdfs:comment "The subject seen at the visit."@en .
+ct:occurrenceOf a owl:ObjectProperty ; rdfs:label "occurrence of"@en ; rdfs:domain ct:VisitOccurrence ; rdfs:range ct:PlannedVisit ;
+    ct:odmElement "StudyEventData/@StudyEventOID" ; rdfs:comment "The planned visit this occurrence fulfils."@en .
+ct:visitStatus a owl:ObjectProperty ; rdfs:label "visit status"@en ; rdfs:domain ct:VisitOccurrence ; rdfs:range ct:VisitStatus ;
+    rdfs:comment "Completed or not done."@en .
+ct:collectedAt a owl:ObjectProperty ; rdfs:label "collected at"@en ; rdfs:domain ct:FormInstance ; rdfs:range ct:VisitOccurrence ;
+    rdfs:comment "The visit the form was collected at."@en .
+ct:instanceOf a owl:ObjectProperty ; rdfs:label "instance of"@en ; rdfs:domain ct:FormInstance ; rdfs:range ct:FormDefinition ;
+    ct:odmElement "FormData/@FormOID" ; rdfs:comment "The form definition."@en .
+ct:hasItemValue a owl:ObjectProperty ; rdfs:label "has item value"@en ; rdfs:domain ct:FormInstance ; rdfs:range ct:ItemValue ;
+    rdfs:comment "A value collected on the form."@en .
+ct:valueFor a owl:ObjectProperty ; rdfs:label "value for"@en ; rdfs:domain ct:ItemValue ; rdfs:range ct:ItemDefinition ;
+    ct:odmElement "ItemData/@ItemOID" ; rdfs:comment "The item the value answers."@en .
+ct:hasAudit a owl:ObjectProperty ; rdfs:label "has audit"@en ; rdfs:domain ct:ItemValue ; rdfs:range ct:AuditRecord ;
+    rdfs:comment "An audit record for this value."@en .
+ct:transactionType a owl:ObjectProperty ; rdfs:label "transaction type"@en ; rdfs:domain ct:AuditRecord ; rdfs:range ct:TransactionType ;
+    rdfs:comment "Insert, update, remove, upsert or context."@en .
+ct:deviationOf a owl:ObjectProperty ; rdfs:label "deviation of"@en ; rdfs:domain ct:ProtocolDeviation ; rdfs:range ct:StudySubject ;
+    rdfs:comment "The subject the deviation concerns."@en .
+ct:relatedVisit a owl:ObjectProperty ; rdfs:label "related visit"@en ; rdfs:domain ct:ProtocolDeviation ; rdfs:range ct:VisitOccurrence ;
+    rdfs:comment "The visit occurrence the deviation is about (for out-of-window visits)."@en .
+ct:relatedPlannedVisit a owl:ObjectProperty ; rdfs:label "related planned visit"@en ; rdfs:domain ct:ProtocolDeviation ; rdfs:range ct:PlannedVisit ;
+    rdfs:comment "The planned visit the deviation is about (for missed visits, which have no occurrence)."@en .
+ct:deviationCategory a owl:ObjectProperty ; rdfs:label "deviation category"@en ; rdfs:domain ct:ProtocolDeviation ; rdfs:range ct:DeviationCategory ;
+    rdfs:comment "The kind of deviation."@en .
+ct:deviationClass a owl:ObjectProperty ; rdfs:label "deviation class"@en ; rdfs:domain ct:ProtocolDeviation ; rdfs:range ct:DeviationClass ;
+    ct:sdtmElement "DVCAT" ; rdfs:comment "Important or not important, as classified by the study team."@en .
+ct:raisedOn a owl:ObjectProperty ; rdfs:label "raised on"@en ; rdfs:domain ct:DataQuery ; rdfs:range ct:ItemValue ;
+    rdfs:comment "The value the query is about."@en .
+ct:queryStatus a owl:ObjectProperty ; rdfs:label "query status"@en ; rdfs:domain ct:DataQuery ; rdfs:range ct:QueryStatus ;
+    rdfs:comment "Open, answered or closed."@en .
+
+#################################################################
+# Datatype properties
+#################################################################
+
+ct:subjectKey a owl:DatatypeProperty ; rdfs:label "subject key"@en ; rdfs:domain ct:StudySubject ; rdfs:range xsd:string ;
+    ct:odmElement "SubjectData/@SubjectKey" ; rdfs:comment "The pseudonymous subject number. Never a name or medical record number."@en .
+ct:referenceStartDate a owl:DatatypeProperty ; rdfs:label "reference start date"@en ; rdfs:domain ct:StudySubject ; rdfs:range xsd:date ;
+    rdfs:comment "The date of the subject's anchor visit, which is study day 0 for this subject."@en .
+ct:screenedOn a owl:DatatypeProperty ; rdfs:label "screened on"@en ; rdfs:domain ct:StudySubject ; rdfs:range xsd:date ;
+    rdfs:comment "Date screening started."@en .
+ct:withdrawnOn a owl:DatatypeProperty ; rdfs:label "withdrawn on"@en ; rdfs:domain ct:StudySubject ; rdfs:range xsd:date ;
+    rdfs:comment "Date the subject withdrew or was withdrawn."@en .
+ct:signedOn a owl:DatatypeProperty ; rdfs:label "signed on"@en ; rdfs:domain ct:InformedConsent ; rdfs:range xsd:date ;
+    rdfs:comment "Date the consent was signed."@en .
+ct:repeatKey a owl:DatatypeProperty ; rdfs:label "repeat key"@en ; rdfs:range xsd:string ;
+    ct:odmElement "@StudyEventRepeatKey / @ItemGroupRepeatKey" ; rdfs:comment "Distinguishes repeats of the same visit or item group."@en .
+ct:visitDate a owl:DatatypeProperty ; rdfs:label "visit date"@en ; rdfs:domain ct:VisitOccurrence ; rdfs:range xsd:date ;
+    rdfs:comment "The date the visit took place."@en .
+ct:studyDay a owl:DatatypeProperty ; rdfs:label "study day"@en ; rdfs:domain ct:VisitOccurrence ; rdfs:range xsd:integer ;
+    rdfs:comment """Days from the subject's reference start date (anchor visit = 0, negative before it). Computed by the
+loader. Unlike SDTM --DY there is no gap at zero, so offsets subtract cleanly."""@en .
+ct:value a owl:DatatypeProperty ; rdfs:label "value"@en ; rdfs:domain ct:ItemValue ; rdfs:range xsd:string ;
+    ct:odmElement "ItemData/@Value (1.3.2), ItemData/Value (2.0)" ; rdfs:comment "The collected value as text."@en .
+ct:changedBy a owl:DatatypeProperty ; rdfs:label "changed by"@en ; rdfs:domain ct:AuditRecord ; rdfs:range xsd:string ;
+    ct:odmElement "AuditRecord/UserRef" ; rdfs:comment "The user who made the change."@en .
+ct:changedAt a owl:DatatypeProperty ; rdfs:label "changed at"@en ; rdfs:domain ct:AuditRecord ; rdfs:range xsd:dateTime ;
+    ct:odmElement "AuditRecord/DateTimeStamp" ; rdfs:comment "When the change was made."@en .
+ct:reasonForChange a owl:DatatypeProperty ; rdfs:label "reason for change"@en ; rdfs:domain ct:AuditRecord ; rdfs:range xsd:string ;
+    ct:odmElement "AuditRecord/ReasonForChange" ; rdfs:comment "Why the value was changed."@en .
+ct:reportedOn a owl:DatatypeProperty ; rdfs:label "reported on"@en ; rdfs:domain ct:ProtocolDeviation ; rdfs:range xsd:date ;
+    rdfs:comment "Date the deviation was recorded."@en .
+ct:occurredOn a owl:DatatypeProperty ; rdfs:label "occurred on"@en ; rdfs:domain ct:ProtocolDeviation ; rdfs:range xsd:date ;
+    ct:sdtmElement "DVSTDTC" ; rdfs:comment "Date the deviation happened."@en .
+ct:resolvedOn a owl:DatatypeProperty ; rdfs:label "resolved on"@en ; rdfs:domain ct:ProtocolDeviation ; rdfs:range xsd:date ;
+    rdfs:comment "Date the deviation was closed, with any corrective action done."@en .
+ct:correctiveAction a owl:DatatypeProperty ; rdfs:label "corrective action"@en ; rdfs:domain ct:ProtocolDeviation ; rdfs:range xsd:string ;
+    rdfs:comment "What was done about the deviation and to stop it happening again."@en .
+ct:openedOn a owl:DatatypeProperty ; rdfs:label "opened on"@en ; rdfs:domain ct:DataQuery ; rdfs:range xsd:date ;
+    rdfs:comment "Date the query was raised."@en .
+ct:closedOn a owl:DatatypeProperty ; rdfs:label "closed on"@en ; rdfs:domain ct:DataQuery ; rdfs:range xsd:date ;
+    rdfs:comment "Date the query was closed."@en .
+
+ct:StudySubject ct:businessKey "studyId, subjectKey" ;
+    rdfs:comment "Key: protocol number + subject key. Subject keys are unique within a study, not across studies."@en .
+
+ct:SubjectStatus ct:referenceData true .
+ct:VisitStatus ct:referenceData true .
+ct:TransactionType ct:referenceData true .
+ct:DeviationCategory ct:referenceData true .
+ct:DeviationClass ct:referenceData true .
+ct:QueryStatus ct:referenceData true .
+
+[] a owl:AllDisjointClasses ; owl:members (
+    ct:StudySubject ct:InformedConsent ct:VisitOccurrence ct:FormInstance ct:ItemValue ct:AuditRecord
+    ct:ProtocolDeviation ct:DataQuery ct:SubjectStatus ct:VisitStatus ct:TransactionType ct:DeviationCategory ct:DeviationClass
+    ct:QueryStatus ct:Organization ct:Study ct:PlannedVisit ct:FormDefinition ct:ItemDefinition ) .

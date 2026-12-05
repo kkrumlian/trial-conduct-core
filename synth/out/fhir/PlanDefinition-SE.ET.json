@@ -1,0 +1,25 @@
+{
+ "resourceType": "PlanDefinition",
+ "id": "SE.ET",
+ "title": "ET - Early termination",
+ "status": "active",
+ "meta": {
+  "profile": [
+   "http://hl7.org/fhir/uv/vulcan-schedule/StructureDefinition/StudyVisitSoa"
+  ]
+ },
+ "action": [
+  {
+   "title": "Record visit date",
+   "definitionCanonical": "http://example.org/fhir/ActivityDefinition/ACT.VISDAT"
+  },
+  {
+   "title": "Vital signs",
+   "definitionCanonical": "http://example.org/fhir/ActivityDefinition/ACT.VS"
+  },
+  {
+   "title": "Laboratory panel",
+   "definitionCanonical": "http://example.org/fhir/ActivityDefinition/ACT.LB"
+  }
+ ]
+}

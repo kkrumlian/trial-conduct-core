@@ -1,0 +1,94 @@
+list,code,name,uri
+AccountabilityType,ACCT_DESTROYED,"Destroyed or sent back to depot",https://w3id.org/open-ct/ontology#AcctDestroyed
+AccountabilityType,ACCT_DISPENSED,"Dispensed to subject",https://w3id.org/open-ct/ontology#AcctDispensed
+AccountabilityType,ACCT_LOST,"Lost or damaged",https://w3id.org/open-ct/ontology#AcctLost
+AccountabilityType,ACCT_RECEIVED,"Received at site",https://w3id.org/open-ct/ontology#AcctReceived
+AccountabilityType,ACCT_RETURNED,"Returned by subject",https://w3id.org/open-ct/ontology#AcctReturned
+ActionTaken,ACTION_NOT_APPLICABLE,"Not applicable",https://w3id.org/open-ct/ontology#ActNotApplicable
+ActionTaken,ACTION_UNKNOWN,"Unknown",https://w3id.org/open-ct/ontology#ActUnknown
+ActionTaken,DOSE_INCREASED,"Dose increased",https://w3id.org/open-ct/ontology#ActIncreased
+ActionTaken,DOSE_NOT_CHANGED,"Dose not changed",https://w3id.org/open-ct/ontology#ActNotChanged
+ActionTaken,DOSE_REDUCED,"Dose reduced",https://w3id.org/open-ct/ontology#ActReduced
+ActionTaken,DRUG_INTERRUPTED,"Drug interrupted",https://w3id.org/open-ct/ontology#ActInterrupted
+ActionTaken,DRUG_WITHDRAWN,"Drug withdrawn",https://w3id.org/open-ct/ontology#ActWithdrawn
+AeCausality,DEFINITE,"Definitely related",https://w3id.org/open-ct/ontology#CausDefinite
+AeCausality,NOT_RELATED,"Not related",https://w3id.org/open-ct/ontology#CausNotRelated
+AeCausality,POSSIBLE,"Possibly related",https://w3id.org/open-ct/ontology#CausPossible
+AeCausality,PROBABLE,"Probably related",https://w3id.org/open-ct/ontology#CausProbable
+AeCausality,RELATED,"Related",https://w3id.org/open-ct/ontology#CausRelated
+AeCausality,UNLIKELY,"Unlikely related",https://w3id.org/open-ct/ontology#CausUnlikely
+AeOutcome,FATAL,"Fatal",https://w3id.org/open-ct/ontology#OutFatal
+AeOutcome,NOT_RECOVERED,"Not recovered/not resolved",https://w3id.org/open-ct/ontology#OutNotRecovered
+AeOutcome,OUTCOME_UNKNOWN,"Unknown",https://w3id.org/open-ct/ontology#OutUnknown
+AeOutcome,RECOVERED,"Recovered/resolved",https://w3id.org/open-ct/ontology#OutRecovered
+AeOutcome,RECOVERED_SEQUELAE,"Recovered/resolved with sequelae",https://w3id.org/open-ct/ontology#OutSequelae
+AeOutcome,RECOVERING,"Recovering/resolving",https://w3id.org/open-ct/ontology#OutRecovering
+AeSeverity,MILD,"Mild",https://w3id.org/open-ct/ontology#SevMild
+AeSeverity,MODERATE,"Moderate",https://w3id.org/open-ct/ontology#SevModerate
+AeSeverity,SEVERE,"Severe",https://w3id.org/open-ct/ontology#SevSevere
+CriterionType,EXCLUSION,"Exclusion",https://w3id.org/open-ct/ontology#Exclusion
+CriterionType,INCLUSION,"Inclusion",https://w3id.org/open-ct/ontology#Inclusion
+DataType,boolean,"Boolean",https://w3id.org/open-ct/ontology#TypeBoolean
+DataType,date,"Date",https://w3id.org/open-ct/ontology#TypeDate
+DataType,datetime,"Date and time",https://w3id.org/open-ct/ontology#TypeDateTime
+DataType,float,"Float",https://w3id.org/open-ct/ontology#TypeFloat
+DataType,integer,"Integer",https://w3id.org/open-ct/ontology#TypeInteger
+DataType,text,"Text",https://w3id.org/open-ct/ontology#TypeText
+DeviationCategory,DEV_CONSENT,"Informed consent",https://w3id.org/open-ct/ontology#DevConsent
+DeviationCategory,DEV_ELIGIBILITY,"Eligibility",https://w3id.org/open-ct/ontology#DevEligibility
+DeviationCategory,DEV_MISSED_VISIT,"Missed visit",https://w3id.org/open-ct/ontology#DevMissedVisit
+DeviationCategory,DEV_OTHER,"Other",https://w3id.org/open-ct/ontology#DevOther
+DeviationCategory,DEV_PROCEDURE,"Procedure not done as planned",https://w3id.org/open-ct/ontology#DevProcedure
+DeviationCategory,DEV_SAFETY_REPORTING,"Safety reporting",https://w3id.org/open-ct/ontology#DevSafetyReporting
+DeviationCategory,DEV_STUDY_DRUG,"Study drug",https://w3id.org/open-ct/ontology#DevStudyDrug
+DeviationCategory,DEV_VISIT_WINDOW,"Visit out of window",https://w3id.org/open-ct/ontology#DevVisitWindow
+DeviationClass,IMPORTANT,"Important (major)",https://w3id.org/open-ct/ontology#DevImportant
+DeviationClass,NOT_IMPORTANT,"Not important (minor)",https://w3id.org/open-ct/ontology#DevNotImportant
+DoseStatus,DOSE_GIVEN,"Given",https://w3id.org/open-ct/ontology#DoseGiven
+DoseStatus,DOSE_NOT_GIVEN,"Not given",https://w3id.org/open-ct/ontology#DoseNotGiven
+EpochType,FOLLOW_UP,"Follow-up",https://w3id.org/open-ct/ontology#EpochFollowUp
+EpochType,RUN_IN,"Run-in",https://w3id.org/open-ct/ontology#EpochRunIn
+EpochType,SCREENING,"Screening",https://w3id.org/open-ct/ontology#EpochScreening
+EpochType,TREATMENT,"Treatment",https://w3id.org/open-ct/ontology#EpochTreatment
+ObjectiveType,exploratory,"Exploratory",https://w3id.org/open-ct/ontology#ObjectiveExploratory
+ObjectiveType,primary,"Primary",https://w3id.org/open-ct/ontology#ObjectivePrimary
+ObjectiveType,secondary,"Secondary",https://w3id.org/open-ct/ontology#ObjectiveSecondary
+QueryStatus,QUERY_ANSWERED,"Answered",https://w3id.org/open-ct/ontology#QueryAnswered
+QueryStatus,QUERY_CLOSED,"Closed",https://w3id.org/open-ct/ontology#QueryClosed
+QueryStatus,QUERY_OPEN,"Open",https://w3id.org/open-ct/ontology#QueryOpen
+ReportRecipient,RECIPIENT_ETHICS,"Ethics committee / IRB",https://w3id.org/open-ct/ontology#RecipientEthics
+ReportRecipient,RECIPIENT_REGULATOR,"Regulatory authority",https://w3id.org/open-ct/ontology#RecipientRegulator
+ReportRecipient,RECIPIENT_SPONSOR,"Sponsor",https://w3id.org/open-ct/ontology#RecipientSponsor
+SafetyReportType,REPORT_FOLLOW_UP,"Follow-up",https://w3id.org/open-ct/ontology#ReportFollowUp
+SafetyReportType,REPORT_INITIAL,"Initial",https://w3id.org/open-ct/ontology#ReportInitial
+SeriousnessCriterion,SER_CONGENITAL,"Congenital anomaly or birth defect",https://w3id.org/open-ct/ontology#SerCongenital
+SeriousnessCriterion,SER_DEATH,"Results in death",https://w3id.org/open-ct/ontology#SerDeath
+SeriousnessCriterion,SER_DISABILITY,"Persistent or significant disability",https://w3id.org/open-ct/ontology#SerDisability
+SeriousnessCriterion,SER_HOSPITALIZATION,"Requires or prolongs hospitalization",https://w3id.org/open-ct/ontology#SerHospitalization
+SeriousnessCriterion,SER_INTERVENTION,"Required intervention to prevent impairment",https://w3id.org/open-ct/ontology#SerIntervention
+SeriousnessCriterion,SER_LIFE_THREATENING,"Is life threatening",https://w3id.org/open-ct/ontology#SerLifeThreatening
+SeriousnessCriterion,SER_MED_IMPORTANT,"Other medically important condition",https://w3id.org/open-ct/ontology#SerMedImportant
+StudyPhase,early-phase-1,"Early phase 1",https://w3id.org/open-ct/ontology#PhaseEarly1
+StudyPhase,phase-1,"Phase 1",https://w3id.org/open-ct/ontology#Phase1
+StudyPhase,phase-1-phase-2,"Phase 1/2",https://w3id.org/open-ct/ontology#Phase1_2
+StudyPhase,phase-2,"Phase 2",https://w3id.org/open-ct/ontology#Phase2
+StudyPhase,phase-2-phase-3,"Phase 2/3",https://w3id.org/open-ct/ontology#Phase2_3
+StudyPhase,phase-3,"Phase 3",https://w3id.org/open-ct/ontology#Phase3
+StudyPhase,phase-4,"Phase 4",https://w3id.org/open-ct/ontology#Phase4
+SubjectStatus,COMPLETED,"Completed",https://w3id.org/open-ct/ontology#SubjectCompleted
+SubjectStatus,ENROLLED,"Enrolled (randomized)",https://w3id.org/open-ct/ontology#SubjectEnrolled
+SubjectStatus,SCREENING,"Screening",https://w3id.org/open-ct/ontology#SubjectScreening
+SubjectStatus,SCREEN_FAILED,"Screen failed",https://w3id.org/open-ct/ontology#SubjectScreenFailed
+SubjectStatus,WITHDRAWN,"Withdrawn",https://w3id.org/open-ct/ontology#SubjectWithdrawn
+TransactionType,Context,"Context",https://w3id.org/open-ct/ontology#TxContext
+TransactionType,Insert,"Insert",https://w3id.org/open-ct/ontology#TxInsert
+TransactionType,Remove,"Remove",https://w3id.org/open-ct/ontology#TxRemove
+TransactionType,Update,"Update",https://w3id.org/open-ct/ontology#TxUpdate
+TransactionType,Upsert,"Upsert",https://w3id.org/open-ct/ontology#TxUpsert
+VisitStatus,VISIT_COMPLETED,"Completed",https://w3id.org/open-ct/ontology#VisitCompleted
+VisitStatus,VISIT_NOT_DONE,"Not done",https://w3id.org/open-ct/ontology#VisitNotDone
+VisitType,VISIT_COMMON,"Common (log forms)",https://w3id.org/open-ct/ontology#VisitCommon
+VisitType,VISIT_EARLY_TERMINATION,"Early termination",https://w3id.org/open-ct/ontology#VisitEarlyTermination
+VisitType,VISIT_FOLLOW_UP,"Follow-up / retrieval",https://w3id.org/open-ct/ontology#VisitFollowUp
+VisitType,VISIT_SCHEDULED,"Scheduled",https://w3id.org/open-ct/ontology#VisitScheduled
+VisitType,VISIT_UNSCHEDULED,"Unscheduled",https://w3id.org/open-ct/ontology#VisitUnscheduled

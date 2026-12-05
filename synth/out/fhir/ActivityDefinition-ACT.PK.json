@@ -1,0 +1,7 @@
+{
+ "resourceType": "ActivityDefinition",
+ "id": "ACT.PK",
+ "title": "PK blood sample",
+ "status": "active",
+ "kind": "ServiceRequest"
+}

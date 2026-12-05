@@ -1,0 +1,275 @@
+# expect: never returned or recorded as lost
+@prefix ct: <https://w3id.org/open-ct/ontology#> .
+@prefix ex: <https://example.org/ct-test/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:acctk1a a ct:AccountabilityRecord ;
+    ct:accountabilityType ct:AcctReceived ;
+    ct:key "ACCT|T-1|k1a" ;
+    ct:recordOfKit ex:k1 ;
+    ct:recordedOn "2026-02-01"^^xsd:date ;
+    ct:units 30 .
+
+ex:acctk1b a ct:AccountabilityRecord ;
+    ct:accountabilitySubject ex:s ;
+    ct:accountabilityType ct:AcctDispensed ;
+    ct:key "ACCT|T-1|k1b" ;
+    ct:recordOfKit ex:k1 ;
+    ct:recordedOn "2026-02-17"^^xsd:date ;
+    ct:units 30 .
+
+ex:c a ct:InformedConsent ;
+    ct:consentOf ex:s ;
+    ct:consentedVersion ex:pv1 ;
+    ct:key "IC|T-1|1001|v1" ;
+    ct:signedOn "2026-02-01"^^xsd:date .
+
+ex:fiB a ct:FormInstance ;
+    ct:collectedAt ex:oB ;
+    ct:hasItemValue ex:valB ;
+    ct:instanceOf ex:f ;
+    ct:key "FI|T-1|1001|B|F.VS" .
+
+ex:fiS a ct:FormInstance ;
+    ct:collectedAt ex:oS ;
+    ct:hasItemValue ex:valS ;
+    ct:instanceOf ex:f ;
+    ct:key "FI|T-1|1001|S|F.VS" .
+
+ex:fiW a ct:FormInstance ;
+    ct:collectedAt ex:oW ;
+    ct:hasItemValue ex:valW ;
+    ct:instanceOf ex:f ;
+    ct:key "FI|T-1|1001|W|F.VS" .
+
+ex:reg1 a ct:DosingRegimen ;
+    ct:doseUnit "mg" ;
+    ct:key "REG|T-1|v1|1" ;
+    ct:maxCompliancePercent 120 ;
+    ct:minCompliancePercent 80 ;
+    ct:plannedDose 25.0 ;
+    ct:regimenForArm ex:armA ;
+    ct:regimenInVersion ex:pv1 ;
+    ct:regimenProduct ex:p1 ;
+    ct:unitsPerDay 1 .
+
+ex:reg2 a ct:DosingRegimen ;
+    ct:doseUnit "mg" ;
+    ct:key "REG|T-1|v1|2" ;
+    ct:maxCompliancePercent 120 ;
+    ct:minCompliancePercent 80 ;
+    ct:plannedDose 50.0 ;
+    ct:regimenForArm ex:armB ;
+    ct:regimenInVersion ex:pv1 ;
+    ct:regimenProduct ex:p2 ;
+    ct:unitsPerDay 1 .
+
+ex:saB a ct:ScheduledActivity ;
+    ct:atVisit ex:vB ;
+    ct:key "SA|B" ;
+    ct:ofActivity ex:act .
+
+ex:saS a ct:ScheduledActivity ;
+    ct:atVisit ex:vS ;
+    ct:key "SA|S" ;
+    ct:ofActivity ex:act .
+
+ex:saW a ct:ScheduledActivity ;
+    ct:atVisit ex:vW ;
+    ct:key "SA|W" ;
+    ct:ofActivity ex:act .
+
+ex:tS a ct:TimingConstraint ;
+    ct:constrains ex:vS ;
+    ct:earliestOffsetDays -21 ;
+    ct:key "TC|T-1|v1|SE.SCR" ;
+    ct:latestOffsetDays -1 ;
+    ct:relativeTo ex:vB ;
+    ct:targetOffsetDays -14 .
+
+ex:tW a ct:TimingConstraint ;
+    ct:constrains ex:vW ;
+    ct:earliestOffsetDays 12 ;
+    ct:key "TC|T-1|v1|SE.W2" ;
+    ct:latestOffsetDays 16 ;
+    ct:relativeTo ex:vB ;
+    ct:targetOffsetDays 14 .
+
+ex:cl a ct:CodeList ;
+    ct:hasCodeListItem ex:clN,
+        ex:clY ;
+    ct:key "CL|NY" ;
+    ct:oid "CL.NY" .
+
+ex:clN a ct:CodeListItem ;
+    ct:codedValue "N" ;
+    ct:key "CLI|N" .
+
+ex:clY a ct:CodeListItem ;
+    ct:codedValue "Y" ;
+    ct:key "CLI|Y" .
+
+ex:iP a ct:ItemDefinition ;
+    ct:dataType ct:TypeText ;
+    ct:key "ITEM|PERF" ;
+    ct:oid "I.PERF" ;
+    ct:usesCodeList ex:cl .
+
+ex:ig a ct:ItemGroupDefinition ;
+    ct:hasItemRef ex:irP,
+        ex:irS ;
+    ct:key "IG|T-1|v1|IG.VS" ;
+    ct:oid "IG.VS" .
+
+ex:irP a ct:ItemRef ;
+    ct:key "IR|P" ;
+    ct:mandatory false ;
+    ct:refersTo ex:iP .
+
+ex:irS a ct:ItemRef ;
+    ct:key "IR|S" ;
+    ct:mandatory true ;
+    ct:refersTo ex:iS .
+
+ex:oB a ct:VisitOccurrence ;
+    ct:forSubject ex:s ;
+    ct:key "VO|T-1|1001|B|1" ;
+    ct:occurrenceOf ex:vB ;
+    ct:repeatKey "1" ;
+    ct:studyDay 0 ;
+    ct:visitDate "2026-02-17"^^xsd:date ;
+    ct:visitStatus ct:VisitCompleted .
+
+ex:oS a ct:VisitOccurrence ;
+    ct:forSubject ex:s ;
+    ct:key "VO|T-1|1001|S|1" ;
+    ct:occurrenceOf ex:vS ;
+    ct:repeatKey "1" ;
+    ct:studyDay -14 ;
+    ct:visitDate "2026-02-03"^^xsd:date ;
+    ct:visitStatus ct:VisitCompleted .
+
+ex:oW a ct:VisitOccurrence ;
+    ct:forSubject ex:s ;
+    ct:key "VO|T-1|1001|W|1" ;
+    ct:occurrenceOf ex:vW ;
+    ct:repeatKey "1" ;
+    ct:studyDay 14 ;
+    ct:visitDate "2026-03-03"^^xsd:date ;
+    ct:visitStatus ct:VisitCompleted .
+
+ex:p2 a ct:InvestigationalProduct ;
+    ct:key "IP|T-1|P2" ;
+    ct:productCode "P2" .
+
+ex:valB a ct:ItemValue ;
+    ct:key "IV|T-1|1001|B|I.SYSBP" ;
+    ct:value "128" ;
+    ct:valueFor ex:iS .
+
+ex:valS a ct:ItemValue ;
+    ct:key "IV|T-1|1001|S|I.SYSBP" ;
+    ct:value "128" ;
+    ct:valueFor ex:iS .
+
+ex:valW a ct:ItemValue ;
+    ct:key "IV|T-1|1001|W|I.SYSBP" ;
+    ct:value "128" ;
+    ct:valueFor ex:iS .
+
+ex:armB a ct:Arm ;
+    ct:key "ARM|T-1|B" ;
+    ct:oid "ARM.B" .
+
+ex:epS a ct:Epoch ;
+    ct:epochType ct:EpochScreening ;
+    ct:key "EP|T-1|S" .
+
+ex:k1 a ct:DrugKit ;
+    ct:expiresOn "2027-01-01"^^xsd:date ;
+    ct:heldAt ex:site ;
+    ct:key "KIT|T-1|k1" ;
+    ct:kitNumber "k1" ;
+    ct:kitProduct ex:p1 ;
+    ct:lotNumber "L1" .
+
+ex:p1 a ct:InvestigationalProduct ;
+    ct:key "IP|T-1|P1" ;
+    ct:productCode "P1" .
+
+ex:site a ct:Site ;
+    ct:participatesIn ex:study ;
+    ct:siteId "S1" .
+
+ex:study a ct:Study ;
+    ct:hasArm ex:armA,
+        ex:armB ;
+    ct:hasEpoch ex:epS,
+        ex:epT ;
+    ct:hasProtocolVersion ex:pv1 ;
+    ct:studyId "T-1" .
+
+ex:act a ct:PlannedActivity ;
+    ct:collectedOn ex:f ;
+    ct:key "ACT|T-1|v1|VS" ;
+    ct:oid "ACT.VS" .
+
+ex:armA a ct:Arm ;
+    ct:key "ARM|T-1|A" ;
+    ct:oid "ARM.A" .
+
+ex:epT a ct:Epoch ;
+    ct:epochType ct:EpochTreatment ;
+    ct:key "EP|T-1|T" .
+
+ex:vS a ct:PlannedVisit ;
+    ct:expectsForm ex:f ;
+    ct:inEpoch ex:epS ;
+    ct:inProtocolVersion ex:pv1 ;
+    ct:key "VIS|T-1|v1|SE.SCR" ;
+    ct:oid "SE.SCR" ;
+    ct:visitType ct:VisitScheduled .
+
+ex:vW a ct:PlannedVisit ;
+    ct:expectsForm ex:f ;
+    ct:inEpoch ex:epT ;
+    ct:inProtocolVersion ex:pv1 ;
+    ct:key "VIS|T-1|v1|SE.W2" ;
+    ct:oid "SE.W2" ;
+    ct:visitType ct:VisitScheduled .
+
+ex:iS a ct:ItemDefinition ;
+    ct:dataType ct:TypeInteger ;
+    ct:key "ITEM|SYSBP" ;
+    ct:oid "I.SYSBP" ;
+    ct:rangeHigh 250.0 ;
+    ct:rangeLow 60.0 .
+
+ex:vB a ct:PlannedVisit ;
+    ct:expectsForm ex:f ;
+    ct:inEpoch ex:epT ;
+    ct:inProtocolVersion ex:pv1 ;
+    ct:isAnchor true ;
+    ct:key "VIS|T-1|v1|SE.BL" ;
+    ct:oid "SE.BL" ;
+    ct:visitType ct:VisitScheduled .
+
+ex:s a ct:StudySubject ;
+    ct:assignedArm ex:armA ;
+    ct:enrolledAt ex:site ;
+    ct:inStudy ex:study ;
+    ct:referenceStartDate "2026-02-17"^^xsd:date ;
+    ct:studyId "T-1" ;
+    ct:subjectKey "1001" ;
+    ct:subjectStatus ct:SubjectCompleted .
+
+ex:f a ct:FormDefinition ;
+    ct:hasItemGroup ex:ig ;
+    ct:key "FORM|T-1|v1|F.VS" ;
+    ct:oid "F.VS" .
+
+ex:pv1 a ct:ProtocolVersion ;
+    ct:effectiveFrom "2026-01-01"^^xsd:date ;
+    ct:key "PV|T-1|v1" ;
+    ct:versionId "v1" .
+

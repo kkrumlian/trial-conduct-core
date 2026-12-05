@@ -1,0 +1,10789 @@
+{
+ "resourceType": "Bundle",
+ "type": "collection",
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1001-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1001"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-03",
+     "end": "2026-03-02"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1001-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1001"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-03",
+     "end": "2026-03-29"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1001-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1001"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-30",
+     "end": "2026-04-29"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1001-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1001"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-30",
+     "end": "2026-05-24"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1001-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1001"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-25",
+     "end": "2026-07-22"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1001-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1001"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-01-31",
+     "end": "2026-02-28"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1001-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1001"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-01",
+     "end": "2026-03-27"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1001-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1001"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-28",
+     "end": "2026-04-23"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1001-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1001"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-24",
+     "end": "2026-05-23"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1001-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1001"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-24",
+     "end": "2026-07-16"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1002-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1002"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-04",
+     "end": "2026-04-29"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1002-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1002"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-30",
+     "end": "2026-05-28"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1002-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1002"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-29",
+     "end": "2026-06-25"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1002-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1002"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-26",
+     "end": "2026-07-24"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1002-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1002"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-25",
+     "end": "2026-09-18"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1003-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1003"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-31",
+     "end": "2026-09-29"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1003-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1003"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-30",
+     "end": "2026-10-27"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1003-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1003"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-10-28",
+     "end": "2026-11-22"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1003-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "in-progress",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1003"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-11-23"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1003-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1003"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-22",
+     "end": "2026-06-19"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1003-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1003"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-20",
+     "end": "2026-07-16"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1003-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1003"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-17",
+     "end": "2026-08-12"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1003-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1003"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-13",
+     "end": "2026-11-07"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1004-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1004"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-11-06",
+     "end": "2025-12-05"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1004-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1004"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-12-06",
+     "end": "2025-12-30"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1004-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1004"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-12-31",
+     "end": "2026-01-30"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1004-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1004"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-01-31",
+     "end": "2026-02-24"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1004-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1004"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-25",
+     "end": "2026-04-24"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1005-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1005"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-26",
+     "end": "2026-07-24"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1005-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1005"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-25",
+     "end": "2026-08-22"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1005-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1005"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-23",
+     "end": "2026-09-17"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1005-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1005"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-18",
+     "end": "2026-10-16"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1005-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "in-progress",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1005"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-10-17"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1006-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1006"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-24",
+     "end": "2026-10-29"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1006-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1006"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-10-30",
+     "end": "2026-11-18"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1006-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "in-progress",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1006"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-11-19"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1006-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1006"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-30",
+     "end": "2026-04-27"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1006-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1006"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-28",
+     "end": "2026-05-22"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1006-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1006"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-23",
+     "end": "2026-06-19"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1006-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1006"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-20",
+     "end": "2026-06-21"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1007-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1007"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-17",
+     "end": "2026-04-19"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1007-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1007"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-20",
+     "end": "2026-05-12"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1007-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1007"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-13",
+     "end": "2026-06-07"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1007-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1007"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-08",
+     "end": "2026-07-07"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1007-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1007"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-08",
+     "end": "2026-09-02"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1007-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1007"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-25",
+     "end": "2026-06-23"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1007-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1007"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-24",
+     "end": "2026-07-19"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1007-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1007"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-20",
+     "end": "2026-08-16"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1007-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1007"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-17",
+     "end": "2026-09-15"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1007-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1007"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-16",
+     "end": "2026-11-08"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1008-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1008"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-27",
+     "end": "2026-04-21"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1008-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1008"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-22",
+     "end": "2026-05-19"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1008-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1008"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-20",
+     "end": "2026-06-18"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1008-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1008"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-19",
+     "end": "2026-07-16"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1008-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1008"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-17",
+     "end": "2026-09-11"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1009-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1009"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-25",
+     "end": "2026-04-21"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1009-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1009"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-22",
+     "end": "2026-05-19"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1009-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1009"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-20",
+     "end": "2026-06-16"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1009-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1009"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-17",
+     "end": "2026-07-12"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1009-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1009"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-13",
+     "end": "2026-09-08"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1009-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1009"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-16",
+     "end": "2026-06-13"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1009-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1009"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-14",
+     "end": "2026-07-10"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1009-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1009"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-11",
+     "end": "2026-08-06"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1009-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1009"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-07",
+     "end": "2026-09-05"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1009-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1009"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-06",
+     "end": "2026-11-01"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1010-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1010"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-11-21",
+     "end": "2025-12-17"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1010-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1010"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-12-18",
+     "end": "2026-01-16"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1010-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1010"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-01-17",
+     "end": "2026-02-14"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1010-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1010"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-15",
+     "end": "2026-03-12"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1010-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1010"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-13",
+     "end": "2026-05-08"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1010-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1010"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-25",
+     "end": "2026-07-24"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1010-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1010"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-25",
+     "end": "2026-08-21"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1010-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1010"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-22",
+     "end": "2026-09-14"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1010-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1010"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-15",
+     "end": "2026-10-15"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1010-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "in-progress",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1010"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-10-16"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1011-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1011"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-08",
+     "end": "2026-03-06"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1011-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1011"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-07",
+     "end": "2026-04-05"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1011-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1011"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-06",
+     "end": "2026-05-02"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1011-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1011"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-03",
+     "end": "2026-05-31"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1011-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1011"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-01",
+     "end": "2026-05-29"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1012-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1012"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-11-07",
+     "end": "2025-12-03"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1012-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1012"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-12-04",
+     "end": "2025-12-05"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1012-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1012"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-26",
+     "end": "2026-06-23"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1012-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1012"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-24",
+     "end": "2026-07-21"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1012-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1012"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-22",
+     "end": "2026-08-18"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1012-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1012"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-19",
+     "end": "2026-09-13"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1012-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1012"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-14",
+     "end": "2026-11-09"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1013-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1013"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-11-28",
+     "end": "2025-12-31"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1013-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1013"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-01-01",
+     "end": "2026-01-24"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1013-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1013"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-01-25",
+     "end": "2026-02-18"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1013-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1013"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-19",
+     "end": "2026-03-18"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1013-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1013"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-19",
+     "end": "2026-05-13"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1013-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1013"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-25",
+     "end": "2026-07-22"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1013-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1013"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-23",
+     "end": "2026-08-18"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1013-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1013"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-19",
+     "end": "2026-09-18"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1013-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1013"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-19",
+     "end": "2026-10-16"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1013-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "in-progress",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1013"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-10-17"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1014-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1014"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-01",
+     "end": "2026-02-27"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1014-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1014"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-28",
+     "end": "2026-03-29"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1014-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1014"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-30",
+     "end": "2026-04-23"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1014-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1014"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-24",
+     "end": "2026-05-24"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1014-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1014"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-25",
+     "end": "2026-07-17"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1015-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1015"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-02",
+     "end": "2026-06-29"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1015-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1015"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-30",
+     "end": "2026-07-27"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1015-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1015"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-28",
+     "end": "2026-08-26"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1015-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1015"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-27",
+     "end": "2026-09-19"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1015-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1015"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-20",
+     "end": "2026-11-15"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1015-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1015"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-17",
+     "end": "2026-03-14"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1015-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1015"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-15",
+     "end": "2026-04-15"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1015-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1015"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-16",
+     "end": "2026-05-10"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1015-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1015"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-11",
+     "end": "2026-06-10"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1015-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1015"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-11",
+     "end": "2026-08-03"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1016-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1016"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-01-29",
+     "end": "2026-02-24"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1016-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1016"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-25",
+     "end": "2026-03-27"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1016-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1016"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-28",
+     "end": "2026-04-22"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1016-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1016"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-23",
+     "end": "2026-05-20"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1016-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1016"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-21",
+     "end": "2026-07-15"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1016-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1016"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-16",
+     "end": "2026-06-11"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1016-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1016"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-12",
+     "end": "2026-07-10"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1016-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1016"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-11",
+     "end": "2026-08-06"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1016-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1016"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-07",
+     "end": "2026-09-02"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1016-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1016"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-03",
+     "end": "2026-10-31"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1017-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1017"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-13",
+     "end": "2026-03-14"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1017-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1017"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-15",
+     "end": "2026-04-08"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1017-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1017"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-09",
+     "end": "2026-05-07"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1017-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1017"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-08",
+     "end": "2026-06-03"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1017-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1017"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-04",
+     "end": "2026-08-01"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1017-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1017"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-13",
+     "end": "2026-07-08"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1017-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1017"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-09",
+     "end": "2026-08-05"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1017-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1017"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-06",
+     "end": "2026-09-03"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1017-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1017"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-04",
+     "end": "2026-10-04"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1017-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "in-progress",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1017"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-10-05"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1018-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1018"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-12-04",
+     "end": "2026-01-01"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1018-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1018"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-01-02",
+     "end": "2026-01-28"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1018-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1018"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-01-29",
+     "end": "2026-02-27"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1018-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1018"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-28",
+     "end": "2026-03-27"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1018-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1018"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-28",
+     "end": "2026-05-19"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1018-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1018"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-12-04",
+     "end": "2025-12-30"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1018-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1018"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-12-31",
+     "end": "2026-01-29"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1018-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1018"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-01-30",
+     "end": "2026-02-25"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1018-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1018"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-26",
+     "end": "2026-03-24"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1018-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1018"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-25",
+     "end": "2026-05-19"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1019-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1019"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-01",
+     "end": "2026-09-30"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1019-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1019"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-10-01",
+     "end": "2026-10-26"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1019-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1019"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-10-27",
+     "end": "2026-11-24"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1019-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "in-progress",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1019"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-11-25"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1019-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1019"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-04",
+     "end": "2026-05-30"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1019-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1019"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-31",
+     "end": "2026-06-30"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1019-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1019"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-01",
+     "end": "2026-07-26"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1019-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1019"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-27",
+     "end": "2026-08-22"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1019-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1019"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-23",
+     "end": "2026-10-16"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1020-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1020"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-18",
+     "end": "2026-09-15"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1020-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1020"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-16",
+     "end": "2026-10-13"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1020-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1020"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-10-14",
+     "end": "2026-11-11"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1020-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "in-progress",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1020"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-11-12"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1020-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1020"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-01-07",
+     "end": "2026-02-01"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1020-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1020"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-02",
+     "end": "2026-03-05"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1020-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1020"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-06",
+     "end": "2026-04-01"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1020-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1020"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-02",
+     "end": "2026-04-26"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1020-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1020"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-27",
+     "end": "2026-06-23"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1021-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1021"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-02",
+     "end": "2026-03-29"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1021-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1021"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-30",
+     "end": "2026-04-24"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1021-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1021"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-25",
+     "end": "2026-05-25"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1021-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1021"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-26",
+     "end": "2026-06-23"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1021-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1021"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-24",
+     "end": "2026-08-17"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1022-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1022"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-06",
+     "end": "2026-08-04"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1022-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1022"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-05",
+     "end": "2026-08-29"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1022-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1022"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-30",
+     "end": "2026-09-29"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1022-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1022"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-30",
+     "end": "2026-10-26"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1022-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "in-progress",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1022"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-10-27"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1023-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1023"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-20",
+     "end": "2026-08-18"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1023-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1023"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-19",
+     "end": "2026-09-13"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1023-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1023"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-14",
+     "end": "2026-10-09"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1023-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1023"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-10-10",
+     "end": "2026-11-10"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1023-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "in-progress",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1023"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-11-11"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1024-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1024"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-31",
+     "end": "2026-09-25"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1024-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1024"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-26",
+     "end": "2026-10-27"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1024-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1024"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-10-28",
+     "end": "2026-10-29"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1024-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1024"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-07",
+     "end": "2026-08-04"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1024-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1024"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-05",
+     "end": "2026-09-01"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1024-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1024"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-02",
+     "end": "2026-09-27"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1024-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1024"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-28",
+     "end": "2026-10-26"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1024-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "in-progress",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1024"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-10-27"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1025-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1025"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-03",
+     "end": "2026-08-01"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1025-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1025"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-02",
+     "end": "2026-08-27"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1025-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1025"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-28",
+     "end": "2026-09-24"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1025-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1025"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-25",
+     "end": "2026-10-20"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1025-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "in-progress",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1025"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-10-21"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1026-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1026"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-11",
+     "end": "2026-03-10"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1026-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1026"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-11",
+     "end": "2026-04-09"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1026-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1026"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-10",
+     "end": "2026-05-07"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1026-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1026"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-08",
+     "end": "2026-06-02"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1026-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1026"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-03",
+     "end": "2026-07-28"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1027-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1027"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-11-28",
+     "end": "2025-12-27"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1027-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1027"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-12-28",
+     "end": "2026-01-21"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1027-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1027"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-01-22",
+     "end": "2026-02-17"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1027-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1027"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-18",
+     "end": "2026-03-20"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1027-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1027"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-21",
+     "end": "2026-05-15"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1027-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1027"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-11-18",
+     "end": "2025-12-16"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1027-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1027"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-12-17",
+     "end": "2026-01-11"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1027-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1027"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-01-12",
+     "end": "2026-02-11"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1027-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1027"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-12",
+     "end": "2026-03-11"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1027-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1027"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-12",
+     "end": "2026-05-03"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1028-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1028"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-12-12",
+     "end": "2026-01-06"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1028-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1028"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-01-07",
+     "end": "2026-02-05"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1028-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1028"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-06",
+     "end": "2026-03-05"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1028-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1028"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-06",
+     "end": "2026-04-01"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1028-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1028"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-02",
+     "end": "2026-05-27"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1029-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1029"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-23",
+     "end": "2026-09-17"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1029-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1029"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-18",
+     "end": "2026-10-25"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1029-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1029"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-10-26",
+     "end": "2026-11-16"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1029-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "in-progress",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1029"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-11-17"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1030-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1030"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-09",
+     "end": "2026-05-07"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1030-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1030"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-08",
+     "end": "2026-06-02"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1030-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1030"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-03",
+     "end": "2026-07-02"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1030-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1030"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-03",
+     "end": "2026-07-30"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1030-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1030"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-31",
+     "end": "2026-09-24"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1030-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1030"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-11-17",
+     "end": "2025-12-16"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1030-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1030"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2025-12-17",
+     "end": "2026-01-09"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1030-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1030"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-01-10",
+     "end": "2026-02-06"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1030-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1030"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-07",
+     "end": "2026-03-09"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1030-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1030"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-03-10",
+     "end": "2026-05-03"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1031-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1031"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-09",
+     "end": "2026-05-08"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1031-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1031"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-09",
+     "end": "2026-06-01"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1031-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1031"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-02",
+     "end": "2026-07-01"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1031-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1031"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-02",
+     "end": "2026-07-31"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1031-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1031"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-01",
+     "end": "2026-09-22"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1031-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1031"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-04-10",
+     "end": "2026-05-06"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1031-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1031"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-07",
+     "end": "2026-06-03"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1031-03",
+    "identifier": [
+     {
+      "value": "03"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1031"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-06-04",
+     "end": "2026-07-01"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1031-04",
+    "identifier": [
+     {
+      "value": "04"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1031"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-02",
+     "end": "2026-07-29"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1031-05",
+    "identifier": [
+     {
+      "value": "05"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1031"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-30",
+     "end": "2026-09-26"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1032-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1032"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-10-22",
+     "end": "2026-11-16"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1032-02",
+    "identifier": [
+     {
+      "value": "02"
+     }
+    ],
+    "status": "in-progress",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1032"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-11-17"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1012-06",
+    "identifier": [
+     {
+      "value": "06"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS50",
+        "display": "Drug S 50 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1012"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-09-11",
+     "end": "2026-09-13"
+    },
+    "dosage": {
+     "dose": {
+      "value": 50.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1026-06",
+    "identifier": [
+     {
+      "value": "06"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1026"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-05-05",
+     "end": "2026-05-07"
+    },
+    "dosage": {
+     "dose": {
+      "value": 0.0,
+      "unit": "mg"
+     }
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1001-06",
+    "identifier": [
+     {
+      "value": "06"
+     }
+    ],
+    "status": "not-done",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1001"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-02-05",
+     "end": "2026-02-05"
+    },
+    "statusReason": [
+     {
+      "text": "Held while unwell"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S07-1007-06",
+    "identifier": [
+     {
+      "value": "06"
+     }
+    ],
+    "status": "not-done",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S07-1007"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-07-13",
+     "end": "2026-07-13"
+    },
+    "statusReason": [
+     {
+      "text": "Held while unwell"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1005-06",
+    "identifier": [
+     {
+      "value": "06"
+     }
+    ],
+    "status": "not-done",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "PBO",
+        "display": "Placebo capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1005"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-08-28",
+     "end": "2026-08-28"
+    },
+    "statusReason": [
+     {
+      "text": "Held while unwell"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "id": "S08-1029-01",
+    "identifier": [
+     {
+      "value": "01"
+     }
+    ],
+    "status": "completed",
+    "medication": {
+     "concept": {
+      "coding": [
+       {
+        "code": "DS25",
+        "display": "Drug S 25 mg capsule"
+       }
+      ]
+     }
+    },
+    "subject": {
+     "identifier": {
+      "value": "S08-1029"
+     }
+    },
+    "supportingInformation": [
+     {
+      "type": "ResearchStudy",
+      "identifier": {
+       "value": "SYN-NEURO-301"
+      }
+     }
+    ],
+    "occurencePeriod": {
+     "start": "2026-01-07",
+     "end": "2026-02-03"
+    },
+    "dosage": {
+     "dose": {
+      "value": 25.0,
+      "unit": "mg"
+     }
+    }
+   }
+  }
+ ]
+}

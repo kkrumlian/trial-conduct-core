@@ -1,0 +1,7 @@
+{
+ "resourceType": "ActivityDefinition",
+ "id": "ACT.COG",
+ "title": "ADAS-Cog",
+ "status": "active",
+ "kind": "ServiceRequest"
+}

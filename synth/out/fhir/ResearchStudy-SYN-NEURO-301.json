@@ -1,0 +1,47 @@
+{
+ "resourceType": "ResearchStudy",
+ "id": "SYN-NEURO-301",
+ "meta": {
+  "profile": [
+   "http://hl7.org/fhir/uv/vulcan-schedule/StructureDefinition/ResearchStudySoa"
+  ]
+ },
+ "identifier": [
+  {
+   "use": "usual",
+   "value": "SYN-NEURO-301"
+  }
+ ],
+ "title": "A fictional phase 3 study of drug S in a neurological condition",
+ "status": "active",
+ "phase": {
+  "coding": [
+   {
+    "system": "http://terminology.hl7.org/CodeSystem/research-study-phase",
+    "code": "phase-3"
+   }
+  ]
+ },
+ "comparisonGroup": [
+  {
+   "linkId": "ARM.PBO",
+   "name": "Placebo"
+  },
+  {
+   "linkId": "ARM.LOW",
+   "name": "Drug S 25 mg"
+  },
+  {
+   "linkId": "ARM.HIGH",
+   "name": "Drug S 50 mg"
+  }
+ ],
+ "protocol": [
+  {
+   "reference": "PlanDefinition/SYN-NEURO-301-Protocol-v1"
+  },
+  {
+   "reference": "PlanDefinition/SYN-NEURO-301-Protocol-v2"
+  }
+ ]
+}

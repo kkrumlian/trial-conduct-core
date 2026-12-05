@@ -1,0 +1,7 @@
+{
+ "resourceType": "ActivityDefinition",
+ "id": "ACT.VISDAT",
+ "title": "Record visit date",
+ "status": "active",
+ "kind": "ServiceRequest"
+}

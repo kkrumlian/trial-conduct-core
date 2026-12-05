@@ -1,0 +1,897 @@
+# GENERATED from rules/rules.yaml by rules/build_rules.py. Do not edit.
+@prefix ct:      <https://w3id.org/open-ct/ontology#> .
+@prefix ctrule:  <https://w3id.org/open-ct/rules#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+ctrule:prefixes a sh:PrefixDeclaration ;
+    sh:declare [ sh:prefix "ct" ; sh:namespace "https://w3id.org/open-ct/ontology#"^^xsd:anyURI ] ,
+               [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+ctrule:timing-window-excludes-target a sh:NodeShape ;
+    sh:name """Visit window doesn't contain the visit's own target day""" ;
+    sh:targetClass ct:TimingConstraint ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Target offset {?t} is outside its own window {?e}..{?l}.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?t ?e ?l WHERE {
+    $this ct:targetOffsetDays ?t ; ct:earliestOffsetDays ?e ; ct:latestOffsetDays ?l .
+    FILTER (?e > ?t || ?l < ?t) }
+""" ] .
+
+ctrule:timing-crosses-versions a sh:NodeShape ;
+    sh:name """Visit timed relative to a visit from a different protocol version""" ;
+    sh:targetClass ct:TimingConstraint ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Visit {?v} is timed relative to {?r}, which belongs to a different protocol version.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?v ?r WHERE {
+    $this ct:constrains ?v ; ct:relativeTo ?r .
+    ?v ct:inProtocolVersion ?p1 . ?r ct:inProtocolVersion ?p2 . FILTER (?p1 != ?p2) }
+""" ] .
+
+ctrule:visit-without-timing a sh:NodeShape ;
+    sh:name """Scheduled visit with no timing constraint""" ;
+    sh:targetClass ct:PlannedVisit ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Scheduled visit {?oid} has no timing constraint, so its window can't be checked.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?oid WHERE {
+    $this ct:visitType ct:VisitScheduled ; ct:oid ?oid .
+    FILTER NOT EXISTS { $this ct:isAnchor true }
+    FILTER NOT EXISTS { ?t ct:constrains $this } }
+""" ] .
+
+ctrule:no-anchor-visit a sh:NodeShape ;
+    sh:name """Protocol version with scheduled visits but no anchor (day 0) visit""" ;
+    sh:targetClass ct:ProtocolVersion ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Protocol version has scheduled visits but no anchor visit to define day 0.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this WHERE {
+    ?v ct:inProtocolVersion $this ; ct:visitType ct:VisitScheduled .
+    FILTER NOT EXISTS { ?a ct:inProtocolVersion $this ; ct:isAnchor true } }
+""" ] .
+
+ctrule:activity-not-scheduled a sh:NodeShape ;
+    sh:name """Planned activity that isn't scheduled at any visit""" ;
+    sh:targetClass ct:PlannedActivity ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Activity is defined but not scheduled at any visit.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this WHERE { $this a ct:PlannedActivity . FILTER NOT EXISTS { ?sa ct:ofActivity $this } }
+""" ] .
+
+ctrule:form-without-items a sh:NodeShape ;
+    sh:name """Form definition with no items""" ;
+    sh:targetClass ct:FormDefinition ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Form has no item groups with items, so nothing can be collected on it.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this WHERE { $this a ct:FormDefinition . FILTER NOT EXISTS { $this ct:hasItemGroup/ct:hasItemRef ?r } }
+""" ] .
+
+ctrule:data-before-consent a sh:NodeShape ;
+    sh:name """Visit took place before the subject signed consent""" ;
+    sh:targetClass ct:VisitOccurrence ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Visit on {?d} took place before any signed informed consent.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?d WHERE {
+    $this ct:forSubject ?s ; ct:visitDate ?d .
+    FILTER NOT EXISTS { ?c ct:consentOf ?s ; ct:signedOn ?sd . FILTER (?sd <= ?d) } }
+""" ] .
+
+ctrule:consent-outdated a sh:NodeShape ;
+    sh:name """Subject seen under a protocol amendment they haven't consented to""" ;
+    sh:targetClass ct:StudySubject ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Subject had a visit on or after {?ef}, when protocol version {?vid} took effect, but hasn't consented to it.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?ef ?vid WHERE {
+    $this ct:inStudy ?study . ?study ct:hasProtocolVersion ?pv . ?pv ct:effectiveFrom ?ef ; ct:versionId ?vid .
+    ?o ct:forSubject $this ; ct:visitDate ?d . FILTER (?d >= ?ef)
+    FILTER NOT EXISTS { ?c ct:consentOf $this ; ct:consentedVersion ?cv .
+                        FILTER (?cv = ?pv || EXISTS { ?cv ct:supersedes+ ?pv }) } }
+""" ] .
+
+ctrule:randomized-without-arm a sh:NodeShape ;
+    sh:name """Enrolled or completed subject with no assigned arm""" ;
+    sh:targetClass ct:StudySubject ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Subject is enrolled or completed but has no assigned arm.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this WHERE {
+    $this ct:subjectStatus ?st . FILTER (?st IN (ct:SubjectEnrolled, ct:SubjectCompleted))
+    FILTER NOT EXISTS { $this ct:assignedArm ?a } }
+""" ] .
+
+ctrule:screen-failure-with-treatment-visit a sh:NodeShape ;
+    sh:name """Screen-failed subject has a treatment-epoch visit""" ;
+    sh:targetClass ct:StudySubject ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Subject is a screen failure but has a visit in the treatment epoch ({?oid}).""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?oid WHERE {
+    $this ct:subjectStatus ct:SubjectScreenFailed .
+    ?o ct:forSubject $this ; ct:occurrenceOf ?v . ?v ct:inEpoch/ct:epochType ct:EpochTreatment ; ct:oid ?oid }
+""" ] .
+
+ctrule:visit-out-of-window a sh:NodeShape ;
+    sh:name """Visit outside its allowed window""" ;
+    sh:targetClass ct:VisitOccurrence ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Visit fell on day {?day} relative to its reference visit; the window is {?e}..{?l}.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?day ?e ?l WHERE {
+    $this ct:forSubject ?s ; ct:occurrenceOf ?v ; ct:studyDay ?sd .
+    ?t ct:constrains ?v ; ct:relativeTo ?r ; ct:earliestOffsetDays ?e ; ct:latestOffsetDays ?l .
+    { ?r ct:isAnchor true . BIND (0 AS ?base) }
+    UNION
+    { ?o2 ct:forSubject ?s ; ct:occurrenceOf ?r ; ct:studyDay ?base . FILTER NOT EXISTS { ?r ct:isAnchor true } }
+    BIND (?sd - ?base AS ?day)
+    FILTER (?day < ?e || ?day > ?l) }
+""" ] .
+
+ctrule:out-of-window-not-reported a sh:NodeShape ;
+    sh:name """Out-of-window visit with no protocol deviation recorded""" ;
+    sh:targetClass ct:VisitOccurrence ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Visit fell on day {?day} (window {?e}..{?l}) and no visit-window deviation was recorded.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?day ?e ?l WHERE {
+    $this ct:forSubject ?s ; ct:occurrenceOf ?v ; ct:studyDay ?sd .
+    ?t ct:constrains ?v ; ct:relativeTo ?r ; ct:earliestOffsetDays ?e ; ct:latestOffsetDays ?l .
+    { ?r ct:isAnchor true . BIND (0 AS ?base) }
+    UNION
+    { ?o2 ct:forSubject ?s ; ct:occurrenceOf ?r ; ct:studyDay ?base . FILTER NOT EXISTS { ?r ct:isAnchor true } }
+    BIND (?sd - ?base AS ?day)
+    FILTER (?day < ?e || ?day > ?l)
+    FILTER NOT EXISTS { ?dev ct:relatedVisit $this ; ct:deviationCategory ct:DevVisitWindow } }
+""" ] .
+
+ctrule:missed-visit-not-reported a sh:NodeShape ;
+    sh:name """Visit window closed with no visit and no missed-visit deviation""" ;
+    sh:targetClass ct:StudySubject ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Visit {?oid}'s window closed (day {?l}; subject is on day {?days}) with no visit and no missed-visit deviation.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?oid ?l ?days WHERE {
+    $this ct:subjectStatus ct:SubjectEnrolled ; ct:referenceStartDate ?ref .
+    ?c ct:consentOf $this ; ct:consentedVersion ?pv .
+    FILTER NOT EXISTS { ?c2 ct:consentOf $this ; ct:consentedVersion ?pv2 . ?pv2 ct:supersedes+ ?pv }
+    ?v ct:inProtocolVersion ?pv ; ct:visitType ct:VisitScheduled ; ct:oid ?oid .
+    ?t ct:constrains ?v ; ct:relativeTo ?r ; ct:latestOffsetDays ?l . ?r ct:isAnchor true .
+    FILTER NOT EXISTS { ?v ct:forArm ?anyArm . FILTER NOT EXISTS { $this ct:assignedArm ?anyArm } }
+    ct:AsOf ct:asOfDate ?today . FILTER (?today >= ?ref)
+    BIND (xsd:integer(REPLACE(STR(?today - ?ref), "[^0-9]", "")) AS ?days)
+    FILTER (?days > ?l)
+    FILTER NOT EXISTS { ?o ct:forSubject $this ; ct:occurrenceOf/ct:oid ?oid }
+    FILTER NOT EXISTS { ?dev ct:deviationOf $this ; ct:deviationCategory ct:DevMissedVisit ; ct:relatedPlannedVisit/ct:oid ?oid } }
+""" ] .
+
+ctrule:visit-wrong-arm a sh:NodeShape ;
+    sh:name """Subject had a visit that belongs to a different arm""" ;
+    sh:targetClass ct:VisitOccurrence ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Visit {?oid} is only for other arms, not the subject's assigned arm.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?oid WHERE {
+    $this ct:forSubject ?s ; ct:occurrenceOf ?v . ?v ct:oid ?oid ; ct:forArm ?x .
+    ?s ct:assignedArm ?arm . FILTER NOT EXISTS { ?v ct:forArm ?arm } }
+""" ] .
+
+ctrule:visit-after-withdrawal a sh:NodeShape ;
+    sh:name """Scheduled visit recorded after the subject withdrew""" ;
+    sh:targetClass ct:VisitOccurrence ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Visit on {?d} is after the subject withdrew on {?w}.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?d ?w WHERE {
+    $this ct:forSubject ?s ; ct:visitDate ?d ; ct:occurrenceOf ?v . ?s ct:withdrawnOn ?w . FILTER (?d > ?w)
+    FILTER NOT EXISTS { ?v ct:visitType ?vt . FILTER (?vt IN (ct:VisitEarlyTermination, ct:VisitFollowUp)) } }
+""" ] .
+
+ctrule:duplicate-visit-occurrence a sh:NodeShape ;
+    sh:name """Non-repeating visit recorded more than once for a subject""" ;
+    sh:targetClass ct:VisitOccurrence ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Visit {?oid} is not repeating but was recorded more than once for this subject.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?oid WHERE {
+    $this ct:forSubject ?s ; ct:occurrenceOf ?v ; ct:key ?k . ?v ct:oid ?oid .
+    FILTER NOT EXISTS { ?v ct:repeating true }
+    ?o2 ct:forSubject ?s ; ct:occurrenceOf ?v ; ct:key ?k2 . FILTER (?k2 < ?k) }
+""" ] .
+
+ctrule:missing-expected-form a sh:NodeShape ;
+    sh:name """Completed visit is missing a form the schedule expects""" ;
+    sh:targetClass ct:VisitOccurrence ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Visit is missing expected form {?foid}.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?foid WHERE {
+    $this ct:visitStatus ct:VisitCompleted ; ct:occurrenceOf ?v . ?v ct:expectsForm ?f . ?f ct:oid ?foid .
+    FILTER NOT EXISTS { ?fi ct:collectedAt $this ; ct:instanceOf ?f } }
+""" ] .
+
+ctrule:mandatory-item-missing a sh:NodeShape ;
+    sh:name """Form is missing a mandatory item""" ;
+    sh:targetClass ct:FormInstance ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Mandatory item {?ioid} has no value.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?ioid WHERE {
+    $this ct:instanceOf ?f . ?f ct:hasItemGroup/ct:hasItemRef ?r . ?r ct:mandatory true ; ct:refersTo ?i . ?i ct:oid ?ioid .
+    FILTER NOT EXISTS { $this ct:hasItemValue ?iv . ?iv ct:valueFor ?i ; ct:value ?val . FILTER (STRLEN(?val) > 0) } }
+""" ] .
+
+ctrule:value-not-in-codelist a sh:NodeShape ;
+    sh:name """Value is not in the item's code list""" ;
+    sh:targetClass ct:ItemValue ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Value '{?val}' is not an allowed code.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?val WHERE {
+    $this ct:valueFor ?i ; ct:value ?val . FILTER (STRLEN(?val) > 0)
+    ?i ct:usesCodeList ?cl .
+    FILTER NOT EXISTS { ?cl ct:hasCodeListItem ?ci . ?ci ct:codedValue ?cv . FILTER (STR(?cv) = STR(?val)) } }
+""" ] .
+
+ctrule:value-out-of-range a sh:NodeShape ;
+    sh:name """Numeric value outside the item's plausible range""" ;
+    sh:targetClass ct:ItemValue ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Value {?val} is outside the plausible range for this item.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?val WHERE {
+    $this ct:valueFor ?i ; ct:value ?val .
+    ?i ct:dataType ?dt . FILTER (?dt IN (ct:TypeInteger, ct:TypeFloat))
+    OPTIONAL { ?i ct:rangeLow ?lo } OPTIONAL { ?i ct:rangeHigh ?hi }
+    BIND (xsd:decimal(?val) AS ?n)
+    FILTER (BOUND(?n) && ((BOUND(?lo) && ?n < ?lo) || (BOUND(?hi) && ?n > ?hi))) }
+""" ] .
+
+ctrule:change-without-reason a sh:NodeShape ;
+    sh:name """Value changed or removed with no reason recorded""" ;
+    sh:targetClass ct:AuditRecord ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Value was changed or removed with no reason for change.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this WHERE {
+    $this ct:transactionType ?tx . FILTER (?tx IN (ct:TxUpdate, ct:TxRemove))
+    FILTER NOT EXISTS { $this ct:reasonForChange ?r . FILTER (STRLEN(?r) > 0) } }
+""" ] .
+
+ctrule:query-open-too-long a sh:NodeShape ;
+    sh:name """Data query open for more than 30 days""" ;
+    sh:targetClass ct:DataQuery ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Query has been open for {?days} days (opened {?d}).""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?days ?d WHERE {
+    $this ct:queryStatus ct:QueryOpen ; ct:openedOn ?d .
+    ct:AsOf ct:asOfDate ?today . FILTER (?today >= ?d)
+    BIND (xsd:integer(REPLACE(STR(?today - ?d), "[^0-9]", "")) AS ?days)
+    FILTER (?days > 30) }
+""" ] .
+
+ctrule:pre-consent-visit-not-reported a sh:NodeShape ;
+    sh:name """Visit before consent with no informed-consent deviation recorded""" ;
+    sh:targetClass ct:VisitOccurrence ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Visit on {?d} took place before consent and no consent deviation was recorded.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?d WHERE {
+    $this ct:forSubject ?s ; ct:visitDate ?d .
+    FILTER NOT EXISTS { ?c ct:consentOf ?s ; ct:signedOn ?sd . FILTER (?sd <= ?d) }
+    FILTER NOT EXISTS { ?dev ct:relatedVisit $this ; ct:deviationCategory ct:DevConsent } }
+""" ] .
+
+ctrule:deviation-not-classified a sh:NodeShape ;
+    sh:name """Deviation not classified as important or not important""" ;
+    sh:targetClass ct:ProtocolDeviation ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Deviation has not been classified as important or not important.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this WHERE { $this a ct:ProtocolDeviation . FILTER NOT EXISTS { $this ct:deviationClass ?c } }
+""" ] .
+
+ctrule:deviation-reported-before-it-happened a sh:NodeShape ;
+    sh:name """Deviation reported before the date it happened""" ;
+    sh:targetClass ct:ProtocolDeviation ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Deviation was reported on {?r}, before it happened on {?o}.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?r ?o WHERE { $this ct:reportedOn ?r ; ct:occurredOn ?o . FILTER (?r < ?o) }
+""" ] .
+
+ctrule:important-deviation-open a sh:NodeShape ;
+    sh:name """Important deviation unresolved for more than 30 days""" ;
+    sh:targetClass ct:ProtocolDeviation ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Important deviation has been unresolved for {?days} days (reported {?r}).""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?days ?r WHERE {
+    $this ct:deviationClass ct:DevImportant ; ct:reportedOn ?r .
+    FILTER NOT EXISTS { $this ct:resolvedOn ?x }
+    ct:AsOf ct:asOfDate ?today . FILTER (?today >= ?r)
+    BIND (xsd:integer(REPLACE(STR(?today - ?r), "[^0-9]", "")) AS ?days)
+    FILTER (?days > 30) }
+""" ] .
+
+ctrule:window-deviation-but-in-window a sh:NodeShape ;
+    sh:name """Visit-window deviation recorded for a visit that was in its window""" ;
+    sh:targetClass ct:ProtocolDeviation ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Visit fell on day {?d}, inside its window {?e}..{?l}, so this window deviation looks wrong.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?d ?e ?l WHERE {
+    $this ct:deviationCategory ct:DevVisitWindow ; ct:relatedVisit ?o . ?o ct:studyDay ?d ; ct:occurrenceOf ?v .
+    ?t ct:constrains ?v ; ct:relativeTo/ct:isAnchor true ; ct:earliestOffsetDays ?e ; ct:latestOffsetDays ?l .
+    FILTER (?d >= ?e && ?d <= ?l) }
+""" ] .
+
+ctrule:missed-deviation-but-visit-done a sh:NodeShape ;
+    sh:name """Missed-visit deviation recorded for a visit that took place""" ;
+    sh:targetClass ct:ProtocolDeviation ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Visit {?oid} was completed, so this missed-visit deviation looks wrong.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?oid WHERE {
+    $this ct:deviationCategory ct:DevMissedVisit ; ct:deviationOf ?s ; ct:relatedPlannedVisit/ct:oid ?oid .
+    ?o ct:forSubject ?s ; ct:visitStatus ct:VisitCompleted ; ct:occurrenceOf/ct:oid ?oid }
+""" ] .
+
+ctrule:ae-before-consent a sh:NodeShape ;
+    sh:name """Adverse event started before the subject signed consent""" ;
+    sh:targetClass ct:AdverseEvent ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Adverse event started on {?d}, before any signed consent; it may be medical history.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?d WHERE {
+    $this ct:experiencedBy ?s ; ct:startedOn ?d .
+    FILTER NOT EXISTS { ?c ct:consentOf ?s ; ct:signedOn ?sd . FILTER (?sd <= ?d) } }
+""" ] .
+
+ctrule:ae-ends-before-start a sh:NodeShape ;
+    sh:name """Adverse event ends before it starts""" ;
+    sh:targetClass ct:AdverseEvent ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Adverse event ended on {?e}, before it started on {?d}.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?d ?e WHERE { $this ct:startedOn ?d ; ct:endedOn ?e . FILTER (?e < ?d) }
+""" ] .
+
+ctrule:ae-not-assessed a sh:NodeShape ;
+    sh:name """Adverse event with no severity or grade, or no causality""" ;
+    sh:targetClass ct:AdverseEvent ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Adverse event has no {?what}.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?what WHERE {
+    { $this a ct:AdverseEvent . FILTER NOT EXISTS { $this ct:causality ?c } BIND ("causality assessment" AS ?what) }
+    UNION
+    { $this a ct:AdverseEvent . FILTER NOT EXISTS { $this ct:aeSeverity ?s } FILTER NOT EXISTS { $this ct:toxicityGrade ?g }
+      BIND ("severity or grade" AS ?what) } }
+""" ] .
+
+ctrule:duplicate-ae a sh:NodeShape ;
+    sh:name """Same adverse event recorded twice with overlapping dates""" ;
+    sh:targetClass ct:AdverseEvent ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """The same event ({?t}) is recorded for this subject with overlapping dates.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?t WHERE {
+    $this ct:experiencedBy ?s ; ct:preferredTerm ?t ; ct:startedOn ?d ; ct:key ?k .
+    ?b ct:experiencedBy ?s ; ct:preferredTerm ?t ; ct:startedOn ?d2 ; ct:key ?k2 . FILTER (?k2 < ?k)
+    FILTER NOT EXISTS { $this ct:endedOn ?e . FILTER (?e < ?d2) }
+    FILTER NOT EXISTS { ?b ct:endedOn ?e2 . FILTER (?e2 < ?d) } }
+""" ] .
+
+ctrule:ae-outcome-date-mismatch a sh:NodeShape ;
+    sh:name """Adverse event outcome and end date disagree""" ;
+    sh:targetClass ct:AdverseEvent ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Outcome {?code} does not agree with the end date (resolved or fatal needs one, ongoing must not have one).""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?code WHERE {
+    $this ct:aeOutcome ?out . ?out ct:code ?code .
+    { $this ct:aeOutcome ?out1 . FILTER (?out1 IN (ct:OutRecovered, ct:OutSequelae, ct:OutFatal)) FILTER NOT EXISTS { $this ct:endedOn ?e } }
+    UNION
+    { $this ct:aeOutcome ?out2 ; ct:endedOn ?e2 . FILTER (?out2 IN (ct:OutNotRecovered, ct:OutRecovering)) } }
+""" ] .
+
+ctrule:sae-without-criteria a sh:NodeShape ;
+    sh:name """Serious adverse event with no seriousness criterion""" ;
+    sh:targetClass ct:AdverseEvent ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Event is marked serious but no seriousness criterion is recorded.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this WHERE { $this ct:serious true . FILTER NOT EXISTS { $this ct:seriousnessCriterion ?c } }
+""" ] .
+
+ctrule:seriousness-mismatch a sh:NodeShape ;
+    sh:name """Event meets a seriousness criterion or is fatal but is not marked serious""" ;
+    sh:targetClass ct:AdverseEvent ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Event has a seriousness criterion or a fatal outcome but is not marked serious.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this WHERE {
+    $this ct:serious false .
+    { $this ct:seriousnessCriterion ?c } UNION { $this ct:aeOutcome ct:OutFatal } }
+""" ] .
+
+ctrule:fatal-outcome-mismatch a sh:NodeShape ;
+    sh:name """Serious event where fatal outcome and the death criterion disagree""" ;
+    sh:targetClass ct:AdverseEvent ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """The outcome and the 'results in death' criterion disagree.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this WHERE {
+    $this ct:serious true ; ct:aeOutcome ?out .
+    { $this ct:aeOutcome ct:OutFatal . FILTER NOT EXISTS { $this ct:seriousnessCriterion ct:SerDeath } }
+    UNION
+    { $this ct:seriousnessCriterion ct:SerDeath . FILTER NOT EXISTS { $this ct:aeOutcome ct:OutFatal } } }
+""" ] .
+
+ctrule:fatal-ae-subject-active a sh:NodeShape ;
+    sh:name """Subject with a fatal adverse event still has an active status""" ;
+    sh:targetClass ct:StudySubject ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Subject has a fatal adverse event but is still in screening or enrolled.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this WHERE {
+    $this ct:subjectStatus ?st . FILTER (?st IN (ct:SubjectScreening, ct:SubjectEnrolled))
+    ?a ct:experiencedBy $this ; ct:aeOutcome ct:OutFatal }
+""" ] .
+
+ctrule:visit-after-death a sh:NodeShape ;
+    sh:name """Visit recorded after the subject's date of death""" ;
+    sh:targetClass ct:VisitOccurrence ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Visit on {?d} is after the subject's fatal event ended on {?e}.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?d ?e WHERE {
+    $this ct:forSubject ?s ; ct:visitDate ?d .
+    ?a ct:experiencedBy ?s ; ct:aeOutcome ct:OutFatal ; ct:endedOn ?e . FILTER (?d > ?e) }
+""" ] .
+
+ctrule:sae-aware-date-missing a sh:NodeShape ;
+    sh:name """Serious adverse event with no awareness date""" ;
+    sh:targetClass ct:AdverseEvent ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Serious event has no date the site became aware, so reporting timeliness can't be checked.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this WHERE { $this ct:serious true . FILTER NOT EXISTS { $this ct:awareOn ?d } }
+""" ] .
+
+ctrule:sae-not-reported a sh:NodeShape ;
+    sh:name """Serious adverse event not reported to the sponsor within 24 hours, and still not reported""" ;
+    sh:targetClass ct:AdverseEvent ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Site became aware on {?aw}, {?days} days ago, and no report to the sponsor exists.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?aw ?days WHERE {
+    $this ct:serious true ; ct:awareOn ?aw .
+    ct:AsOf ct:asOfDate ?today . FILTER (?today > ?aw)
+    BIND (xsd:integer(REPLACE(STR(?today - ?aw), "[^0-9]", "")) AS ?days) FILTER (?days > 1)
+    FILTER NOT EXISTS { ?r ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor } }
+""" ] .
+
+ctrule:sae-reported-late a sh:NodeShape ;
+    sh:name """Serious adverse event reported to the sponsor later than 24 hours""" ;
+    sh:targetClass ct:AdverseEvent ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Site became aware on {?aw}; the sponsor was first told on {?sub}, {?days} days later.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?aw ?sub ?days WHERE {
+    $this ct:serious true ; ct:awareOn ?aw .
+    ?r ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?sub . FILTER (?sub > ?aw)
+    FILTER NOT EXISTS { ?r2 ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?sub2 . FILTER (?sub2 < ?sub) }
+    BIND (xsd:integer(REPLACE(STR(?sub - ?aw), "[^0-9]", "")) AS ?days) FILTER (?days > 1) }
+""" ] .
+
+ctrule:sae-late-no-deviation a sh:NodeShape ;
+    sh:name """Late serious event report with no safety-reporting deviation recorded""" ;
+    sh:targetClass ct:AdverseEvent ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """The sponsor was first told {?days} days after awareness and no safety-reporting deviation is linked to the event.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?days WHERE {
+    $this ct:serious true ; ct:awareOn ?aw .
+    ?r ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?sub . FILTER (?sub > ?aw)
+    FILTER NOT EXISTS { ?r2 ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?sub2 . FILTER (?sub2 < ?sub) }
+    BIND (xsd:integer(REPLACE(STR(?sub - ?aw), "[^0-9]", "")) AS ?days) FILTER (?days > 1)
+    FILTER NOT EXISTS { ?dev ct:relatedAdverseEvent $this ; ct:deviationCategory ct:DevSafetyReporting } }
+""" ] .
+
+ctrule:related-sae-no-expectedness a sh:NodeShape ;
+    sh:name """Related serious adverse event with no expectedness assessment""" ;
+    sh:targetClass ct:AdverseEvent ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Serious event is related to study drug but has not been assessed as expected or unexpected.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this WHERE {
+    $this ct:serious true ; ct:causality ?c . FILTER (?c IN (ct:CausPossible, ct:CausProbable, ct:CausDefinite, ct:CausRelated))
+    FILTER NOT EXISTS { $this ct:expected ?x } }
+""" ] .
+
+ctrule:susar-not-reported-in-time a sh:NodeShape ;
+    sh:name """Suspected unexpected serious event (SUSAR) not reported to the regulator in time""" ;
+    sh:targetClass ct:AdverseEvent ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Unexpected related serious event; the sponsor was told on {?clock} and no regulator report was sent within {?limit} days.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?clock ?limit WHERE {
+    $this ct:serious true ; ct:expected false ; ct:causality ?c .
+    FILTER (?c IN (ct:CausPossible, ct:CausProbable, ct:CausDefinite, ct:CausRelated))
+    ?r0 ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?clock .
+    FILTER NOT EXISTS { ?r1 ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?s1 . FILTER (?s1 < ?clock) }
+    OPTIONAL { $this ct:seriousnessCriterion ?sc . FILTER (?sc IN (ct:SerDeath, ct:SerLifeThreatening)) }
+    BIND (IF(BOUND(?sc), 7, 15) AS ?limit)
+    ct:AsOf ct:asOfDate ?today . FILTER (?today > ?clock)
+    BIND (xsd:integer(REPLACE(STR(?today - ?clock), "[^0-9]", "")) AS ?days) FILTER (?days > ?limit)
+    FILTER NOT EXISTS { ?r2 ct:reportOf $this ; ct:reportRecipient ct:RecipientRegulator ; ct:submittedOn ?s2 .
+                        FILTER (?s2 <= ?clock || xsd:integer(REPLACE(STR(?s2 - ?clock), "[^0-9]", "")) <= ?limit) } }
+""" ] .
+
+ctrule:arm-without-regimen a sh:NodeShape ;
+    sh:name """Arm with no dosing regimen in a study that defines regimens""" ;
+    sh:targetClass ct:Arm ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Arm has no dosing regimen, so its doses can't be checked.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this WHERE {
+    ?study ct:hasArm $this ; ct:hasArm ?other . ?reg ct:regimenForArm ?other .
+    FILTER NOT EXISTS { ?r ct:regimenForArm $this } }
+""" ] .
+
+ctrule:dose-before-consent a sh:NodeShape ;
+    sh:name """Dose given before the subject signed consent""" ;
+    sh:targetClass ct:DoseAdministration ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Dose given on {?d}, before any signed consent.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?d WHERE {
+    $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:doseStartOn ?d .
+    FILTER NOT EXISTS { ?c ct:consentOf ?s ; ct:signedOn ?sd . FILTER (?sd <= ?d) } }
+""" ] .
+
+ctrule:dose-without-arm a sh:NodeShape ;
+    sh:name """Dose given to a subject with no assigned arm""" ;
+    sh:targetClass ct:DoseAdministration ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Dose given to a subject who has no assigned arm.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this WHERE { $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s . FILTER NOT EXISTS { ?s ct:assignedArm ?a } }
+""" ] .
+
+ctrule:dose-wrong-product a sh:NodeShape ;
+    sh:name """Subject was given a product that is not in their arm's regimen""" ;
+    sh:targetClass ct:DoseAdministration ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Product {?p} is not in the regimen of the subject's arm.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?p WHERE {
+    $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d . ?s ct:assignedArm ?arm .
+    ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
+        FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
+    FILTER NOT EXISTS { ?rb ct:regimenForArm ?arm ; ct:regimenInVersion ?pv ; ct:regimenProduct ?p } }
+""" ] .
+
+ctrule:dose-error-no-deviation a sh:NodeShape ;
+    sh:name """Wrong product given with no study-drug deviation recorded""" ;
+    sh:targetClass ct:DoseAdministration ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Product {?p} is not in the regimen of the subject's arm and no study-drug deviation is linked to the dose.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?p WHERE {
+    $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d . ?s ct:assignedArm ?arm .
+    ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
+        FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
+    FILTER NOT EXISTS { ?rb ct:regimenForArm ?arm ; ct:regimenInVersion ?pv ; ct:regimenProduct ?p }
+    FILTER NOT EXISTS { ?dev ct:relatedDose $this ; ct:deviationCategory ct:DevStudyDrug } }
+""" ] .
+
+ctrule:dose-above-planned a sh:NodeShape ;
+    sh:name """Dose higher than the regimen allows""" ;
+    sh:targetClass ct:DoseAdministration ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Dose of {?amt} {?u} is higher than the planned {?plan}.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?amt ?plan ?u WHERE {
+    $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d ; ct:doseAmount ?amt ; ct:doseUnit ?u . ?s ct:assignedArm ?arm .
+    ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
+        FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
+    ?reg ct:regimenProduct ?p ; ct:plannedDose ?plan ; ct:doseUnit ?ru . FILTER (?u = ?ru && ?amt > ?plan) }
+""" ] .
+
+ctrule:dose-reduction-unexplained a sh:NodeShape ;
+    sh:name """Dose lower than planned with no adverse event or deviation explaining it""" ;
+    sh:targetClass ct:DoseAdministration ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Dose of {?amt} {?u} is lower than the planned {?plan}, with no dose-reducing adverse event or study-drug deviation.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?amt ?plan ?u WHERE {
+    $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d ; ct:doseAmount ?amt ; ct:doseUnit ?u . ?s ct:assignedArm ?arm .
+    ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
+        FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
+    ?reg ct:regimenProduct ?p ; ct:plannedDose ?plan ; ct:doseUnit ?ru . FILTER (?u = ?ru && ?amt < ?plan)
+    FILTER NOT EXISTS { ?ae ct:experiencedBy ?s ; ct:actionTaken ct:ActReduced ; ct:startedOn ?as . FILTER (?as <= ?d) }
+    FILTER NOT EXISTS { ?dev ct:relatedDose $this ; ct:deviationCategory ct:DevStudyDrug } }
+""" ] .
+
+ctrule:dose-unit-differs a sh:NodeShape ;
+    sh:name """Dose recorded in a different unit from the regimen""" ;
+    sh:targetClass ct:DoseAdministration ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Dose is recorded in {?u} but the regimen uses {?ru}, so the amount can't be checked.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?u ?ru WHERE {
+    $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d ; ct:doseAmount ?amt ; ct:doseUnit ?u . ?s ct:assignedArm ?arm .
+    ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
+        FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
+    ?reg ct:regimenProduct ?p ; ct:plannedDose ?plan ; ct:doseUnit ?ru . FILTER (?u != ?ru) }
+""" ] .
+
+ctrule:dose-dates-reversed a sh:NodeShape ;
+    sh:name """Dose period ends before it starts""" ;
+    sh:targetClass ct:DoseAdministration ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Dose ended on {?e}, before it started on {?d}.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?d ?e WHERE { $this ct:doseStartOn ?d ; ct:doseEndOn ?e . FILTER (?e < ?d) }
+""" ] .
+
+ctrule:dose-periods-overlap a sh:NodeShape ;
+    sh:name """Two dose periods of the same product overlap""" ;
+    sh:targetClass ct:DoseAdministration ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Dose period starting {?d} overlaps another period of the same product for this subject.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?d WHERE {
+    $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d ; ct:key ?k .
+    ?b ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d2 ; ct:key ?k2 . FILTER (?k2 < ?k)
+    FILTER NOT EXISTS { $this ct:doseEndOn ?e . FILTER (?e < ?d2) }
+    FILTER NOT EXISTS { ?b ct:doseEndOn ?e2 . FILTER (?e2 < ?d) } }
+""" ] .
+
+ctrule:missed-dose-no-reason a sh:NodeShape ;
+    sh:name """Dose not given with no reason recorded""" ;
+    sh:targetClass ct:DoseAdministration ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Dose due on {?d} was not given and no reason is recorded.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?d WHERE { $this ct:doseStatus ct:DoseNotGiven ; ct:doseStartOn ?d . FILTER NOT EXISTS { $this ct:doseReason ?r . FILTER (STRLEN(?r) > 0) } }
+""" ] .
+
+ctrule:dose-after-withdrawal a sh:NodeShape ;
+    sh:name """Dosing continued after the subject withdrew""" ;
+    sh:targetClass ct:DoseAdministration ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Dosing ran to {?e}, after the subject withdrew on {?w}.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?e ?w WHERE {
+    $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:doseStartOn ?d . ?s ct:withdrawnOn ?w .
+    OPTIONAL { $this ct:doseEndOn ?end } BIND (IF(BOUND(?end), ?end, ?d) AS ?e) FILTER (?e > ?w) }
+""" ] .
+
+ctrule:dose-after-death a sh:NodeShape ;
+    sh:name """Dose recorded after the subject's death""" ;
+    sh:targetClass ct:DoseAdministration ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Dosing ran to {?e}, after the subject's fatal event ended on {?x}.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?e ?x WHERE {
+    $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:doseStartOn ?d . ?a ct:experiencedBy ?s ; ct:aeOutcome ct:OutFatal ; ct:endedOn ?x .
+    OPTIONAL { $this ct:doseEndOn ?end } BIND (IF(BOUND(?end), ?end, ?d) AS ?e) FILTER (?e > ?x) }
+""" ] .
+
+ctrule:dose-after-drug-withdrawn a sh:NodeShape ;
+    sh:name """New dosing after an adverse event that stopped study drug""" ;
+    sh:targetClass ct:DoseAdministration ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Dosing started on {?d}, after an adverse event that ended on {?x} with study drug withdrawn.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?d ?x WHERE {
+    $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:doseStartOn ?d .
+    ?a ct:experiencedBy ?s ; ct:actionTaken ct:ActWithdrawn ; ct:endedOn ?x . FILTER (?d > ?x) }
+""" ] .
+
+ctrule:expired-kit-dosed a sh:NodeShape ;
+    sh:name """Dose taken from a kit after its expiry date""" ;
+    sh:targetClass ct:DoseAdministration ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Dosing from the kit ran to {?e}; it expired on {?x}.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?e ?x WHERE {
+    $this ct:doseStatus ct:DoseGiven ; ct:fromKit ?k ; ct:doseStartOn ?d . ?k ct:expiresOn ?x .
+    OPTIONAL { $this ct:doseEndOn ?end } BIND (IF(BOUND(?end), ?end, ?d) AS ?e) FILTER (?e > ?x) }
+""" ] .
+
+ctrule:expired-kit-dispensed a sh:NodeShape ;
+    sh:name """Kit dispensed after its expiry date""" ;
+    sh:targetClass ct:DrugKit ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Kit was dispensed on {?d} but expired on {?x}.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?d ?x WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d . $this ct:expiresOn ?x . FILTER (?d > ?x) }
+""" ] .
+
+ctrule:quarantined-kit-dispensed a sh:NodeShape ;
+    sh:name """Kit dispensed while in quarantine""" ;
+    sh:targetClass ct:DrugKit ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Kit was dispensed on {?d} while in quarantine since {?q}.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?d ?q WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d . $this ct:quarantinedOn ?q . FILTER (?d >= ?q)
+    FILTER NOT EXISTS { $this ct:releasedOn ?rel . FILTER (?rel <= ?d) } }
+""" ] .
+
+ctrule:kit-dispensed-twice a sh:NodeShape ;
+    sh:name """Same kit dispensed to more than one subject""" ;
+    sh:targetClass ct:DrugKit ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Kit was dispensed to more than one subject.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:accountabilitySubject ?s1 .
+    ?r2 ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:accountabilitySubject ?s2 . FILTER (?s1 != ?s2) }
+""" ] .
+
+ctrule:kit-dispensed-wrong-site a sh:NodeShape ;
+    sh:name """Kit dispensed to a subject at another site""" ;
+    sh:targetClass ct:DrugKit ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Kit is held at {?h} but was dispensed to a subject enrolled at {?e}.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?h ?e WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:accountabilitySubject ?s . $this ct:heldAt ?h . ?s ct:enrolledAt ?e . FILTER (?h != ?e) }
+""" ] .
+
+ctrule:kit-dispensed-not-received a sh:NodeShape ;
+    sh:name """Kit dispensed with no record that the site received it""" ;
+    sh:targetClass ct:DrugKit ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Kit was dispensed on {?d} with no receipt at the site by then.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT $this ?d WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d .
+    FILTER NOT EXISTS { ?x ct:recordOfKit $this ; ct:accountabilityType ct:AcctReceived ; ct:recordedOn ?rd . FILTER (?rd <= ?d) } }
+""" ] .
+
+ctrule:kit-wrong-product a sh:NodeShape ;
+    sh:name """Kit dispensed to a subject whose arm does not get that product""" ;
+    sh:targetClass ct:DrugKit ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Kit was dispensed on {?d} to a subject whose arm does not get its product.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?d WHERE {
+    ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:accountabilitySubject ?s . $this ct:kitProduct ?p . ?s ct:assignedArm ?arm .
+    ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
+        FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
+    FILTER NOT EXISTS { ?rb ct:regimenForArm ?arm ; ct:regimenInVersion ?pv ; ct:regimenProduct ?p } }
+""" ] .
+
+ctrule:kit-over-returned a sh:NodeShape ;
+    sh:name """More units returned than were dispensed""" ;
+    sh:targetClass ct:DrugKit ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:message """Subject returned {?ur} units of a kit that had {?ud} dispensed.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?ud ?ur WHERE {
+    ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:units ?ud .
+    ?x ct:recordOfKit $this ; ct:accountabilityType ct:AcctReturned ; ct:units ?ur . FILTER (?ur > ?ud) }
+""" ] .
+
+ctrule:kit-not-returned a sh:NodeShape ;
+    sh:name """Kit not returned by a subject who has finished or withdrawn""" ;
+    sh:targetClass ct:DrugKit ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Kit dispensed on {?d} was never returned or recorded as lost, and the subject has left the study.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?d WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:accountabilitySubject ?s . ?s ct:subjectStatus ?st . FILTER (?st IN (ct:SubjectCompleted, ct:SubjectWithdrawn))
+    FILTER NOT EXISTS { ?x ct:recordOfKit $this ; ct:accountabilityType ?t ; ct:accountabilitySubject ?s . FILTER (?t IN (ct:AcctReturned, ct:AcctLost)) } }
+""" ] .
+
+ctrule:compliance-out-of-range a sh:NodeShape ;
+    sh:name """Kit compliance outside the protocol's range""" ;
+    sh:targetClass ct:DrugKit ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """{?due} units were due; the number used is outside {?lo}% to {?hi}%.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?due ?lo ?hi WHERE {
+    ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:units ?ud ; ct:accountabilitySubject ?s .
+    ?x ct:recordOfKit $this ; ct:accountabilityType ct:AcctReturned ; ct:recordedOn ?rd ; ct:units ?ur ; ct:accountabilitySubject ?s .
+    FILTER (?rd > ?d && ?ur <= ?ud) ?s ct:assignedArm ?arm .
+    ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
+        FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
+    ?reg ct:unitsPerDay ?upd ; ct:minCompliancePercent ?lo ; ct:maxCompliancePercent ?hi ; ct:regimenProduct ?p . $this ct:kitProduct ?p .
+    BIND (xsd:integer(REPLACE(STR(?rd - ?d), "[^0-9]", "")) AS ?days) BIND (100 * (?ud - ?ur) AS ?used) BIND (?days * ?upd AS ?due)
+    FILTER (?used < ?lo * ?due || ?used > ?hi * ?due) }
+""" ] .
+
+ctrule:compliance-no-deviation a sh:NodeShape ;
+    sh:name """Compliance outside the protocol's range with no study-drug deviation recorded""" ;
+    sh:targetClass ct:DrugKit ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message """Compliance is outside {?lo}% to {?hi}% and no study-drug deviation is linked to the kit.""" ;
+        sh:prefixes ctrule:prefixes ;
+        sh:select """SELECT DISTINCT $this ?lo ?hi WHERE {
+    ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:units ?ud ; ct:accountabilitySubject ?s .
+    ?x ct:recordOfKit $this ; ct:accountabilityType ct:AcctReturned ; ct:recordedOn ?rd ; ct:units ?ur ; ct:accountabilitySubject ?s .
+    FILTER (?rd > ?d && ?ur <= ?ud) ?s ct:assignedArm ?arm .
+    ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
+        FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
+    ?reg ct:unitsPerDay ?upd ; ct:minCompliancePercent ?lo ; ct:maxCompliancePercent ?hi ; ct:regimenProduct ?p . $this ct:kitProduct ?p .
+    BIND (xsd:integer(REPLACE(STR(?rd - ?d), "[^0-9]", "")) AS ?days) BIND (100 * (?ud - ?ur) AS ?used) BIND (?days * ?upd AS ?due)
+    FILTER (?used < ?lo * ?due || ?used > ?hi * ?due)
+    FILTER NOT EXISTS { ?dev ct:relatedKit $this ; ct:deviationCategory ct:DevStudyDrug } }
+""" ] .

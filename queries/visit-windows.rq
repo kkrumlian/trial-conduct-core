@@ -1,0 +1,6 @@
+# Each subject's visits with study day and window (anchor-relative)
+PREFIX ct: <https://w3id.org/open-ct/ontology#>
+SELECT ?subject ?visit ?date ?day ?from ?to WHERE {
+  ?o ct:forSubject/ct:subjectKey ?subject ; ct:occurrenceOf ?v ; ct:visitDate ?date .
+  ?v ct:oid ?visit . OPTIONAL { ?o ct:studyDay ?day }
+  OPTIONAL { ?t ct:constrains ?v ; ct:earliestOffsetDays ?from ; ct:latestOffsetDays ?to } } ORDER BY ?subject ?date

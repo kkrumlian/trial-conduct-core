@@ -1,0 +1,103 @@
+@prefix ct:   <https://w3id.org/open-ct/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<https://w3id.org/open-ct/ontology/safety> a owl:Ontology ;
+    owl:imports <https://w3id.org/open-ct/ontology/conduct> ;
+    dct:title "Trial Conduct Ontology: safety (adverse events and expedited reporting)"@en ;
+    dct:description """Adverse events as the site recorded them, and the reports sent about the serious ones. Aligned with
+CDISC SDTM AE and the HL7 FHIR Adverse Event Clinical Research IG (R5). Treatment-emergent, suspected unexpected
+serious (SUSAR) and 'reported late' are conclusions: rules and queries compute them, they are never stored."""@en ;
+    owl:versionInfo "0.1.0" .
+
+#################################################################
+# 1. Classes
+#################################################################
+
+ct:AdverseEvent a owl:Class ; rdfs:label "Adverse event"@en ;
+    ct:fhirElement "AdverseEvent (AdverseEvent-clinical-research)" ; ct:sdtmElement "AE" ;
+    rdfs:comment "An untoward medical occurrence in a subject, whether or not it is related to the study drug."@en .
+ct:SafetyReport a owl:Class ; rdfs:label "Safety report"@en ;
+    rdfs:comment "One report about a serious adverse event sent to the sponsor, a regulator or an ethics committee (initial or follow-up)."@en .
+
+# Reference lists (instances in reference/safety-reference.ttl)
+ct:AeSeverity a owl:Class ; rdfs:label "Adverse event severity"@en ; ct:sdtmElement "AESEV" ; ct:referenceData true ;
+    rdfs:comment "Intensity of the event. Not the same as seriousness: a severe headache is usually not serious."@en .
+ct:SeriousnessCriterion a owl:Class ; rdfs:label "Seriousness criterion"@en ; ct:referenceData true ;
+    ct:sdtmElement "AESDTH, AESLIFE, AESHOSP, AESDISAB, AESCONG, AESMIE, AESINTV" ; ct:fhirElement "seriousness-criteria extension" ;
+    rdfs:comment "Why an event is serious (ICH E2A): death, life-threatening, hospitalization and so on."@en .
+ct:AeCausality a owl:Class ; rdfs:label "Adverse event causality"@en ; ct:sdtmElement "AEREL" ; ct:referenceData true ;
+    rdfs:comment "The investigator's opinion on whether the study drug caused the event."@en .
+ct:AeOutcome a owl:Class ; rdfs:label "Adverse event outcome"@en ; ct:sdtmElement "AEOUT" ; ct:referenceData true ;
+    rdfs:comment "How the event ended, or its state when last known."@en .
+ct:ActionTaken a owl:Class ; rdfs:label "Action taken with study drug"@en ; ct:sdtmElement "AEACN" ; ct:referenceData true ;
+    rdfs:comment "What was done with the study drug because of the event."@en .
+ct:ReportRecipient a owl:Class ; rdfs:label "Safety report recipient"@en ; ct:referenceData true ;
+    rdfs:comment "Who a safety report was sent to."@en .
+ct:SafetyReportType a owl:Class ; rdfs:label "Safety report type"@en ; ct:referenceData true ;
+    rdfs:comment "Initial or follow-up."@en .
+
+#################################################################
+# 2. Object properties
+#################################################################
+
+ct:experiencedBy a owl:ObjectProperty ; rdfs:label "experienced by"@en ; rdfs:domain ct:AdverseEvent ; rdfs:range ct:StudySubject ;
+    ct:fhirElement "AdverseEvent.subject" ; ct:sdtmElement "USUBJID" ; rdfs:comment "The subject who had the event."@en .
+ct:aeSeverity a owl:ObjectProperty ; rdfs:label "severity"@en ; rdfs:domain ct:AdverseEvent ; rdfs:range ct:AeSeverity ;
+    ct:fhirElement "ae-severity extension" ; ct:sdtmElement "AESEV" ; rdfs:comment "Mild, moderate or severe."@en .
+ct:seriousnessCriterion a owl:ObjectProperty ; rdfs:label "seriousness criterion"@en ; rdfs:domain ct:AdverseEvent ; rdfs:range ct:SeriousnessCriterion ;
+    ct:fhirElement "seriousness-criteria extension" ; rdfs:comment "A criterion that makes the event serious. There can be several."@en .
+ct:causality a owl:ObjectProperty ; rdfs:label "causality"@en ; rdfs:domain ct:AdverseEvent ; rdfs:range ct:AeCausality ;
+    ct:fhirElement "AdverseEvent.suspectEntity.causality.entityRelatedness" ; ct:sdtmElement "AEREL" ;
+    rdfs:comment "The investigator's causality assessment."@en .
+ct:aeOutcome a owl:ObjectProperty ; rdfs:label "outcome"@en ; rdfs:domain ct:AdverseEvent ; rdfs:range ct:AeOutcome ;
+    ct:fhirElement "AdverseEvent.outcome" ; ct:sdtmElement "AEOUT" ; rdfs:comment "Outcome of the event."@en .
+ct:actionTaken a owl:ObjectProperty ; rdfs:label "action taken"@en ; rdfs:domain ct:AdverseEvent ; rdfs:range ct:ActionTaken ;
+    ct:sdtmElement "AEACN" ; rdfs:comment "Action taken with the study drug because of the event."@en .
+ct:eventCode a owl:ObjectProperty ; rdfs:label "event code"@en ; rdfs:domain ct:AdverseEvent ; rdfs:range ct:Code ;
+    ct:fhirElement "AdverseEvent.code" ; rdfs:comment """A dictionary code for the event (MedDRA, SNOMED CT...). The dictionary itself is licensed and
+not part of this project; only the code carried by the source is kept."""@en .
+ct:reportOf a owl:ObjectProperty ; rdfs:label "report of"@en ; rdfs:domain ct:SafetyReport ; rdfs:range ct:AdverseEvent ;
+    rdfs:comment "The adverse event the report is about."@en .
+ct:reportRecipient a owl:ObjectProperty ; rdfs:label "report recipient"@en ; rdfs:domain ct:SafetyReport ; rdfs:range ct:ReportRecipient ;
+    rdfs:comment "Who received the report."@en .
+ct:reportType a owl:ObjectProperty ; rdfs:label "report type"@en ; rdfs:domain ct:SafetyReport ; rdfs:range ct:SafetyReportType ;
+    rdfs:comment "Initial or follow-up."@en .
+ct:relatedAdverseEvent a owl:ObjectProperty ; rdfs:label "related adverse event"@en ; rdfs:domain ct:ProtocolDeviation ; rdfs:range ct:AdverseEvent ;
+    rdfs:comment "The adverse event a deviation is about or led to, e.g. a serious event reported late."@en .
+
+#################################################################
+# 3. Datatype properties
+#################################################################
+
+ct:aeId a owl:DatatypeProperty ; rdfs:label "adverse event ID"@en ; rdfs:domain ct:AdverseEvent ; rdfs:range xsd:string ;
+    ct:sdtmElement "AESPID, else AESEQ" ; ct:fhirElement "AdverseEvent.identifier" ;
+    rdfs:comment "The event's number within the subject, as shared by the EDC and the safety database."@en .
+ct:verbatimTerm a owl:DatatypeProperty ; rdfs:label "verbatim term"@en ; rdfs:domain ct:AdverseEvent ; rdfs:range xsd:string ;
+    ct:sdtmElement "AETERM" ; ct:fhirElement "AdverseEvent.code.text" ; rdfs:comment "The event in the site's words."@en .
+ct:preferredTerm a owl:DatatypeProperty ; rdfs:label "preferred term"@en ; rdfs:domain ct:AdverseEvent ; rdfs:range xsd:string ;
+    ct:sdtmElement "AEDECOD" ; rdfs:comment "The coded dictionary term."@en .
+ct:bodySystem a owl:DatatypeProperty ; rdfs:label "body system"@en ; rdfs:domain ct:AdverseEvent ; rdfs:range xsd:string ;
+    ct:sdtmElement "AEBODSYS" ; rdfs:comment "Body system or organ class."@en .
+ct:startedOn a owl:DatatypeProperty ; rdfs:label "started on"@en ; rdfs:domain ct:AdverseEvent ; rdfs:range xsd:date ;
+    ct:sdtmElement "AESTDTC" ; ct:fhirElement "AdverseEvent.occurrencePeriod.start / occurrenceDateTime" ; rdfs:comment "Onset date."@en .
+ct:endedOn a owl:DatatypeProperty ; rdfs:label "ended on"@en ; rdfs:domain ct:AdverseEvent ; rdfs:range xsd:date ;
+    ct:sdtmElement "AEENDTC" ; ct:fhirElement "AdverseEvent.occurrencePeriod.end" ;
+    rdfs:comment "Resolution date, or date of death for a fatal event. Absent while the event is ongoing."@en .
+ct:awareOn a owl:DatatypeProperty ; rdfs:label "aware on"@en ; rdfs:domain ct:AdverseEvent ; rdfs:range xsd:date ;
+    ct:fhirElement "AdverseEvent.detected" ; rdfs:comment "Date the site became aware of the event. Starts the clock for reporting a serious event to the sponsor."@en .
+ct:serious a owl:DatatypeProperty ; rdfs:label "serious"@en ; rdfs:domain ct:AdverseEvent ; rdfs:range xsd:boolean ;
+    ct:sdtmElement "AESER" ; ct:fhirElement "AdverseEvent.seriousness" ; rdfs:comment "Whether the site recorded the event as serious."@en .
+ct:expected a owl:DatatypeProperty ; rdfs:label "expected"@en ; rdfs:domain ct:AdverseEvent ; rdfs:range xsd:boolean ;
+    ct:fhirElement "AdverseEvent.expectedInResearchStudy" ; rdfs:comment "Whether the event is listed in the study's reference safety information (sponsor's assessment)."@en .
+ct:toxicityGrade a owl:DatatypeProperty ; rdfs:label "toxicity grade"@en ; rdfs:domain ct:AdverseEvent ; rdfs:range xsd:integer ;
+    ct:sdtmElement "AETOXGR" ; ct:fhirElement "ae-grade extension" ; rdfs:comment "Grade 1 to 5 (e.g. CTCAE), where the study grades events."@en .
+ct:submittedOn a owl:DatatypeProperty ; rdfs:label "submitted on"@en ; rdfs:domain ct:SafetyReport ; rdfs:range xsd:date ;
+    rdfs:comment "Date the report was sent. The first report to the sponsor starts the regulator's reporting clock."@en .
+
+[] a owl:AllDisjointClasses ; owl:members (
+    ct:AdverseEvent ct:SafetyReport ct:AeSeverity ct:SeriousnessCriterion ct:AeCausality ct:AeOutcome ct:ActionTaken
+    ct:ReportRecipient ct:SafetyReportType ct:StudySubject ct:VisitOccurrence ct:ItemValue ct:ProtocolDeviation
+    ct:DataQuery ct:Organization ct:Study ct:Code ) .

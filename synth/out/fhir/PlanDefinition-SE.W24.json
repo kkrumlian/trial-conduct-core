@@ -1,0 +1,33 @@
+{
+ "resourceType": "PlanDefinition",
+ "id": "SE.W24",
+ "title": "Week 24",
+ "status": "active",
+ "meta": {
+  "profile": [
+   "http://hl7.org/fhir/uv/vulcan-schedule/StructureDefinition/StudyVisitSoa"
+  ]
+ },
+ "action": [
+  {
+   "title": "Record visit date",
+   "definitionCanonical": "http://example.org/fhir/ActivityDefinition/ACT.VISDAT"
+  },
+  {
+   "title": "Vital signs",
+   "definitionCanonical": "http://example.org/fhir/ActivityDefinition/ACT.VS"
+  },
+  {
+   "title": "Laboratory panel",
+   "definitionCanonical": "http://example.org/fhir/ActivityDefinition/ACT.LB"
+  },
+  {
+   "title": "12-lead ECG",
+   "definitionCanonical": "http://example.org/fhir/ActivityDefinition/ACT.ECG"
+  },
+  {
+   "title": "ADAS-Cog",
+   "definitionCanonical": "http://example.org/fhir/ActivityDefinition/ACT.COG"
+  }
+ ]
+}

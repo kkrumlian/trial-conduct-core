@@ -1,0 +1,41 @@
+# Trial Conduct reference data: design module. Codes follow CDISC Controlled Terminology and FHIR value sets in meaning;
+# only short labels are given. Verify against the current CDISC CT release before production use.
+@prefix ct:   <https://w3id.org/open-ct/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Study phase (FHIR research-study-phase)
+ct:PhaseEarly1 a ct:StudyPhase ; ct:code "early-phase-1" ; rdfs:label "Early phase 1"@en .
+ct:Phase1   a ct:StudyPhase ; ct:code "phase-1" ; rdfs:label "Phase 1"@en .
+ct:Phase1_2 a ct:StudyPhase ; ct:code "phase-1-phase-2" ; rdfs:label "Phase 1/2"@en .
+ct:Phase2   a ct:StudyPhase ; ct:code "phase-2" ; rdfs:label "Phase 2"@en .
+ct:Phase2_3 a ct:StudyPhase ; ct:code "phase-2-phase-3" ; rdfs:label "Phase 2/3"@en .
+ct:Phase3   a ct:StudyPhase ; ct:code "phase-3" ; rdfs:label "Phase 3"@en .
+ct:Phase4   a ct:StudyPhase ; ct:code "phase-4" ; rdfs:label "Phase 4"@en .
+
+# Visit type (ODM StudyEventDef/@Type, plus the termination/follow-up visits the Vulcan IG names ET/RT)
+ct:VisitScheduled   a ct:VisitType ; ct:code "VISIT_SCHEDULED" ; rdfs:label "Scheduled"@en .
+ct:VisitUnscheduled a ct:VisitType ; ct:code "VISIT_UNSCHEDULED" ; rdfs:label "Unscheduled"@en .
+ct:VisitCommon      a ct:VisitType ; ct:code "VISIT_COMMON" ; rdfs:label "Common (log forms)"@en .
+ct:VisitEarlyTermination a ct:VisitType ; ct:code "VISIT_EARLY_TERMINATION" ; rdfs:label "Early termination"@en .
+ct:VisitFollowUp    a ct:VisitType ; ct:code "VISIT_FOLLOW_UP" ; rdfs:label "Follow-up / retrieval"@en .
+
+# Epoch type (CDISC EPOCH)
+ct:EpochScreening a ct:EpochType ; ct:code "SCREENING" ; rdfs:label "Screening"@en .
+ct:EpochRunIn     a ct:EpochType ; ct:code "RUN_IN" ; rdfs:label "Run-in"@en .
+ct:EpochTreatment a ct:EpochType ; ct:code "TREATMENT" ; rdfs:label "Treatment"@en .
+ct:EpochFollowUp  a ct:EpochType ; ct:code "FOLLOW_UP" ; rdfs:label "Follow-up"@en .
+
+# Data type (ODM ItemDef/@DataType)
+ct:TypeText     a ct:DataType ; ct:code "text" ; rdfs:label "Text"@en .
+ct:TypeInteger  a ct:DataType ; ct:code "integer" ; rdfs:label "Integer"@en .
+ct:TypeFloat    a ct:DataType ; ct:code "float" ; rdfs:label "Float"@en .
+ct:TypeDate     a ct:DataType ; ct:code "date" ; rdfs:label "Date"@en .
+ct:TypeDateTime a ct:DataType ; ct:code "datetime" ; rdfs:label "Date and time"@en .
+ct:TypeBoolean  a ct:DataType ; ct:code "boolean" ; rdfs:label "Boolean"@en .
+
+ct:ObjectivePrimary     a ct:ObjectiveType ; ct:code "primary" ; rdfs:label "Primary"@en .
+ct:ObjectiveSecondary   a ct:ObjectiveType ; ct:code "secondary" ; rdfs:label "Secondary"@en .
+ct:ObjectiveExploratory a ct:ObjectiveType ; ct:code "exploratory" ; rdfs:label "Exploratory"@en .
+
+ct:Inclusion a ct:CriterionType ; ct:code "INCLUSION" ; rdfs:label "Inclusion"@en .
+ct:Exclusion a ct:CriterionType ; ct:code "EXCLUSION" ; rdfs:label "Exclusion"@en .

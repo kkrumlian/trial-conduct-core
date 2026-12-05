@@ -1,0 +1,15 @@
+{
+ "resourceType": "ActivityDefinition",
+ "id": "ACT.VS",
+ "title": "Vital signs",
+ "status": "active",
+ "kind": "ServiceRequest",
+ "code": {
+  "coding": [
+   {
+    "system": "http://snomed.info/sct",
+    "code": "61746007"
+   }
+  ]
+ }
+}

@@ -1,0 +1,5 @@
+# Changed values with who, when and why
+PREFIX ct: <https://w3id.org/open-ct/ontology#>
+SELECT ?item ?value ?type ?who ?when ?why WHERE {
+  ?iv ct:hasAudit ?a ; ct:valueFor/ct:oid ?item ; ct:value ?value .
+  ?a ct:transactionType/ct:code ?type ; ct:changedAt ?when . OPTIONAL { ?a ct:changedBy ?who } OPTIONAL { ?a ct:reasonForChange ?why } }

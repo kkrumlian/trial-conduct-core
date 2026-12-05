@@ -1,0 +1,15 @@
+{
+ "resourceType": "ActivityDefinition",
+ "id": "ACT.LB",
+ "title": "Laboratory panel",
+ "status": "active",
+ "kind": "ServiceRequest",
+ "code": {
+  "coding": [
+   {
+    "system": "http://snomed.info/sct",
+    "code": "15220000"
+   }
+  ]
+ }
+}

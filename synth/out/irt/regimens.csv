@@ -1,0 +1,7 @@
+study_id,version_id,arm_oid,product_code,planned_dose,dose_unit,units_per_day,min_compliance_pct,max_compliance_pct
+SYN-NEURO-301,v1,ARM.PBO,PBO,0.0,mg,1,80,120
+SYN-NEURO-301,v1,ARM.LOW,DS25,25.0,mg,1,80,120
+SYN-NEURO-301,v1,ARM.HIGH,DS50,50.0,mg,1,80,120
+SYN-NEURO-301,v2,ARM.PBO,PBO,0.0,mg,1,80,120
+SYN-NEURO-301,v2,ARM.LOW,DS25,25.0,mg,1,80,120
+SYN-NEURO-301,v2,ARM.HIGH,DS50,50.0,mg,1,80,120

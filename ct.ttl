@@ -1,0 +1,289 @@
+@prefix ct:   <https://w3id.org/open-ct/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+#################################################################
+# Ontology header
+#################################################################
+
+<https://w3id.org/open-ct/ontology> a owl:Ontology ;
+    dct:title "Trial Conduct Ontology: core (study design and schedule of activities)"@en ;
+    dct:description """A draft OWL ontology for clinical trial study design: studies, protocol versions, arms, epochs,
+planned visits with timing windows, planned activities (the schedule of activities), and the data collection
+definitions behind them (forms, item groups, items, code lists). It aligns with CDISC ODM (1.3.2 and 2.0) and the
+HL7 FHIR Vulcan Schedule of Activities IG without copying licensed content. Subject-level conduct lives in
+ct-conduct.ttl."""@en ;
+    owl:versionInfo "0.1.0" ;
+    dct:created "2026-11-27"^^xsd:date ;
+    rdfs:comment "The namespace https://w3id.org/open-ct/ is a placeholder and is not registered yet."@en .
+
+#################################################################
+# Annotation properties
+#################################################################
+
+ct:fhirElement a owl:AnnotationProperty ; rdfs:label "FHIR element"@en ;
+    rdfs:comment "The closest FHIR resource or element (Vulcan SoA IG profile where one exists)."@en .
+ct:odmElement a owl:AnnotationProperty ; rdfs:label "ODM element"@en ;
+    rdfs:comment "The CDISC ODM element that carries this information (1.3.2 unless marked 2.0)."@en .
+ct:sdtmElement a owl:AnnotationProperty ; rdfs:label "SDTM element"@en ;
+    rdfs:comment "The CDISC SDTM domain or variable that carries this information."@en .
+ct:businessKey a owl:AnnotationProperty ; rdfs:label "business key"@en ;
+    rdfs:comment """Comma-separated datatype properties that together identify an instance in operational data.
+Inherited by subclasses. Classes without one use ct:key, a computed string the loader builds."""@en .
+ct:referenceData a owl:AnnotationProperty ; rdfs:label "reference data"@en ;
+    rdfs:comment "True on classes whose instances are fixed lists maintained with the ontology. Inherited by subclasses."@en .
+
+#################################################################
+# 1. Organizations and people
+#################################################################
+
+ct:Organization a owl:Class ; rdfs:label "Organization"@en ; ct:fhirElement "Organization" ;
+    rdfs:comment "A company or institution that takes part in a study."@en .
+ct:Sponsor a owl:Class ; rdfs:subClassOf ct:Organization ; rdfs:label "Sponsor"@en ;
+    ct:fhirElement "ResearchStudy.associatedParty (sponsor)" ;
+    rdfs:comment "The organization that initiates, manages or finances the study."@en .
+ct:Site a owl:Class ; rdfs:subClassOf ct:Organization ; rdfs:label "Site"@en ;
+    ct:fhirElement "ResearchStudy.site / Location" ; ct:odmElement "AdminData/Location (LocationType=Site), SiteRef" ;
+    rdfs:comment "A clinic or hospital that enrolls and sees study subjects."@en .
+ct:Investigator a owl:Class ; rdfs:label "Investigator"@en ; ct:fhirElement "Practitioner" ;
+    ct:odmElement "AdminData/User (UserType=Investigator)" ;
+    rdfs:comment "A clinician responsible for conducting the study at a site."@en .
+
+#################################################################
+# 2. Study and protocol
+#################################################################
+
+ct:Study a owl:Class ; rdfs:label "Study"@en ; ct:fhirElement "ResearchStudy (ResearchStudySoa)" ; ct:odmElement "Study" ;
+    rdfs:comment "A clinical trial, identified by its protocol number."@en .
+ct:ProtocolVersion a owl:Class ; rdfs:label "Protocol version"@en ;
+    ct:fhirElement "PlanDefinition (StudyProtocolSoa, type clinical-protocol)" ; ct:odmElement "MetaDataVersion" ;
+    rdfs:comment "One approved version of the protocol (original or amendment) with its own schedule and forms."@en .
+ct:Objective a owl:Class ; rdfs:label "Objective"@en ; ct:fhirElement "ResearchStudy.objective" ;
+    rdfs:comment "A question the study is designed to answer, primary or secondary."@en .
+ct:EligibilityCriterion a owl:Class ; rdfs:label "Eligibility criterion"@en ; ct:fhirElement "ResearchStudy.recruitment.eligibility" ;
+    rdfs:comment "An inclusion or exclusion criterion a subject must meet to enroll."@en .
+ct:Code a owl:Class ; rdfs:label "Code"@en ; ct:fhirElement "Coding" ;
+    rdfs:comment "A code from an external terminology (SNOMED CT, LOINC, MedDRA, CDISC CT)."@en .
+
+#################################################################
+# 3. Design: arms, epochs, visits, timing, activities
+#################################################################
+
+ct:Arm a owl:Class ; rdfs:label "Arm"@en ; ct:fhirElement "ResearchStudy.comparisonGroup" ; ct:odmElement "Arm (2.0)" ;
+    rdfs:comment "A planned treatment path a subject is assigned to, such as placebo or high dose."@en .
+ct:Epoch a owl:Class ; rdfs:label "Epoch"@en ; ct:odmElement "Epoch (2.0)" ;
+    rdfs:comment "A phase of the study's timeline, such as screening, treatment or follow-up."@en .
+ct:PlannedVisit a owl:Class ; rdfs:label "Planned visit"@en ;
+    ct:fhirElement "PlanDefinition (StudyVisitSoa), referenced from the protocol's action.definition" ; ct:odmElement "StudyEventDef" ;
+    rdfs:comment "A visit in the schedule of activities: when it should happen and what is done there."@en .
+ct:TimingConstraint a owl:Class ; rdfs:label "Timing constraint"@en ;
+    ct:fhirElement "PlanDefinition.action.relatedAction (offsetDuration + AcceptableOffsetRangeSoa extension)" ;
+    ct:odmElement "RelativeTimingConstraint (2.0)" ;
+    rdfs:comment """When a visit should happen relative to another visit: a target offset and an allowed window, all in
+days. Offsets are signed: negative means before the related visit."""@en .
+ct:PlannedActivity a owl:Class ; rdfs:label "Planned activity"@en ;
+    ct:fhirElement "ActivityDefinition (StudyActivitySoa) or activity PlanDefinition" ;
+    rdfs:comment "Something done to or collected from a subject: a lab draw, a vital sign, a questionnaire, dosing."@en .
+ct:ScheduledActivity a owl:Class ; rdfs:label "Scheduled activity"@en ;
+    ct:fhirElement "visit PlanDefinition.action" ;
+    rdfs:comment "One cell of the schedule of activities: a planned activity at a planned visit."@en .
+
+#################################################################
+# 4. Data collection definitions (ODM metadata)
+#################################################################
+
+ct:FormDefinition a owl:Class ; rdfs:label "Form definition"@en ; ct:odmElement "FormDef" ; ct:fhirElement "Questionnaire" ;
+    rdfs:comment "A case report form: a named set of item groups collected together."@en .
+ct:ItemGroupDefinition a owl:Class ; rdfs:label "Item group definition"@en ; ct:odmElement "ItemGroupDef" ;
+    rdfs:comment "A group of items collected together, possibly repeating (e.g. one row per medication)."@en .
+ct:ItemRef a owl:Class ; rdfs:label "Item reference"@en ; ct:odmElement "ItemRef" ;
+    rdfs:comment "The use of an item inside an item group, with its order and whether it is mandatory."@en .
+ct:ItemDefinition a owl:Class ; rdfs:label "Item definition"@en ; ct:odmElement "ItemDef" ; ct:fhirElement "Questionnaire.item" ;
+    rdfs:comment "A single data point: its question, data type, unit, allowed codes and allowed range."@en .
+ct:CodeList a owl:Class ; rdfs:label "Code list"@en ; ct:odmElement "CodeList" ;
+    rdfs:comment "The set of allowed coded values for an item."@en .
+ct:CodeListItem a owl:Class ; rdfs:label "Code list item"@en ; ct:odmElement "CodeListItem / EnumeratedItem" ;
+    rdfs:comment "One allowed value in a code list, with its display text."@en .
+ct:MeasurementUnit a owl:Class ; rdfs:label "Measurement unit"@en ; ct:odmElement "MeasurementUnit" ;
+    rdfs:comment "A unit of measure for numeric items, e.g. kg or mmHg."@en .
+
+#################################################################
+# 5. Reference lists (instances in reference/design-reference.ttl)
+#################################################################
+
+ct:StudyPhase a owl:Class ; rdfs:label "Study phase"@en ; ct:fhirElement "ResearchStudy.phase" ;
+    rdfs:comment "The development phase of the study (phase 1 to 4)."@en .
+ct:VisitType a owl:Class ; rdfs:label "Visit type"@en ; ct:odmElement "StudyEventDef/@Type" ;
+    rdfs:comment "Whether a visit is scheduled, unscheduled, an early-termination visit or a follow-up contact."@en .
+ct:EpochType a owl:Class ; rdfs:label "Epoch type"@en ;
+    rdfs:comment "The kind of epoch: screening, run-in, treatment or follow-up."@en .
+ct:DataType a owl:Class ; rdfs:label "Data type"@en ; ct:odmElement "ItemDef/@DataType" ;
+    rdfs:comment "The data type of an item value: text, integer, float, date, datetime or boolean."@en .
+ct:ObjectiveType a owl:Class ; rdfs:label "Objective type"@en ;
+    rdfs:comment "Primary, secondary or exploratory."@en .
+ct:CriterionType a owl:Class ; rdfs:label "Criterion type"@en ;
+    rdfs:comment "Inclusion or exclusion."@en .
+
+#################################################################
+# Object properties
+#################################################################
+
+ct:sponsoredBy a owl:ObjectProperty ; rdfs:label "sponsored by"@en ; rdfs:domain ct:Study ; rdfs:range ct:Sponsor ;
+    rdfs:comment "The study's sponsor."@en .
+ct:participatesIn a owl:ObjectProperty ; rdfs:label "participates in"@en ; rdfs:domain ct:Site ; rdfs:range ct:Study ;
+    rdfs:comment "A site taking part in a study."@en .
+ct:principalInvestigator a owl:ObjectProperty ; rdfs:label "principal investigator"@en ; rdfs:domain ct:Site ; rdfs:range ct:Investigator ;
+    rdfs:comment "The investigator responsible for the study at this site."@en .
+ct:hasProtocolVersion a owl:ObjectProperty ; rdfs:label "has protocol version"@en ; rdfs:domain ct:Study ; rdfs:range ct:ProtocolVersion ;
+    rdfs:comment "A version of the study's protocol."@en .
+ct:supersedes a owl:ObjectProperty ; rdfs:label "supersedes"@en ; rdfs:domain ct:ProtocolVersion ; rdfs:range ct:ProtocolVersion ;
+    rdfs:comment "The protocol version this amendment replaces."@en .
+ct:phase a owl:ObjectProperty ; rdfs:label "phase"@en ; rdfs:domain ct:Study ; rdfs:range ct:StudyPhase ;
+    rdfs:comment "The study's development phase."@en .
+ct:condition a owl:ObjectProperty ; rdfs:label "condition"@en ; rdfs:domain ct:Study ; rdfs:range ct:Code ;
+    rdfs:comment "A condition the study investigates."@en .
+ct:hasObjective a owl:ObjectProperty ; rdfs:label "has objective"@en ; rdfs:domain ct:Study ; rdfs:range ct:Objective ;
+    rdfs:comment "An objective of the study."@en .
+ct:objectiveType a owl:ObjectProperty ; rdfs:label "objective type"@en ; rdfs:domain ct:Objective ; rdfs:range ct:ObjectiveType ;
+    rdfs:comment "Primary, secondary or exploratory."@en .
+ct:hasCriterion a owl:ObjectProperty ; rdfs:label "has criterion"@en ; rdfs:domain ct:ProtocolVersion ; rdfs:range ct:EligibilityCriterion ;
+    rdfs:comment "An eligibility criterion in this protocol version."@en .
+ct:criterionType a owl:ObjectProperty ; rdfs:label "criterion type"@en ; rdfs:domain ct:EligibilityCriterion ; rdfs:range ct:CriterionType ;
+    rdfs:comment "Inclusion or exclusion."@en .
+ct:hasArm a owl:ObjectProperty ; rdfs:label "has arm"@en ; rdfs:domain ct:Study ; rdfs:range ct:Arm ;
+    rdfs:comment "An arm of the study."@en .
+ct:hasEpoch a owl:ObjectProperty ; rdfs:label "has epoch"@en ; rdfs:domain ct:Study ; rdfs:range ct:Epoch ;
+    rdfs:comment "An epoch of the study."@en .
+ct:epochType a owl:ObjectProperty ; rdfs:label "epoch type"@en ; rdfs:domain ct:Epoch ; rdfs:range ct:EpochType ;
+    rdfs:comment "Screening, run-in, treatment or follow-up."@en .
+ct:inProtocolVersion a owl:ObjectProperty ; rdfs:label "in protocol version"@en ; rdfs:range ct:ProtocolVersion ;
+    rdfs:comment "The protocol version a visit, form or activity definition belongs to."@en .
+ct:inEpoch a owl:ObjectProperty ; rdfs:label "in epoch"@en ; rdfs:domain ct:PlannedVisit ; rdfs:range ct:Epoch ;
+    rdfs:comment "The epoch a visit falls in."@en .
+ct:forArm a owl:ObjectProperty ; rdfs:label "for arm"@en ; rdfs:domain ct:PlannedVisit ; rdfs:range ct:Arm ;
+    rdfs:comment "An arm this visit applies to. A visit with no arm applies to every arm."@en .
+ct:visitType a owl:ObjectProperty ; rdfs:label "visit type"@en ; rdfs:domain ct:PlannedVisit ; rdfs:range ct:VisitType ;
+    rdfs:comment "Scheduled, unscheduled, early termination or follow-up."@en .
+ct:constrains a owl:ObjectProperty ; rdfs:label "constrains"@en ; rdfs:domain ct:TimingConstraint ; rdfs:range ct:PlannedVisit ;
+    rdfs:comment "The visit whose timing this constraint sets."@en .
+ct:relativeTo a owl:ObjectProperty ; rdfs:label "relative to"@en ; rdfs:domain ct:TimingConstraint ; rdfs:range ct:PlannedVisit ;
+    rdfs:comment "The visit the offsets are measured from (FHIR relatedAction.targetId)."@en .
+ct:atVisit a owl:ObjectProperty ; rdfs:label "at visit"@en ; rdfs:domain ct:ScheduledActivity ; rdfs:range ct:PlannedVisit ;
+    rdfs:comment "The visit where the activity is done."@en .
+ct:ofActivity a owl:ObjectProperty ; rdfs:label "of activity"@en ; rdfs:domain ct:ScheduledActivity ; rdfs:range ct:PlannedActivity ;
+    rdfs:comment "The activity done at the visit."@en .
+ct:activityCode a owl:ObjectProperty ; rdfs:label "activity code"@en ; rdfs:domain ct:PlannedActivity ; rdfs:range ct:Code ;
+    rdfs:comment "A standard code for the activity (ActivityDefinition.code)."@en .
+ct:collectedOn a owl:ObjectProperty ; rdfs:label "collected on"@en ; rdfs:domain ct:PlannedActivity ; rdfs:range ct:FormDefinition ;
+    rdfs:comment "The form the activity's results are recorded on."@en .
+ct:expectsForm a owl:ObjectProperty ; rdfs:label "expects form"@en ; rdfs:domain ct:PlannedVisit ; rdfs:range ct:FormDefinition ;
+    ct:odmElement "StudyEventDef/FormRef" ;
+    rdfs:comment "A form that should be completed at this visit."@en .
+ct:hasItemGroup a owl:ObjectProperty ; rdfs:label "has item group"@en ; rdfs:domain ct:FormDefinition ; rdfs:range ct:ItemGroupDefinition ;
+    ct:odmElement "FormDef/ItemGroupRef" ;
+    rdfs:comment "An item group on the form."@en .
+ct:hasItemRef a owl:ObjectProperty ; rdfs:label "has item ref"@en ; rdfs:domain ct:ItemGroupDefinition ; rdfs:range ct:ItemRef ;
+    rdfs:comment "An item used in the group."@en .
+ct:refersTo a owl:ObjectProperty ; rdfs:label "refers to"@en ; rdfs:domain ct:ItemRef ; rdfs:range ct:ItemDefinition ;
+    rdfs:comment "The item this reference uses."@en .
+ct:dataType a owl:ObjectProperty ; rdfs:label "data type"@en ; rdfs:domain ct:ItemDefinition ; rdfs:range ct:DataType ;
+    rdfs:comment "The item's data type."@en .
+ct:usesCodeList a owl:ObjectProperty ; rdfs:label "uses code list"@en ; rdfs:domain ct:ItemDefinition ; rdfs:range ct:CodeList ;
+    rdfs:comment "The code list that limits the item's values."@en .
+ct:unit a owl:ObjectProperty ; rdfs:label "unit"@en ; rdfs:domain ct:ItemDefinition ; rdfs:range ct:MeasurementUnit ;
+    rdfs:comment "The unit for a numeric item."@en .
+ct:hasCodeListItem a owl:ObjectProperty ; rdfs:label "has code list item"@en ; rdfs:domain ct:CodeList ; rdfs:range ct:CodeListItem ;
+    rdfs:comment "An allowed value in the code list."@en .
+
+#################################################################
+# Datatype properties
+#################################################################
+
+ct:studyId a owl:DatatypeProperty ; rdfs:label "study ID"@en ; rdfs:range xsd:string ;
+    rdfs:comment "The protocol number, e.g. 'H2Q-MC-LZZT'. Copied onto subjects so it can be part of their key."@en .
+ct:title a owl:DatatypeProperty ; rdfs:label "title"@en ; rdfs:range xsd:string ; rdfs:comment "Official title."@en .
+ct:siteId a owl:DatatypeProperty ; rdfs:label "site ID"@en ; rdfs:domain ct:Site ; rdfs:range xsd:string ;
+    rdfs:comment "The site's identifier (ODM Location OID or site number)."@en .
+ct:investigatorId a owl:DatatypeProperty ; rdfs:label "investigator ID"@en ; rdfs:domain ct:Investigator ; rdfs:range xsd:string ;
+    rdfs:comment "The investigator's identifier."@en .
+ct:name a owl:DatatypeProperty ; rdfs:label "name"@en ; rdfs:range xsd:string ; rdfs:comment "Display name."@en .
+ct:versionId a owl:DatatypeProperty ; rdfs:label "version ID"@en ; rdfs:domain ct:ProtocolVersion ; rdfs:range xsd:string ;
+    rdfs:comment "The protocol version identifier (ODM MetaDataVersion OID)."@en .
+ct:effectiveFrom a owl:DatatypeProperty ; rdfs:label "effective from"@en ; rdfs:domain ct:ProtocolVersion ; rdfs:range xsd:date ;
+    rdfs:comment "Date the version took effect; subjects seen after this date need consent to it."@en .
+ct:oid a owl:DatatypeProperty ; rdfs:label "OID"@en ; rdfs:range xsd:string ;
+    rdfs:comment "The object identifier from the source (ODM OID or FHIR id)."@en .
+ct:text a owl:DatatypeProperty ; rdfs:label "text"@en ; rdfs:range xsd:string ; rdfs:comment "Free-text description."@en .
+ct:repeating a owl:DatatypeProperty ; rdfs:label "repeating"@en ; rdfs:range xsd:boolean ;
+    rdfs:comment "True if the visit or item group can occur more than once."@en .
+ct:isAnchor a owl:DatatypeProperty ; rdfs:label "is anchor"@en ; rdfs:domain ct:PlannedVisit ; rdfs:range xsd:boolean ;
+    rdfs:comment "True for the index visit that defines study day 0 (FHIR action id 'Index-Activity-Event')."@en .
+ct:orderNumber a owl:DatatypeProperty ; rdfs:label "order number"@en ; rdfs:range xsd:integer ; rdfs:comment "Display order."@en .
+ct:targetOffsetDays a owl:DatatypeProperty ; rdfs:label "target offset (days)"@en ; rdfs:domain ct:TimingConstraint ; rdfs:range xsd:integer ;
+    rdfs:comment "Planned days from the related visit; negative means before."@en .
+ct:earliestOffsetDays a owl:DatatypeProperty ; rdfs:label "earliest offset (days)"@en ; rdfs:domain ct:TimingConstraint ; rdfs:range xsd:integer ;
+    rdfs:comment "Start of the allowed window, in days from the related visit."@en .
+ct:latestOffsetDays a owl:DatatypeProperty ; rdfs:label "latest offset (days)"@en ; rdfs:domain ct:TimingConstraint ; rdfs:range xsd:integer ;
+    rdfs:comment "End of the allowed window, in days from the related visit."@en .
+ct:required a owl:DatatypeProperty ; rdfs:label "required"@en ; rdfs:domain ct:ScheduledActivity ; rdfs:range xsd:boolean ;
+    rdfs:comment "False when the activity is optional or conditional at this visit."@en .
+ct:mandatory a owl:DatatypeProperty ; rdfs:label "mandatory"@en ; rdfs:domain ct:ItemRef ; rdfs:range xsd:boolean ;
+    ct:odmElement "ItemRef/@Mandatory" ; rdfs:comment "True if the item must have a value whenever its group is collected."@en .
+ct:question a owl:DatatypeProperty ; rdfs:label "question"@en ; rdfs:domain ct:ItemDefinition ; rdfs:range xsd:string ;
+    rdfs:comment "The question text shown to the site."@en .
+ct:rangeLow a owl:DatatypeProperty ; rdfs:label "range low"@en ; rdfs:domain ct:ItemDefinition ; rdfs:range xsd:decimal ;
+    ct:odmElement "RangeCheck Comparator=GE" ; rdfs:comment "Lowest plausible numeric value."@en .
+ct:rangeHigh a owl:DatatypeProperty ; rdfs:label "range high"@en ; rdfs:domain ct:ItemDefinition ; rdfs:range xsd:decimal ;
+    ct:odmElement "RangeCheck Comparator=LE" ; rdfs:comment "Highest plausible numeric value."@en .
+ct:codedValue a owl:DatatypeProperty ; rdfs:label "coded value"@en ; rdfs:domain ct:CodeListItem ; rdfs:range xsd:string ;
+    rdfs:comment "The stored value, e.g. 'Y'."@en .
+ct:decode a owl:DatatypeProperty ; rdfs:label "decode"@en ; rdfs:domain ct:CodeListItem ; rdfs:range xsd:string ;
+    rdfs:comment "The display text, e.g. 'Yes'."@en .
+ct:symbol a owl:DatatypeProperty ; rdfs:label "symbol"@en ; rdfs:domain ct:MeasurementUnit ; rdfs:range xsd:string ;
+    rdfs:comment "The unit symbol, e.g. 'kg'."@en .
+ct:codeSystem a owl:DatatypeProperty ; rdfs:label "code system"@en ; rdfs:domain ct:Code ; rdfs:range xsd:string ;
+    rdfs:comment "The terminology's URI, e.g. http://snomed.info/sct."@en .
+ct:codeValue a owl:DatatypeProperty ; rdfs:label "code value"@en ; rdfs:domain ct:Code ; rdfs:range xsd:string ;
+    rdfs:comment "The code itself."@en .
+
+#################################################################
+# Identity, evaluation date and provenance
+#################################################################
+
+ct:key a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "computed key"@en ;
+    rdfs:comment "Identifier built by the loader for types with no natural key, e.g. 'VIS|H2Q-MC-LZZT|V1|SE.VISIT3'."@en .
+ct:code a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "code"@en ;
+    rdfs:comment "Short stable code for a reference instance, e.g. 'VISIT_SCHEDULED'."@en .
+ct:sourceRef a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "source ref"@en ;
+    rdfs:comment "Where the record came from (file and element), for traceability."@en .
+ct:asOfDate a owl:DatatypeProperty ; rdfs:range xsd:date ; rdfs:label "as-of date"@en ;
+    rdfs:comment "The evaluation date for time-based rules, set on the individual ct:AsOf at validation time."@en .
+
+ct:Study        ct:businessKey "studyId" .
+ct:Site         ct:businessKey "siteId" .
+ct:Investigator ct:businessKey "investigatorId" .
+ct:Code         ct:businessKey "codeSystem, codeValue" .
+
+ct:StudyPhase ct:referenceData true .
+ct:VisitType ct:referenceData true .
+ct:EpochType ct:referenceData true .
+ct:DataType ct:referenceData true .
+ct:ObjectiveType ct:referenceData true .
+ct:CriterionType ct:referenceData true .
+
+#################################################################
+# Disjointness: siblings that never overlap, so a reasoner can catch mistyped data.
+#################################################################
+
+[] a owl:AllDisjointClasses ; owl:members (
+    ct:Organization ct:Investigator ct:Study ct:ProtocolVersion ct:Objective ct:EligibilityCriterion ct:Code
+    ct:Arm ct:Epoch ct:PlannedVisit ct:TimingConstraint ct:PlannedActivity ct:ScheduledActivity
+    ct:FormDefinition ct:ItemGroupDefinition ct:ItemRef ct:ItemDefinition ct:CodeList ct:CodeListItem ct:MeasurementUnit
+    ct:StudyPhase ct:VisitType ct:EpochType ct:DataType ct:ObjectiveType ct:CriterionType ) .
+[] a owl:AllDisjointClasses ; owl:members ( ct:Sponsor ct:Site ) .
+
+ct:AsOf a owl:NamedIndividual ; rdfs:label "Evaluation date anchor"@en ;
+    rdfs:comment "The validator sets ct:asOfDate on this individual so time-based rules can compare against 'today'."@en .

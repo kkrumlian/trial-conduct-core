@@ -1,0 +1,248 @@
+{
+ "resourceType": "AdverseEvent",
+ "id": "ClinicalTrialSignificantAdverseEvent",
+ "meta": {
+  "profile": [
+   "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/AdverseEvent-clinical-research"
+  ]
+ },
+ "extension": [
+  {
+   "extension": [
+    {
+     "url": "criterionCode",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C11338",
+        "display": "Results In Persistent Or Significant Disability"
+       }
+      ]
+     }
+    },
+    {
+     "url": "criterionPresent",
+     "valueBoolean": false
+    }
+   ],
+   "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria"
+  },
+  {
+   "extension": [
+    {
+     "url": "criterionCode",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C83052",
+        "display": "Requires Inpatient Hospitalization"
+       }
+      ]
+     }
+    },
+    {
+     "url": "criterionPresent",
+     "valueBoolean": true
+    }
+   ],
+   "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria"
+  },
+  {
+   "extension": [
+    {
+     "url": "criterionCode",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C48275",
+        "display": "Death Related to Adverse Event"
+       }
+      ]
+     }
+    },
+    {
+     "url": "criterionPresent",
+     "valueBoolean": false
+    }
+   ],
+   "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria"
+  },
+  {
+   "extension": [
+    {
+     "url": "criterionCode",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C84266",
+        "display": "Is Life Threatening"
+       }
+      ]
+     }
+    },
+    {
+     "url": "criterionPresent",
+     "valueBoolean": true
+    }
+   ],
+   "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria"
+  },
+  {
+   "extension": [
+    {
+     "url": "criterionCode",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C83117",
+        "display": "Congenital Anomaly or Birth Defect"
+       }
+      ]
+     }
+    },
+    {
+     "url": "criterionPresent",
+     "valueBoolean": false
+    }
+   ],
+   "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria"
+  },
+  {
+   "extension": [
+    {
+     "url": "criterionCode",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C82521",
+        "display": "Other Medically Important Condition"
+       }
+      ]
+     }
+    },
+    {
+     "url": "criterionPresent",
+     "valueBoolean": false
+    }
+   ],
+   "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria"
+  },
+  {
+   "extension": [
+    {
+     "url": "criterionCode",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "code": "C201939",
+        "display": "Required Intervention to Prevent Permanent Impairment/damage"
+       }
+      ]
+     }
+    },
+    {
+     "url": "criterionPresent",
+     "valueBoolean": true
+    }
+   ],
+   "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/seriousness-criteria"
+  },
+  {
+   "url": "http://hl7.org/fhir/uv/ae-research-ig/StructureDefinition/ae-severity",
+   "valueCodeableConcept": {
+    "coding": [
+     {
+      "system": "http://terminology.hl7.org/CodeSystem/adverse-event-severity",
+      "code": "severe",
+      "display": "Severe"
+     }
+    ]
+   }
+  }
+ ],
+ "status": "completed",
+ "actuality": "actual",
+ "code": {
+  "coding": [
+   {
+    "system": "http://snomed.info/sct",
+    "code": "370901008",
+    "display": "Serious reportable event associated with product or device"
+   }
+  ]
+ },
+ "subject": {
+  "reference": "Patient/ClinicalTrialSubject5"
+ },
+ "detected": "1905-08-23",
+ "recordedDate": "1905-08-24",
+ "resultingEffect": [
+  {
+   "reference": "Condition/AEHepaticFailure"
+  },
+  {
+   "reference": "Condition/AEHepaticFailurecomplication"
+  }
+ ],
+ "seriousness": {
+  "coding": [
+   {
+    "system": "http://terminology.hl7.org/CodeSystem/adverse-event-seriousness",
+    "code": "serious"
+   }
+  ]
+ },
+ "outcome": [
+  {
+   "coding": [
+    {
+     "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+     "code": "C49496",
+     "display": "Recovering/Resolving"
+    }
+   ]
+  }
+ ],
+ "recorder": {
+  "display": "Clinical Research Associate"
+ },
+ "study": [
+  {
+   "display": "NCT1010101"
+  }
+ ],
+ "suspectEntity": [
+  {
+   "instanceReference": {
+    "reference": "MedicationAdministration/medadmin0301",
+    "display": "Study Medication"
+   },
+   "causality": {
+    "entityRelatedness": {
+     "coding": [
+      {
+       "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+       "code": "C53260",
+       "display": "Related"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "mitigatingAction": [
+  {
+   "itemReference": {
+    "reference": "MedicationRequest/medicationrequest0301-discontinue",
+    "display": "Medication Request where study drug prescription was discontinued"
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+# Trial Conduct reference data: dosing module.
+@prefix ct:   <https://w3id.org/open-ct/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ct:DoseGiven    a ct:DoseStatus ; ct:code "DOSE_GIVEN" ; rdfs:label "Given"@en .
+ct:DoseNotGiven a ct:DoseStatus ; ct:code "DOSE_NOT_GIVEN" ; rdfs:label "Not given"@en .
+
+ct:AcctReceived  a ct:AccountabilityType ; ct:code "ACCT_RECEIVED" ; rdfs:label "Received at site"@en .
+ct:AcctDispensed a ct:AccountabilityType ; ct:code "ACCT_DISPENSED" ; rdfs:label "Dispensed to subject"@en .
+ct:AcctReturned  a ct:AccountabilityType ; ct:code "ACCT_RETURNED" ; rdfs:label "Returned by subject"@en .
+ct:AcctLost      a ct:AccountabilityType ; ct:code "ACCT_LOST" ; rdfs:label "Lost or damaged"@en .
+ct:AcctDestroyed a ct:AccountabilityType ; ct:code "ACCT_DESTROYED" ; rdfs:label "Destroyed or sent back to depot"@en .

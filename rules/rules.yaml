@@ -1,0 +1,1137 @@
+# Trial Conduct business rules: the single source of truth.
+# Each rule is defined once here with an ID, severity and message, plus two implementations:
+#   sparql: runs as SHACL-SPARQL over the RDF model and data ($this = the focus node; ct:AsOf ct:asOfDate = today)
+#   cypher: runs in the graph database (ArcadeDB) over loaded data ({header} becomes the severity and rule columns; $asOf = today)
+# Never edit rules/rules-shacl.ttl or cypher/checks.cypher by hand: run `python rules/build_rules.py`.
+# rules/run_parity.py checks that both implementations flag the same things on the same test files.
+# Study day convention: ct:studyDay = days from the subject's anchor visit (anchor = 0, negative before).
+rules:
+# ------------------------------------------------------------------ design
+- id: timing-window-excludes-target
+  title: Visit window doesn't contain the visit's own target day
+  module: design
+  target: TimingConstraint
+  severity: Violation
+  message: 'Target offset {?t} is outside its own window {?e}..{?l}.'
+  sparql: |
+    SELECT $this ?t ?e ?l WHERE {
+        $this ct:targetOffsetDays ?t ; ct:earliestOffsetDays ?e ; ct:latestOffsetDays ?l .
+        FILTER (?e > ?t || ?l < ?t) }
+  cypher: |
+    MATCH (t:TimingConstraint)
+    WHERE t.earliestOffsetDays > t.targetOffsetDays OR t.latestOffsetDays < t.targetOffsetDays
+    RETURN {header}coalesce(t.key, t.sourceRef) AS focus,
+           'target ' + toString(t.targetOffsetDays) + ', window ' + toString(t.earliestOffsetDays) + '..' + toString(t.latestOffsetDays) AS detail
+- id: timing-crosses-versions
+  title: Visit timed relative to a visit from a different protocol version
+  module: design
+  target: TimingConstraint
+  severity: Violation
+  message: Visit {?v} is timed relative to {?r}, which belongs to a different protocol version.
+  sparql: |
+    SELECT $this ?v ?r WHERE {
+        $this ct:constrains ?v ; ct:relativeTo ?r .
+        ?v ct:inProtocolVersion ?p1 . ?r ct:inProtocolVersion ?p2 . FILTER (?p1 != ?p2) }
+  cypher: |
+    MATCH (t:TimingConstraint)-[:CONSTRAINS]->(v)-[:IN_PROTOCOL_VERSION]->(p1),
+          (t)-[:RELATIVE_TO]->(r)-[:IN_PROTOCOL_VERSION]->(p2)
+    WHERE p1 <> p2
+    RETURN {header}coalesce(t.key, t.sourceRef) AS focus, v.oid + ' relative to ' + r.oid AS detail
+- id: visit-without-timing
+  title: Scheduled visit with no timing constraint
+  module: design
+  target: PlannedVisit
+  severity: Warning
+  message: Scheduled visit {?oid} has no timing constraint, so its window can't be checked.
+  sparql: |
+    SELECT $this ?oid WHERE {
+        $this ct:visitType ct:VisitScheduled ; ct:oid ?oid .
+        FILTER NOT EXISTS { $this ct:isAnchor true }
+        FILTER NOT EXISTS { ?t ct:constrains $this } }
+  cypher: |
+    MATCH (v:PlannedVisit)-[:VISIT_TYPE]->(:VisitType {code: 'VISIT_SCHEDULED'})
+    WHERE coalesce(v.isAnchor, false) = false AND NOT EXISTS { MATCH (:TimingConstraint)-[:CONSTRAINS]->(v) }
+    RETURN {header}coalesce(v.key, v.sourceRef) AS focus, v.oid AS detail
+- id: no-anchor-visit
+  title: Protocol version with scheduled visits but no anchor (day 0) visit
+  module: design
+  target: ProtocolVersion
+  severity: Violation
+  message: Protocol version has scheduled visits but no anchor visit to define day 0.
+  sparql: |
+    SELECT DISTINCT $this WHERE {
+        ?v ct:inProtocolVersion $this ; ct:visitType ct:VisitScheduled .
+        FILTER NOT EXISTS { ?a ct:inProtocolVersion $this ; ct:isAnchor true } }
+  cypher: |
+    MATCH (v:PlannedVisit)-[:IN_PROTOCOL_VERSION]->(p:ProtocolVersion), (v)-[:VISIT_TYPE]->(:VisitType {code: 'VISIT_SCHEDULED'})
+    WHERE NOT EXISTS { MATCH (a:PlannedVisit)-[:IN_PROTOCOL_VERSION]->(p) WHERE a.isAnchor = true }
+    WITH DISTINCT p
+    RETURN {header}coalesce(p.key, p.sourceRef) AS focus, p.versionId AS detail
+- id: activity-not-scheduled
+  title: Planned activity that isn't scheduled at any visit
+  module: design
+  target: PlannedActivity
+  severity: Warning
+  message: Activity is defined but not scheduled at any visit.
+  sparql: |
+    SELECT $this WHERE { $this a ct:PlannedActivity . FILTER NOT EXISTS { ?sa ct:ofActivity $this } }
+  cypher: |
+    MATCH (a:PlannedActivity) WHERE NOT EXISTS { MATCH (:ScheduledActivity)-[:OF_ACTIVITY]->(a) }
+    RETURN {header}coalesce(a.key, a.sourceRef) AS focus, coalesce(a.name, '') AS detail
+- id: form-without-items
+  title: Form definition with no items
+  module: design
+  target: FormDefinition
+  severity: Violation
+  message: Form has no item groups with items, so nothing can be collected on it.
+  sparql: |
+    SELECT $this WHERE { $this a ct:FormDefinition . FILTER NOT EXISTS { $this ct:hasItemGroup/ct:hasItemRef ?r } }
+  cypher: |
+    MATCH (f:FormDefinition) WHERE NOT EXISTS { MATCH (f)-[:HAS_ITEM_GROUP]->()-[:HAS_ITEM_REF]->() }
+    RETURN {header}coalesce(f.key, f.sourceRef) AS focus, f.oid AS detail
+# ------------------------------------------------------------------ consent and eligibility
+- id: data-before-consent
+  title: Visit took place before the subject signed consent
+  module: conduct
+  target: VisitOccurrence
+  severity: Violation
+  message: Visit on {?d} took place before any signed informed consent.
+  sparql: |
+    SELECT $this ?d WHERE {
+        $this ct:forSubject ?s ; ct:visitDate ?d .
+        FILTER NOT EXISTS { ?c ct:consentOf ?s ; ct:signedOn ?sd . FILTER (?sd <= ?d) } }
+  cypher: |
+    MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s)
+    WHERE o.visitDate IS NOT NULL
+      AND NOT EXISTS { MATCH (c:InformedConsent)-[:CONSENT_OF]->(s) WHERE c.signedOn <= o.visitDate }
+    RETURN {header}coalesce(o.key, o.sourceRef) AS focus, 'visit ' + toString(o.visitDate) + ' before consent' AS detail
+- id: consent-outdated
+  title: Subject seen under a protocol amendment they haven't consented to
+  module: conduct
+  target: StudySubject
+  severity: Warning
+  message: Subject had a visit on or after {?ef}, when protocol version {?vid} took effect, but hasn't consented to it.
+  sparql: |
+    SELECT DISTINCT $this ?ef ?vid WHERE {
+        $this ct:inStudy ?study . ?study ct:hasProtocolVersion ?pv . ?pv ct:effectiveFrom ?ef ; ct:versionId ?vid .
+        ?o ct:forSubject $this ; ct:visitDate ?d . FILTER (?d >= ?ef)
+        FILTER NOT EXISTS { ?c ct:consentOf $this ; ct:consentedVersion ?cv .
+                            FILTER (?cv = ?pv || EXISTS { ?cv ct:supersedes+ ?pv }) } }
+  cypher: |
+    MATCH (s:StudySubject)-[:IN_STUDY]->(:Study)-[:HAS_PROTOCOL_VERSION]->(pv:ProtocolVersion)
+    WHERE pv.effectiveFrom IS NOT NULL
+      AND EXISTS { MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s) WHERE o.visitDate >= pv.effectiveFrom }
+      AND NOT EXISTS { MATCH (c:InformedConsent)-[:CONSENT_OF]->(s), (c)-[:CONSENTED_VERSION]->(cv)
+                       WHERE cv = pv OR EXISTS { MATCH (cv)-[:SUPERSEDES*1..]->(pv) } }
+    RETURN {header}s.studyId + '|' + s.subjectKey AS focus, 'no consent to ' + pv.versionId AS detail
+- id: randomized-without-arm
+  title: Enrolled or completed subject with no assigned arm
+  module: conduct
+  target: StudySubject
+  severity: Violation
+  message: Subject is enrolled or completed but has no assigned arm.
+  sparql: |
+    SELECT $this WHERE {
+        $this ct:subjectStatus ?st . FILTER (?st IN (ct:SubjectEnrolled, ct:SubjectCompleted))
+        FILTER NOT EXISTS { $this ct:assignedArm ?a } }
+  cypher: |
+    MATCH (s:StudySubject)-[:SUBJECT_STATUS]->(st)
+    WHERE st.code IN ['ENROLLED', 'COMPLETED'] AND NOT EXISTS { MATCH (s)-[:ASSIGNED_ARM]->() }
+    RETURN {header}s.studyId + '|' + s.subjectKey AS focus, st.code AS detail
+- id: screen-failure-with-treatment-visit
+  title: Screen-failed subject has a treatment-epoch visit
+  module: conduct
+  target: StudySubject
+  severity: Violation
+  message: Subject is a screen failure but has a visit in the treatment epoch ({?oid}).
+  sparql: |
+    SELECT $this ?oid WHERE {
+        $this ct:subjectStatus ct:SubjectScreenFailed .
+        ?o ct:forSubject $this ; ct:occurrenceOf ?v . ?v ct:inEpoch/ct:epochType ct:EpochTreatment ; ct:oid ?oid }
+  cypher: |
+    MATCH (s:StudySubject)-[:SUBJECT_STATUS]->(:SubjectStatus {code: 'SCREEN_FAILED'}),
+          (o:VisitOccurrence)-[:FOR_SUBJECT]->(s), (o)-[:OCCURRENCE_OF]->(v)-[:IN_EPOCH]->()-[:EPOCH_TYPE]->(:EpochType {code: 'TREATMENT'})
+    RETURN {header}s.studyId + '|' + s.subjectKey AS focus, v.oid AS detail
+# ------------------------------------------------------------------ visits and schedule
+- id: visit-out-of-window
+  title: Visit outside its allowed window
+  module: conduct
+  target: VisitOccurrence
+  severity: Warning
+  message: Visit fell on day {?day} relative to its reference visit; the window is {?e}..{?l}.
+  sparql: |
+    SELECT $this ?day ?e ?l WHERE {
+        $this ct:forSubject ?s ; ct:occurrenceOf ?v ; ct:studyDay ?sd .
+        ?t ct:constrains ?v ; ct:relativeTo ?r ; ct:earliestOffsetDays ?e ; ct:latestOffsetDays ?l .
+        { ?r ct:isAnchor true . BIND (0 AS ?base) }
+        UNION
+        { ?o2 ct:forSubject ?s ; ct:occurrenceOf ?r ; ct:studyDay ?base . FILTER NOT EXISTS { ?r ct:isAnchor true } }
+        BIND (?sd - ?base AS ?day)
+        FILTER (?day < ?e || ?day > ?l) }
+  cypher: |
+    MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s), (o)-[:OCCURRENCE_OF]->(v)<-[:CONSTRAINS]-(t:TimingConstraint)-[:RELATIVE_TO]->(r)
+    WHERE o.studyDay IS NOT NULL
+    OPTIONAL MATCH (o2:VisitOccurrence)-[:FOR_SUBJECT]->(s) WHERE (o2)-[:OCCURRENCE_OF]->(r) AND o2.studyDay IS NOT NULL
+    WITH o, t, CASE WHEN coalesce(r.isAnchor, false) THEN 0 ELSE o2.studyDay END AS base
+    WHERE base IS NOT NULL AND (o.studyDay - base < t.earliestOffsetDays OR o.studyDay - base > t.latestOffsetDays)
+    RETURN DISTINCT {header}coalesce(o.key, o.sourceRef) AS focus,
+           'day ' + toString(o.studyDay - base) + ', window ' + toString(t.earliestOffsetDays) + '..' + toString(t.latestOffsetDays) AS detail
+- id: out-of-window-not-reported
+  title: Out-of-window visit with no protocol deviation recorded
+  module: conduct
+  target: VisitOccurrence
+  severity: Violation
+  message: Visit fell on day {?day} (window {?e}..{?l}) and no visit-window deviation was recorded.
+  sparql: |
+    SELECT $this ?day ?e ?l WHERE {
+        $this ct:forSubject ?s ; ct:occurrenceOf ?v ; ct:studyDay ?sd .
+        ?t ct:constrains ?v ; ct:relativeTo ?r ; ct:earliestOffsetDays ?e ; ct:latestOffsetDays ?l .
+        { ?r ct:isAnchor true . BIND (0 AS ?base) }
+        UNION
+        { ?o2 ct:forSubject ?s ; ct:occurrenceOf ?r ; ct:studyDay ?base . FILTER NOT EXISTS { ?r ct:isAnchor true } }
+        BIND (?sd - ?base AS ?day)
+        FILTER (?day < ?e || ?day > ?l)
+        FILTER NOT EXISTS { ?dev ct:relatedVisit $this ; ct:deviationCategory ct:DevVisitWindow } }
+  cypher: |
+    MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s), (o)-[:OCCURRENCE_OF]->(v)<-[:CONSTRAINS]-(t:TimingConstraint)-[:RELATIVE_TO]->(r)
+    WHERE o.studyDay IS NOT NULL
+      AND NOT EXISTS { MATCH (d:ProtocolDeviation)-[:RELATED_VISIT]->(o), (d)-[:DEVIATION_CATEGORY]->(:DeviationCategory {code: 'DEV_VISIT_WINDOW'}) }
+    OPTIONAL MATCH (o2:VisitOccurrence)-[:FOR_SUBJECT]->(s) WHERE (o2)-[:OCCURRENCE_OF]->(r) AND o2.studyDay IS NOT NULL
+    WITH o, t, CASE WHEN coalesce(r.isAnchor, false) THEN 0 ELSE o2.studyDay END AS base
+    WHERE base IS NOT NULL AND (o.studyDay - base < t.earliestOffsetDays OR o.studyDay - base > t.latestOffsetDays)
+    RETURN DISTINCT {header}coalesce(o.key, o.sourceRef) AS focus,
+           'day ' + toString(o.studyDay - base) + ', window ' + toString(t.earliestOffsetDays) + '..' + toString(t.latestOffsetDays) + ', no deviation' AS detail
+- id: missed-visit-not-reported
+  title: Visit window closed with no visit and no missed-visit deviation
+  module: conduct
+  target: StudySubject
+  severity: Warning
+  message: Visit {?oid}'s window closed (day {?l}; subject is on day {?days}) with no visit and no missed-visit deviation.
+  sparql: |
+    SELECT $this ?oid ?l ?days WHERE {
+        $this ct:subjectStatus ct:SubjectEnrolled ; ct:referenceStartDate ?ref .
+        ?c ct:consentOf $this ; ct:consentedVersion ?pv .
+        FILTER NOT EXISTS { ?c2 ct:consentOf $this ; ct:consentedVersion ?pv2 . ?pv2 ct:supersedes+ ?pv }
+        ?v ct:inProtocolVersion ?pv ; ct:visitType ct:VisitScheduled ; ct:oid ?oid .
+        ?t ct:constrains ?v ; ct:relativeTo ?r ; ct:latestOffsetDays ?l . ?r ct:isAnchor true .
+        FILTER NOT EXISTS { ?v ct:forArm ?anyArm . FILTER NOT EXISTS { $this ct:assignedArm ?anyArm } }
+        ct:AsOf ct:asOfDate ?today . FILTER (?today >= ?ref)
+        BIND (xsd:integer(REPLACE(STR(?today - ?ref), "[^0-9]", "")) AS ?days)
+        FILTER (?days > ?l)
+        FILTER NOT EXISTS { ?o ct:forSubject $this ; ct:occurrenceOf/ct:oid ?oid }
+        FILTER NOT EXISTS { ?dev ct:deviationOf $this ; ct:deviationCategory ct:DevMissedVisit ; ct:relatedPlannedVisit/ct:oid ?oid } }
+  cypher: |
+    MATCH (s:StudySubject)-[:SUBJECT_STATUS]->(:SubjectStatus {code: 'ENROLLED'}),
+          (c:InformedConsent)-[:CONSENT_OF]->(s), (c)-[:CONSENTED_VERSION]->(pv)
+    WHERE s.referenceStartDate IS NOT NULL AND s.referenceStartDate <= coalesce($asOf, date())
+      AND NOT EXISTS { MATCH (c2:InformedConsent)-[:CONSENT_OF]->(s), (c2)-[:CONSENTED_VERSION]->(pv2)-[:SUPERSEDES*1..]->(pv) }
+    MATCH (v:PlannedVisit)-[:IN_PROTOCOL_VERSION]->(pv), (v)-[:VISIT_TYPE]->(:VisitType {code: 'VISIT_SCHEDULED'}),
+          (t:TimingConstraint)-[:CONSTRAINS]->(v), (t)-[:RELATIVE_TO]->(r)
+    WHERE r.isAnchor = true
+      AND NOT EXISTS { MATCH (v)-[:FOR_ARM]->(arm) WHERE NOT (s)-[:ASSIGNED_ARM]->(arm) }
+    WITH s, v, t, duration.inDays(s.referenceStartDate, coalesce($asOf, date())).days AS days
+    WHERE days > t.latestOffsetDays
+      AND NOT EXISTS { MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s), (o)-[:OCCURRENCE_OF]->(pvx) WHERE pvx.oid = v.oid }
+      AND NOT EXISTS { MATCH (d:ProtocolDeviation)-[:DEVIATION_OF]->(s), (d)-[:DEVIATION_CATEGORY]->(:DeviationCategory {code: 'DEV_MISSED_VISIT'}),
+                             (d)-[:RELATED_PLANNED_VISIT]->(px) WHERE px.oid = v.oid }
+    RETURN DISTINCT {header}s.studyId + '|' + s.subjectKey AS focus, v.oid + ' window closed day ' + toString(t.latestOffsetDays) AS detail
+- id: visit-wrong-arm
+  title: Subject had a visit that belongs to a different arm
+  module: conduct
+  target: VisitOccurrence
+  severity: Violation
+  message: Visit {?oid} is only for other arms, not the subject's assigned arm.
+  sparql: |
+    SELECT $this ?oid WHERE {
+        $this ct:forSubject ?s ; ct:occurrenceOf ?v . ?v ct:oid ?oid ; ct:forArm ?x .
+        ?s ct:assignedArm ?arm . FILTER NOT EXISTS { ?v ct:forArm ?arm } }
+  cypher: |
+    MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (o)-[:OCCURRENCE_OF]->(v)
+    WHERE EXISTS { MATCH (v)-[:FOR_ARM]->() } AND NOT (v)-[:FOR_ARM]->(arm)
+    RETURN {header}coalesce(o.key, o.sourceRef) AS focus, v.oid + ' not for ' + coalesce(arm.oid, arm.name) AS detail
+- id: visit-after-withdrawal
+  title: Scheduled visit recorded after the subject withdrew
+  module: conduct
+  target: VisitOccurrence
+  severity: Violation
+  message: Visit on {?d} is after the subject withdrew on {?w}.
+  sparql: |
+    SELECT $this ?d ?w WHERE {
+        $this ct:forSubject ?s ; ct:visitDate ?d ; ct:occurrenceOf ?v . ?s ct:withdrawnOn ?w . FILTER (?d > ?w)
+        FILTER NOT EXISTS { ?v ct:visitType ?vt . FILTER (?vt IN (ct:VisitEarlyTermination, ct:VisitFollowUp)) } }
+  cypher: |
+    MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s), (o)-[:OCCURRENCE_OF]->(v)
+    WHERE s.withdrawnOn IS NOT NULL AND o.visitDate > s.withdrawnOn
+      AND NOT EXISTS { MATCH (v)-[:VISIT_TYPE]->(vt) WHERE vt.code IN ['VISIT_EARLY_TERMINATION', 'VISIT_FOLLOW_UP'] }
+    RETURN {header}coalesce(o.key, o.sourceRef) AS focus, toString(o.visitDate) + ' after withdrawal ' + toString(s.withdrawnOn) AS detail
+- id: duplicate-visit-occurrence
+  title: Non-repeating visit recorded more than once for a subject
+  module: conduct
+  target: VisitOccurrence
+  severity: Warning
+  message: Visit {?oid} is not repeating but was recorded more than once for this subject.
+  sparql: |
+    SELECT $this ?oid WHERE {
+        $this ct:forSubject ?s ; ct:occurrenceOf ?v ; ct:key ?k . ?v ct:oid ?oid .
+        FILTER NOT EXISTS { ?v ct:repeating true }
+        ?o2 ct:forSubject ?s ; ct:occurrenceOf ?v ; ct:key ?k2 . FILTER (?k2 < ?k) }
+  cypher: |
+    MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s), (o)-[:OCCURRENCE_OF]->(v),
+          (o2:VisitOccurrence)-[:FOR_SUBJECT]->(s)
+    WHERE (o2)-[:OCCURRENCE_OF]->(v) AND coalesce(v.repeating, false) = false AND o2.key < o.key
+    RETURN DISTINCT {header}coalesce(o.key, o.sourceRef) AS focus, v.oid + ' repeated' AS detail
+# ------------------------------------------------------------------ collected data
+- id: missing-expected-form
+  title: Completed visit is missing a form the schedule expects
+  module: conduct
+  target: VisitOccurrence
+  severity: Warning
+  message: Visit is missing expected form {?foid}.
+  sparql: |
+    SELECT $this ?foid WHERE {
+        $this ct:visitStatus ct:VisitCompleted ; ct:occurrenceOf ?v . ?v ct:expectsForm ?f . ?f ct:oid ?foid .
+        FILTER NOT EXISTS { ?fi ct:collectedAt $this ; ct:instanceOf ?f } }
+  cypher: |
+    MATCH (o:VisitOccurrence)-[:VISIT_STATUS]->(:VisitStatus {code: 'VISIT_COMPLETED'}), (o)-[:OCCURRENCE_OF]->(v)-[:EXPECTS_FORM]->(f)
+    WHERE NOT EXISTS { MATCH (fi:FormInstance)-[:COLLECTED_AT]->(o) WHERE (fi)-[:INSTANCE_OF]->(f) }
+    RETURN {header}coalesce(o.key, o.sourceRef) AS focus, 'missing ' + f.oid AS detail
+- id: mandatory-item-missing
+  title: Form is missing a mandatory item
+  module: conduct
+  target: FormInstance
+  severity: Violation
+  message: Mandatory item {?ioid} has no value.
+  sparql: |
+    SELECT $this ?ioid WHERE {
+        $this ct:instanceOf ?f . ?f ct:hasItemGroup/ct:hasItemRef ?r . ?r ct:mandatory true ; ct:refersTo ?i . ?i ct:oid ?ioid .
+        FILTER NOT EXISTS { $this ct:hasItemValue ?iv . ?iv ct:valueFor ?i ; ct:value ?val . FILTER (STRLEN(?val) > 0) } }
+  cypher: |
+    MATCH (fi:FormInstance)-[:INSTANCE_OF]->(f)-[:HAS_ITEM_GROUP]->()-[:HAS_ITEM_REF]->(r)-[:REFERS_TO]->(i)
+    WHERE r.mandatory = true
+      AND NOT EXISTS { MATCH (fi)-[:HAS_ITEM_VALUE]->(iv)-[:VALUE_FOR]->(i) WHERE size(coalesce(iv.value, '')) > 0 }
+    RETURN DISTINCT {header}coalesce(fi.key, fi.sourceRef) AS focus, 'missing ' + i.oid AS detail
+- id: value-not-in-codelist
+  title: Value is not in the item's code list
+  module: conduct
+  target: ItemValue
+  severity: Violation
+  message: Value '{?val}' is not an allowed code.
+  sparql: |
+    SELECT $this ?val WHERE {
+        $this ct:valueFor ?i ; ct:value ?val . FILTER (STRLEN(?val) > 0)
+        ?i ct:usesCodeList ?cl .
+        FILTER NOT EXISTS { ?cl ct:hasCodeListItem ?ci . ?ci ct:codedValue ?cv . FILTER (STR(?cv) = STR(?val)) } }
+  cypher: |
+    MATCH (iv:ItemValue)-[:VALUE_FOR]->(i)-[:USES_CODE_LIST]->(cl)
+    WHERE size(coalesce(iv.value, '')) > 0
+      AND NOT EXISTS { MATCH (cl)-[:HAS_CODE_LIST_ITEM]->(ci) WHERE ci.codedValue = iv.value }
+    RETURN {header}coalesce(iv.key, iv.sourceRef) AS focus, i.oid + '=' + iv.value AS detail
+- id: value-out-of-range
+  title: Numeric value outside the item's plausible range
+  module: conduct
+  target: ItemValue
+  severity: Warning
+  message: Value {?val} is outside the plausible range for this item.
+  sparql: |
+    SELECT $this ?val WHERE {
+        $this ct:valueFor ?i ; ct:value ?val .
+        ?i ct:dataType ?dt . FILTER (?dt IN (ct:TypeInteger, ct:TypeFloat))
+        OPTIONAL { ?i ct:rangeLow ?lo } OPTIONAL { ?i ct:rangeHigh ?hi }
+        BIND (xsd:decimal(?val) AS ?n)
+        FILTER (BOUND(?n) && ((BOUND(?lo) && ?n < ?lo) || (BOUND(?hi) && ?n > ?hi))) }
+  cypher: |
+    MATCH (iv:ItemValue)-[:VALUE_FOR]->(i)-[:DATA_TYPE]->(dt)
+    WHERE dt.code IN ['integer', 'float'] AND toFloat(iv.value) IS NOT NULL
+      AND ((i.rangeLow IS NOT NULL AND toFloat(iv.value) < i.rangeLow) OR (i.rangeHigh IS NOT NULL AND toFloat(iv.value) > i.rangeHigh))
+    RETURN {header}coalesce(iv.key, iv.sourceRef) AS focus, i.oid + '=' + iv.value AS detail
+- id: change-without-reason
+  title: Value changed or removed with no reason recorded
+  module: conduct
+  target: AuditRecord
+  severity: Warning
+  message: Value was changed or removed with no reason for change.
+  sparql: |
+    SELECT $this WHERE {
+        $this ct:transactionType ?tx . FILTER (?tx IN (ct:TxUpdate, ct:TxRemove))
+        FILTER NOT EXISTS { $this ct:reasonForChange ?r . FILTER (STRLEN(?r) > 0) } }
+  cypher: |
+    MATCH (a:AuditRecord)-[:TRANSACTION_TYPE]->(tx)
+    WHERE tx.code IN ['Update', 'Remove'] AND size(coalesce(a.reasonForChange, '')) = 0
+    RETURN {header}coalesce(a.key, a.sourceRef) AS focus, tx.code + ' by ' + coalesce(a.changedBy, '?') AS detail
+- id: query-open-too-long
+  title: Data query open for more than 30 days
+  module: conduct
+  target: DataQuery
+  severity: Warning
+  message: Query has been open for {?days} days (opened {?d}).
+  sparql: |
+    SELECT $this ?days ?d WHERE {
+        $this ct:queryStatus ct:QueryOpen ; ct:openedOn ?d .
+        ct:AsOf ct:asOfDate ?today . FILTER (?today >= ?d)
+        BIND (xsd:integer(REPLACE(STR(?today - ?d), "[^0-9]", "")) AS ?days)
+        FILTER (?days > 30) }
+  cypher: |
+    MATCH (q:DataQuery)-[:QUERY_STATUS]->(:QueryStatus {code: 'QUERY_OPEN'})
+    WITH q, duration.inDays(q.openedOn, coalesce($asOf, date())).days AS days
+    WHERE days > 30
+    RETURN {header}coalesce(q.key, q.sourceRef) AS focus, toString(days) + ' days open' AS detail
+# ------------------------------------------------------------------ deviations
+- id: pre-consent-visit-not-reported
+  title: Visit before consent with no informed-consent deviation recorded
+  module: conduct
+  target: VisitOccurrence
+  severity: Violation
+  message: Visit on {?d} took place before consent and no consent deviation was recorded.
+  sparql: |
+    SELECT $this ?d WHERE {
+        $this ct:forSubject ?s ; ct:visitDate ?d .
+        FILTER NOT EXISTS { ?c ct:consentOf ?s ; ct:signedOn ?sd . FILTER (?sd <= ?d) }
+        FILTER NOT EXISTS { ?dev ct:relatedVisit $this ; ct:deviationCategory ct:DevConsent } }
+  cypher: |
+    MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s)
+    WHERE o.visitDate IS NOT NULL
+      AND NOT EXISTS { MATCH (c:InformedConsent)-[:CONSENT_OF]->(s) WHERE c.signedOn <= o.visitDate }
+      AND NOT EXISTS { MATCH (d:ProtocolDeviation)-[:RELATED_VISIT]->(o), (d)-[:DEVIATION_CATEGORY]->(:DeviationCategory {code: 'DEV_CONSENT'}) }
+    RETURN {header}coalesce(o.key, o.sourceRef) AS focus, 'visit ' + toString(o.visitDate) + ' before consent, no deviation' AS detail
+- id: deviation-not-classified
+  title: Deviation not classified as important or not important
+  module: conduct
+  target: ProtocolDeviation
+  severity: Warning
+  message: Deviation has not been classified as important or not important.
+  sparql: |
+    SELECT $this WHERE { $this a ct:ProtocolDeviation . FILTER NOT EXISTS { $this ct:deviationClass ?c } }
+  cypher: |
+    MATCH (d:ProtocolDeviation) WHERE NOT EXISTS { MATCH (d)-[:DEVIATION_CLASS]->() }
+    RETURN {header}coalesce(d.key, d.sourceRef) AS focus, coalesce(d.text, '') AS detail
+- id: deviation-reported-before-it-happened
+  title: Deviation reported before the date it happened
+  module: conduct
+  target: ProtocolDeviation
+  severity: Violation
+  message: Deviation was reported on {?r}, before it happened on {?o}.
+  sparql: |
+    SELECT $this ?r ?o WHERE { $this ct:reportedOn ?r ; ct:occurredOn ?o . FILTER (?r < ?o) }
+  cypher: |
+    MATCH (d:ProtocolDeviation) WHERE d.reportedOn < d.occurredOn
+    RETURN {header}coalesce(d.key, d.sourceRef) AS focus, 'reported ' + toString(d.reportedOn) + ', happened ' + toString(d.occurredOn) AS detail
+- id: important-deviation-open
+  title: Important deviation unresolved for more than 30 days
+  module: conduct
+  target: ProtocolDeviation
+  severity: Warning
+  message: Important deviation has been unresolved for {?days} days (reported {?r}).
+  sparql: |
+    SELECT $this ?days ?r WHERE {
+        $this ct:deviationClass ct:DevImportant ; ct:reportedOn ?r .
+        FILTER NOT EXISTS { $this ct:resolvedOn ?x }
+        ct:AsOf ct:asOfDate ?today . FILTER (?today >= ?r)
+        BIND (xsd:integer(REPLACE(STR(?today - ?r), "[^0-9]", "")) AS ?days)
+        FILTER (?days > 30) }
+  cypher: |
+    MATCH (d:ProtocolDeviation)-[:DEVIATION_CLASS]->(:DeviationClass {code: 'IMPORTANT'})
+    WHERE d.reportedOn IS NOT NULL AND d.resolvedOn IS NULL
+    WITH d, duration.inDays(d.reportedOn, coalesce($asOf, date())).days AS days
+    WHERE days > 30
+    RETURN {header}coalesce(d.key, d.sourceRef) AS focus, toString(days) + ' days unresolved' AS detail
+- id: window-deviation-but-in-window
+  title: Visit-window deviation recorded for a visit that was in its window
+  module: conduct
+  target: ProtocolDeviation
+  severity: Warning
+  message: Visit fell on day {?d}, inside its window {?e}..{?l}, so this window deviation looks wrong.
+  sparql: |
+    SELECT $this ?d ?e ?l WHERE {
+        $this ct:deviationCategory ct:DevVisitWindow ; ct:relatedVisit ?o . ?o ct:studyDay ?d ; ct:occurrenceOf ?v .
+        ?t ct:constrains ?v ; ct:relativeTo/ct:isAnchor true ; ct:earliestOffsetDays ?e ; ct:latestOffsetDays ?l .
+        FILTER (?d >= ?e && ?d <= ?l) }
+  cypher: |
+    MATCH (d:ProtocolDeviation)-[:DEVIATION_CATEGORY]->(:DeviationCategory {code: 'DEV_VISIT_WINDOW'}),
+          (d)-[:RELATED_VISIT]->(o)-[:OCCURRENCE_OF]->(v)<-[:CONSTRAINS]-(t:TimingConstraint)-[:RELATIVE_TO]->(r)
+    WHERE r.isAnchor = true AND o.studyDay >= t.earliestOffsetDays AND o.studyDay <= t.latestOffsetDays
+    RETURN {header}coalesce(d.key, d.sourceRef) AS focus,
+           'day ' + toString(o.studyDay) + ' is inside ' + toString(t.earliestOffsetDays) + '..' + toString(t.latestOffsetDays) AS detail
+- id: missed-deviation-but-visit-done
+  title: Missed-visit deviation recorded for a visit that took place
+  module: conduct
+  target: ProtocolDeviation
+  severity: Warning
+  message: Visit {?oid} was completed, so this missed-visit deviation looks wrong.
+  sparql: |
+    SELECT DISTINCT $this ?oid WHERE {
+        $this ct:deviationCategory ct:DevMissedVisit ; ct:deviationOf ?s ; ct:relatedPlannedVisit/ct:oid ?oid .
+        ?o ct:forSubject ?s ; ct:visitStatus ct:VisitCompleted ; ct:occurrenceOf/ct:oid ?oid }
+  cypher: |
+    MATCH (d:ProtocolDeviation)-[:DEVIATION_CATEGORY]->(:DeviationCategory {code: 'DEV_MISSED_VISIT'}),
+          (d)-[:DEVIATION_OF]->(s), (d)-[:RELATED_PLANNED_VISIT]->(pv)
+    MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s), (o)-[:VISIT_STATUS]->(:VisitStatus {code: 'VISIT_COMPLETED'}), (o)-[:OCCURRENCE_OF]->(v)
+    WHERE v.oid = pv.oid
+    RETURN DISTINCT {header}coalesce(d.key, d.sourceRef) AS focus, v.oid + ' was completed' AS detail
+# ------------------------------------------------------------------ adverse events
+- id: ae-before-consent
+  title: Adverse event started before the subject signed consent
+  module: safety
+  target: AdverseEvent
+  severity: Warning
+  message: Adverse event started on {?d}, before any signed consent; it may be medical history.
+  sparql: |
+    SELECT $this ?d WHERE {
+        $this ct:experiencedBy ?s ; ct:startedOn ?d .
+        FILTER NOT EXISTS { ?c ct:consentOf ?s ; ct:signedOn ?sd . FILTER (?sd <= ?d) } }
+  cypher: |
+    MATCH (a:AdverseEvent)-[:EXPERIENCED_BY]->(s)
+    WHERE a.startedOn IS NOT NULL
+      AND NOT EXISTS { MATCH (c:InformedConsent)-[:CONSENT_OF]->(s) WHERE c.signedOn <= a.startedOn }
+    RETURN {header}coalesce(a.key, a.sourceRef) AS focus, 'started ' + toString(a.startedOn) + ' before consent' AS detail
+- id: ae-ends-before-start
+  title: Adverse event ends before it starts
+  module: safety
+  target: AdverseEvent
+  severity: Violation
+  message: Adverse event ended on {?e}, before it started on {?d}.
+  sparql: |
+    SELECT $this ?d ?e WHERE { $this ct:startedOn ?d ; ct:endedOn ?e . FILTER (?e < ?d) }
+  cypher: |
+    MATCH (a:AdverseEvent) WHERE a.endedOn < a.startedOn
+    RETURN {header}coalesce(a.key, a.sourceRef) AS focus, toString(a.startedOn) + ' to ' + toString(a.endedOn) AS detail
+- id: ae-not-assessed
+  title: Adverse event with no severity or grade, or no causality
+  module: safety
+  target: AdverseEvent
+  severity: Warning
+  message: Adverse event has no {?what}.
+  sparql: |
+    SELECT $this ?what WHERE {
+        { $this a ct:AdverseEvent . FILTER NOT EXISTS { $this ct:causality ?c } BIND ("causality assessment" AS ?what) }
+        UNION
+        { $this a ct:AdverseEvent . FILTER NOT EXISTS { $this ct:aeSeverity ?s } FILTER NOT EXISTS { $this ct:toxicityGrade ?g }
+          BIND ("severity or grade" AS ?what) } }
+  cypher: |
+    MATCH (a:AdverseEvent)
+    WITH a, CASE WHEN EXISTS { MATCH (a)-[:CAUSALITY]->() } THEN [] ELSE ['causality'] END +
+            CASE WHEN a.toxicityGrade IS NOT NULL OR EXISTS { MATCH (a)-[:AE_SEVERITY]->() } THEN [] ELSE ['severity or grade'] END AS missing
+    WHERE size(missing) > 0
+    RETURN {header}coalesce(a.key, a.sourceRef) AS focus, 'missing ' + reduce(t = '', m IN missing | t + CASE t WHEN '' THEN '' ELSE ', ' END + m) AS detail
+- id: duplicate-ae
+  title: Same adverse event recorded twice with overlapping dates
+  module: safety
+  target: AdverseEvent
+  severity: Warning
+  message: The same event ({?t}) is recorded for this subject with overlapping dates.
+  sparql: |
+    SELECT DISTINCT $this ?t WHERE {
+        $this ct:experiencedBy ?s ; ct:preferredTerm ?t ; ct:startedOn ?d ; ct:key ?k .
+        ?b ct:experiencedBy ?s ; ct:preferredTerm ?t ; ct:startedOn ?d2 ; ct:key ?k2 . FILTER (?k2 < ?k)
+        FILTER NOT EXISTS { $this ct:endedOn ?e . FILTER (?e < ?d2) }
+        FILTER NOT EXISTS { ?b ct:endedOn ?e2 . FILTER (?e2 < ?d) } }
+  cypher: |
+    MATCH (a:AdverseEvent)-[:EXPERIENCED_BY]->(s)<-[:EXPERIENCED_BY]-(b:AdverseEvent)
+    WHERE a.preferredTerm = b.preferredTerm AND b.key < a.key AND a.startedOn IS NOT NULL AND b.startedOn IS NOT NULL
+      AND (a.endedOn IS NULL OR a.endedOn >= b.startedOn) AND (b.endedOn IS NULL OR b.endedOn >= a.startedOn)
+    RETURN DISTINCT {header}coalesce(a.key, a.sourceRef) AS focus, a.preferredTerm + ' also ' + b.key AS detail
+- id: ae-outcome-date-mismatch
+  title: Adverse event outcome and end date disagree
+  module: safety
+  target: AdverseEvent
+  severity: Warning
+  message: Outcome {?code} does not agree with the end date (resolved or fatal needs one, ongoing must not have one).
+  sparql: |
+    SELECT $this ?code WHERE {
+        $this ct:aeOutcome ?out . ?out ct:code ?code .
+        { $this ct:aeOutcome ?out1 . FILTER (?out1 IN (ct:OutRecovered, ct:OutSequelae, ct:OutFatal)) FILTER NOT EXISTS { $this ct:endedOn ?e } }
+        UNION
+        { $this ct:aeOutcome ?out2 ; ct:endedOn ?e2 . FILTER (?out2 IN (ct:OutNotRecovered, ct:OutRecovering)) } }
+  cypher: |
+    MATCH (a:AdverseEvent)-[:AE_OUTCOME]->(out)
+    WHERE (out.code IN ['RECOVERED', 'RECOVERED_SEQUELAE', 'FATAL'] AND a.endedOn IS NULL)
+       OR (out.code IN ['NOT_RECOVERED', 'RECOVERING'] AND a.endedOn IS NOT NULL)
+    RETURN {header}coalesce(a.key, a.sourceRef) AS focus, out.code + ', end date ' + coalesce(toString(a.endedOn), 'missing') AS detail
+- id: sae-without-criteria
+  title: Serious adverse event with no seriousness criterion
+  module: safety
+  target: AdverseEvent
+  severity: Violation
+  message: Event is marked serious but no seriousness criterion is recorded.
+  sparql: |
+    SELECT $this WHERE { $this ct:serious true . FILTER NOT EXISTS { $this ct:seriousnessCriterion ?c } }
+  cypher: |
+    MATCH (a:AdverseEvent) WHERE a.serious = true AND NOT EXISTS { MATCH (a)-[:SERIOUSNESS_CRITERION]->() }
+    RETURN {header}coalesce(a.key, a.sourceRef) AS focus, coalesce(a.verbatimTerm, '') AS detail
+- id: seriousness-mismatch
+  title: Event meets a seriousness criterion or is fatal but is not marked serious
+  module: safety
+  target: AdverseEvent
+  severity: Violation
+  message: Event has a seriousness criterion or a fatal outcome but is not marked serious.
+  sparql: |
+    SELECT DISTINCT $this WHERE {
+        $this ct:serious false .
+        { $this ct:seriousnessCriterion ?c } UNION { $this ct:aeOutcome ct:OutFatal } }
+  cypher: |
+    MATCH (a:AdverseEvent)
+    WHERE a.serious = false AND (EXISTS { MATCH (a)-[:SERIOUSNESS_CRITERION]->() } OR EXISTS { MATCH (a)-[:AE_OUTCOME]->(:AeOutcome {code: 'FATAL'}) })
+    RETURN {header}coalesce(a.key, a.sourceRef) AS focus, coalesce(a.verbatimTerm, '') AS detail
+- id: fatal-outcome-mismatch
+  title: Serious event where fatal outcome and the death criterion disagree
+  module: safety
+  target: AdverseEvent
+  severity: Violation
+  message: The outcome and the 'results in death' criterion disagree.
+  sparql: |
+    SELECT DISTINCT $this WHERE {
+        $this ct:serious true ; ct:aeOutcome ?out .
+        { $this ct:aeOutcome ct:OutFatal . FILTER NOT EXISTS { $this ct:seriousnessCriterion ct:SerDeath } }
+        UNION
+        { $this ct:seriousnessCriterion ct:SerDeath . FILTER NOT EXISTS { $this ct:aeOutcome ct:OutFatal } } }
+  cypher: |
+    MATCH (a:AdverseEvent)-[:AE_OUTCOME]->(out)
+    WHERE a.serious = true
+    WITH a, out, EXISTS { MATCH (a)-[:SERIOUSNESS_CRITERION]->(:SeriousnessCriterion {code: 'SER_DEATH'}) } AS death
+    WHERE (out.code = 'FATAL') <> death
+    RETURN {header}coalesce(a.key, a.sourceRef) AS focus, 'outcome ' + out.code + CASE WHEN death THEN ', death criterion' ELSE ', no death criterion' END AS detail
+- id: fatal-ae-subject-active
+  title: Subject with a fatal adverse event still has an active status
+  module: safety
+  target: StudySubject
+  severity: Violation
+  message: Subject has a fatal adverse event but is still in screening or enrolled.
+  sparql: |
+    SELECT DISTINCT $this WHERE {
+        $this ct:subjectStatus ?st . FILTER (?st IN (ct:SubjectScreening, ct:SubjectEnrolled))
+        ?a ct:experiencedBy $this ; ct:aeOutcome ct:OutFatal }
+  cypher: |
+    MATCH (a:AdverseEvent)-[:AE_OUTCOME]->(:AeOutcome {code: 'FATAL'}), (a)-[:EXPERIENCED_BY]->(s)-[:SUBJECT_STATUS]->(st)
+    WHERE st.code IN ['SCREENING', 'ENROLLED']
+    RETURN DISTINCT {header}s.studyId + '|' + s.subjectKey AS focus, 'fatal event, status ' + st.code AS detail
+- id: visit-after-death
+  title: Visit recorded after the subject's date of death
+  module: safety
+  target: VisitOccurrence
+  severity: Violation
+  message: Visit on {?d} is after the subject's fatal event ended on {?e}.
+  sparql: |
+    SELECT $this ?d ?e WHERE {
+        $this ct:forSubject ?s ; ct:visitDate ?d .
+        ?a ct:experiencedBy ?s ; ct:aeOutcome ct:OutFatal ; ct:endedOn ?e . FILTER (?d > ?e) }
+  cypher: |
+    MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s)<-[:EXPERIENCED_BY]-(a:AdverseEvent)-[:AE_OUTCOME]->(:AeOutcome {code: 'FATAL'})
+    WHERE o.visitDate > a.endedOn
+    RETURN DISTINCT {header}coalesce(o.key, o.sourceRef) AS focus, toString(o.visitDate) + ' after death ' + toString(a.endedOn) AS detail
+# ------------------------------------------------------------------ serious event reporting
+# Deadlines: site to sponsor 24 hours (ICH E6 says immediately; dates carry no time, so only gaps of 2 or more calendar
+# days are flagged). Sponsor to regulator 7 days for fatal or life-threatening SUSARs, 15 days otherwise (ICH E2A), counted
+# from the first report to the sponsor.
+- id: sae-aware-date-missing
+  title: Serious adverse event with no awareness date
+  module: safety
+  target: AdverseEvent
+  severity: Violation
+  message: Serious event has no date the site became aware, so reporting timeliness can't be checked.
+  sparql: |
+    SELECT $this WHERE { $this ct:serious true . FILTER NOT EXISTS { $this ct:awareOn ?d } }
+  cypher: |
+    MATCH (a:AdverseEvent) WHERE a.serious = true AND a.awareOn IS NULL
+    RETURN {header}coalesce(a.key, a.sourceRef) AS focus, coalesce(a.verbatimTerm, '') AS detail
+- id: sae-not-reported
+  title: Serious adverse event not reported to the sponsor within 24 hours, and still not reported
+  module: safety
+  target: AdverseEvent
+  severity: Violation
+  message: Site became aware on {?aw}, {?days} days ago, and no report to the sponsor exists.
+  sparql: |
+    SELECT $this ?aw ?days WHERE {
+        $this ct:serious true ; ct:awareOn ?aw .
+        ct:AsOf ct:asOfDate ?today . FILTER (?today > ?aw)
+        BIND (xsd:integer(REPLACE(STR(?today - ?aw), "[^0-9]", "")) AS ?days) FILTER (?days > 1)
+        FILTER NOT EXISTS { ?r ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor } }
+  cypher: |
+    MATCH (a:AdverseEvent) WHERE a.serious = true AND a.awareOn IS NOT NULL
+      AND NOT EXISTS { MATCH (r:SafetyReport)-[:REPORT_OF]->(a), (r)-[:REPORT_RECIPIENT]->(:ReportRecipient {code: 'RECIPIENT_SPONSOR'}) }
+    WITH a, duration.inDays(a.awareOn, coalesce($asOf, date())).days AS days
+    WHERE days > 1
+    RETURN {header}coalesce(a.key, a.sourceRef) AS focus, toString(days) + ' days since awareness, not reported' AS detail
+- id: sae-reported-late
+  title: Serious adverse event reported to the sponsor later than 24 hours
+  module: safety
+  target: AdverseEvent
+  severity: Violation
+  message: Site became aware on {?aw}; the sponsor was first told on {?sub}, {?days} days later.
+  sparql: |
+    SELECT DISTINCT $this ?aw ?sub ?days WHERE {
+        $this ct:serious true ; ct:awareOn ?aw .
+        ?r ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?sub . FILTER (?sub > ?aw)
+        FILTER NOT EXISTS { ?r2 ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?sub2 . FILTER (?sub2 < ?sub) }
+        BIND (xsd:integer(REPLACE(STR(?sub - ?aw), "[^0-9]", "")) AS ?days) FILTER (?days > 1) }
+  cypher: |
+    MATCH (r:SafetyReport)-[:REPORT_OF]->(a:AdverseEvent), (r)-[:REPORT_RECIPIENT]->(:ReportRecipient {code: 'RECIPIENT_SPONSOR'})
+    WHERE a.serious = true AND a.awareOn IS NOT NULL
+    WITH a, min(r.submittedOn) AS first
+    WITH a, duration.inDays(a.awareOn, first).days AS days WHERE days > 1
+    RETURN {header}coalesce(a.key, a.sourceRef) AS focus, toString(days) + ' days from awareness to sponsor' AS detail
+- id: sae-late-no-deviation
+  title: Late serious event report with no safety-reporting deviation recorded
+  module: safety
+  target: AdverseEvent
+  severity: Violation
+  message: The sponsor was first told {?days} days after awareness and no safety-reporting deviation is linked to the event.
+  sparql: |
+    SELECT DISTINCT $this ?days WHERE {
+        $this ct:serious true ; ct:awareOn ?aw .
+        ?r ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?sub . FILTER (?sub > ?aw)
+        FILTER NOT EXISTS { ?r2 ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?sub2 . FILTER (?sub2 < ?sub) }
+        BIND (xsd:integer(REPLACE(STR(?sub - ?aw), "[^0-9]", "")) AS ?days) FILTER (?days > 1)
+        FILTER NOT EXISTS { ?dev ct:relatedAdverseEvent $this ; ct:deviationCategory ct:DevSafetyReporting } }
+  cypher: |
+    MATCH (r:SafetyReport)-[:REPORT_OF]->(a:AdverseEvent), (r)-[:REPORT_RECIPIENT]->(:ReportRecipient {code: 'RECIPIENT_SPONSOR'})
+    WHERE a.serious = true AND a.awareOn IS NOT NULL
+    WITH a, min(r.submittedOn) AS first
+    WITH a, duration.inDays(a.awareOn, first).days AS days
+    WHERE days > 1
+      AND NOT EXISTS { MATCH (d:ProtocolDeviation)-[:RELATED_ADVERSE_EVENT]->(a), (d)-[:DEVIATION_CATEGORY]->(:DeviationCategory {code: 'DEV_SAFETY_REPORTING'}) }
+    RETURN {header}coalesce(a.key, a.sourceRef) AS focus, toString(days) + ' days to sponsor, no deviation' AS detail
+- id: related-sae-no-expectedness
+  title: Related serious adverse event with no expectedness assessment
+  module: safety
+  target: AdverseEvent
+  severity: Violation
+  message: Serious event is related to study drug but has not been assessed as expected or unexpected.
+  sparql: |
+    SELECT $this WHERE {
+        $this ct:serious true ; ct:causality ?c . FILTER (?c IN (ct:CausPossible, ct:CausProbable, ct:CausDefinite, ct:CausRelated))
+        FILTER NOT EXISTS { $this ct:expected ?x } }
+  cypher: |
+    MATCH (a:AdverseEvent)-[:CAUSALITY]->(c)
+    WHERE a.serious = true AND c.code IN ['POSSIBLE', 'PROBABLE', 'DEFINITE', 'RELATED'] AND a.expected IS NULL
+    RETURN {header}coalesce(a.key, a.sourceRef) AS focus, coalesce(a.verbatimTerm, '') + ', ' + c.code AS detail
+- id: susar-not-reported-in-time
+  title: Suspected unexpected serious event (SUSAR) not reported to the regulator in time
+  module: safety
+  target: AdverseEvent
+  severity: Violation
+  message: Unexpected related serious event; the sponsor was told on {?clock} and no regulator report was sent within {?limit} days.
+  sparql: |
+    SELECT DISTINCT $this ?clock ?limit WHERE {
+        $this ct:serious true ; ct:expected false ; ct:causality ?c .
+        FILTER (?c IN (ct:CausPossible, ct:CausProbable, ct:CausDefinite, ct:CausRelated))
+        ?r0 ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?clock .
+        FILTER NOT EXISTS { ?r1 ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?s1 . FILTER (?s1 < ?clock) }
+        OPTIONAL { $this ct:seriousnessCriterion ?sc . FILTER (?sc IN (ct:SerDeath, ct:SerLifeThreatening)) }
+        BIND (IF(BOUND(?sc), 7, 15) AS ?limit)
+        ct:AsOf ct:asOfDate ?today . FILTER (?today > ?clock)
+        BIND (xsd:integer(REPLACE(STR(?today - ?clock), "[^0-9]", "")) AS ?days) FILTER (?days > ?limit)
+        FILTER NOT EXISTS { ?r2 ct:reportOf $this ; ct:reportRecipient ct:RecipientRegulator ; ct:submittedOn ?s2 .
+                            FILTER (?s2 <= ?clock || xsd:integer(REPLACE(STR(?s2 - ?clock), "[^0-9]", "")) <= ?limit) } }
+  cypher: |
+    MATCH (r:SafetyReport)-[:REPORT_OF]->(a:AdverseEvent)-[:CAUSALITY]->(c), (r)-[:REPORT_RECIPIENT]->(:ReportRecipient {code: 'RECIPIENT_SPONSOR'})
+    WHERE a.serious = true AND a.expected = false AND c.code IN ['POSSIBLE', 'PROBABLE', 'DEFINITE', 'RELATED']
+    WITH a, min(r.submittedOn) AS clock,
+         CASE WHEN EXISTS { MATCH (a)-[:SERIOUSNESS_CRITERION]->(sc) WHERE sc.code IN ['SER_DEATH', 'SER_LIFE_THREATENING'] } THEN 7 ELSE 15 END AS limit
+    WHERE duration.inDays(clock, coalesce($asOf, date())).days > limit
+      AND NOT EXISTS { MATCH (r2:SafetyReport)-[:REPORT_OF]->(a), (r2)-[:REPORT_RECIPIENT]->(:ReportRecipient {code: 'RECIPIENT_REGULATOR'})
+                       WHERE duration.inDays(clock, r2.submittedOn).days <= limit }
+    RETURN {header}coalesce(a.key, a.sourceRef) AS focus, 'sponsor told ' + toString(clock) + ', ' + toString(limit) + '-day deadline missed' AS detail
+# ------------------------------------------------------------------ dosing and drug accountability
+# The regimen in force on a date is the arm's regimen in the latest protocol version effective by then.
+- id: arm-without-regimen
+  title: Arm with no dosing regimen in a study that defines regimens
+  module: dosing
+  target: Arm
+  severity: Warning
+  message: Arm has no dosing regimen, so its doses can't be checked.
+  sparql: |
+    SELECT DISTINCT $this WHERE {
+        ?study ct:hasArm $this ; ct:hasArm ?other . ?reg ct:regimenForArm ?other .
+        FILTER NOT EXISTS { ?r ct:regimenForArm $this } }
+  cypher: |
+    MATCH (study:Study)-[:HAS_ARM]->(a:Arm)
+    WHERE NOT EXISTS { MATCH (:DosingRegimen)-[:REGIMEN_FOR_ARM]->(a) }
+      AND EXISTS { MATCH (study)-[:HAS_ARM]->(:Arm)<-[:REGIMEN_FOR_ARM]-(:DosingRegimen) }
+    RETURN DISTINCT {header}coalesce(a.key, a.sourceRef) AS focus, coalesce(a.name, a.oid, '') AS detail
+- id: dose-before-consent
+  title: Dose given before the subject signed consent
+  module: dosing
+  target: DoseAdministration
+  severity: Violation
+  message: Dose given on {?d}, before any signed consent.
+  sparql: |
+    SELECT $this ?d WHERE {
+        $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:doseStartOn ?d .
+        FILTER NOT EXISTS { ?c ct:consentOf ?s ; ct:signedOn ?sd . FILTER (?sd <= ?d) } }
+  cypher: |
+    MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'})
+    WHERE d.doseStartOn IS NOT NULL AND NOT EXISTS { MATCH (c:InformedConsent)-[:CONSENT_OF]->(s) WHERE c.signedOn <= d.doseStartOn }
+    RETURN {header}coalesce(d.key, d.sourceRef) AS focus, 'dose ' + toString(d.doseStartOn) + ' before consent' AS detail
+- id: dose-without-arm
+  title: Dose given to a subject with no assigned arm
+  module: dosing
+  target: DoseAdministration
+  severity: Violation
+  message: Dose given to a subject who has no assigned arm.
+  sparql: |
+    SELECT $this WHERE { $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s . FILTER NOT EXISTS { ?s ct:assignedArm ?a } }
+  cypher: |
+    MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'})
+    WHERE NOT EXISTS { MATCH (s)-[:ASSIGNED_ARM]->() }
+    RETURN {header}coalesce(d.key, d.sourceRef) AS focus, s.subjectKey + ' has no arm' AS detail
+- id: dose-wrong-product
+  title: Subject was given a product that is not in their arm's regimen
+  module: dosing
+  target: DoseAdministration
+  severity: Violation
+  message: Product {?p} is not in the regimen of the subject's arm.
+  sparql: |
+    SELECT DISTINCT $this ?p WHERE {
+        $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d . ?s ct:assignedArm ?arm .
+        ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
+            FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
+        FILTER NOT EXISTS { ?rb ct:regimenForArm ?arm ; ct:regimenInVersion ?pv ; ct:regimenProduct ?p } }
+  cypher: |
+    MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'}), (d)-[:PRODUCT_GIVEN]->(p)
+    MATCH (arm)<-[:REGIMEN_FOR_ARM]-(reg:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv)
+    WHERE pv.effectiveFrom <= d.doseStartOn
+      AND NOT EXISTS { MATCH (arm)<-[:REGIMEN_FOR_ARM]-(:DosingRegimen)-[:REGIMEN_IN_VERSION]->(px) WHERE px.effectiveFrom <= d.doseStartOn AND px.effectiveFrom > pv.effectiveFrom }
+      AND NOT EXISTS { MATCH (arm)<-[:REGIMEN_FOR_ARM]-(rb:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv) WHERE (rb)-[:REGIMEN_PRODUCT]->(p) }
+    RETURN DISTINCT {header}coalesce(d.key, d.sourceRef) AS focus, p.productCode + ' given' AS detail
+- id: dose-error-no-deviation
+  title: Wrong product given with no study-drug deviation recorded
+  module: dosing
+  target: DoseAdministration
+  severity: Violation
+  message: Product {?p} is not in the regimen of the subject's arm and no study-drug deviation is linked to the dose.
+  sparql: |
+    SELECT DISTINCT $this ?p WHERE {
+        $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d . ?s ct:assignedArm ?arm .
+        ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
+            FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
+        FILTER NOT EXISTS { ?rb ct:regimenForArm ?arm ; ct:regimenInVersion ?pv ; ct:regimenProduct ?p }
+        FILTER NOT EXISTS { ?dev ct:relatedDose $this ; ct:deviationCategory ct:DevStudyDrug } }
+  cypher: |
+    MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'}), (d)-[:PRODUCT_GIVEN]->(p)
+    MATCH (arm)<-[:REGIMEN_FOR_ARM]-(reg:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv)
+    WHERE pv.effectiveFrom <= d.doseStartOn
+      AND NOT EXISTS { MATCH (arm)<-[:REGIMEN_FOR_ARM]-(:DosingRegimen)-[:REGIMEN_IN_VERSION]->(px) WHERE px.effectiveFrom <= d.doseStartOn AND px.effectiveFrom > pv.effectiveFrom }
+      AND NOT EXISTS { MATCH (arm)<-[:REGIMEN_FOR_ARM]-(rb:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv) WHERE (rb)-[:REGIMEN_PRODUCT]->(p) }
+      AND NOT EXISTS { MATCH (dev:ProtocolDeviation)-[:RELATED_DOSE]->(d), (dev)-[:DEVIATION_CATEGORY]->(:DeviationCategory {code: 'DEV_STUDY_DRUG'}) }
+    RETURN DISTINCT {header}coalesce(d.key, d.sourceRef) AS focus, p.productCode + ' given, no deviation' AS detail
+- id: dose-above-planned
+  title: Dose higher than the regimen allows
+  module: dosing
+  target: DoseAdministration
+  severity: Violation
+  message: 'Dose of {?amt} {?u} is higher than the planned {?plan}.'
+  sparql: |
+    SELECT DISTINCT $this ?amt ?plan ?u WHERE {
+        $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d ; ct:doseAmount ?amt ; ct:doseUnit ?u . ?s ct:assignedArm ?arm .
+        ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
+            FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
+        ?reg ct:regimenProduct ?p ; ct:plannedDose ?plan ; ct:doseUnit ?ru . FILTER (?u = ?ru && ?amt > ?plan) }
+  cypher: |
+    MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'}), (d)-[:PRODUCT_GIVEN]->(p)
+    MATCH (arm)<-[:REGIMEN_FOR_ARM]-(reg:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv)
+    WHERE pv.effectiveFrom <= d.doseStartOn
+      AND NOT EXISTS { MATCH (arm)<-[:REGIMEN_FOR_ARM]-(:DosingRegimen)-[:REGIMEN_IN_VERSION]->(px) WHERE px.effectiveFrom <= d.doseStartOn AND px.effectiveFrom > pv.effectiveFrom }
+      AND (reg)-[:REGIMEN_PRODUCT]->(p) AND d.doseUnit = reg.doseUnit AND d.doseAmount > reg.plannedDose
+    RETURN DISTINCT {header}coalesce(d.key, d.sourceRef) AS focus, toString(d.doseAmount) + ' ' + d.doseUnit + ', planned ' + toString(reg.plannedDose) + ' ' + reg.doseUnit AS detail
+- id: dose-reduction-unexplained
+  title: Dose lower than planned with no adverse event or deviation explaining it
+  module: dosing
+  target: DoseAdministration
+  severity: Warning
+  message: 'Dose of {?amt} {?u} is lower than the planned {?plan}, with no dose-reducing adverse event or study-drug deviation.'
+  sparql: |
+    SELECT DISTINCT $this ?amt ?plan ?u WHERE {
+        $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d ; ct:doseAmount ?amt ; ct:doseUnit ?u . ?s ct:assignedArm ?arm .
+        ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
+            FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
+        ?reg ct:regimenProduct ?p ; ct:plannedDose ?plan ; ct:doseUnit ?ru . FILTER (?u = ?ru && ?amt < ?plan)
+        FILTER NOT EXISTS { ?ae ct:experiencedBy ?s ; ct:actionTaken ct:ActReduced ; ct:startedOn ?as . FILTER (?as <= ?d) }
+        FILTER NOT EXISTS { ?dev ct:relatedDose $this ; ct:deviationCategory ct:DevStudyDrug } }
+  cypher: |
+    MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'}), (d)-[:PRODUCT_GIVEN]->(p)
+    MATCH (arm)<-[:REGIMEN_FOR_ARM]-(reg:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv)
+    WHERE pv.effectiveFrom <= d.doseStartOn
+      AND NOT EXISTS { MATCH (arm)<-[:REGIMEN_FOR_ARM]-(:DosingRegimen)-[:REGIMEN_IN_VERSION]->(px) WHERE px.effectiveFrom <= d.doseStartOn AND px.effectiveFrom > pv.effectiveFrom }
+      AND (reg)-[:REGIMEN_PRODUCT]->(p) AND d.doseUnit = reg.doseUnit AND d.doseAmount < reg.plannedDose
+      AND NOT EXISTS { MATCH (ae:AdverseEvent)-[:EXPERIENCED_BY]->(s) WHERE ae.startedOn <= d.doseStartOn AND EXISTS { MATCH (ae)-[:ACTION_TAKEN]->(:ActionTaken {code: 'DOSE_REDUCED'}) } }
+      AND NOT EXISTS { MATCH (dev:ProtocolDeviation)-[:RELATED_DOSE]->(d), (dev)-[:DEVIATION_CATEGORY]->(:DeviationCategory {code: 'DEV_STUDY_DRUG'}) }
+    RETURN DISTINCT {header}coalesce(d.key, d.sourceRef) AS focus, toString(d.doseAmount) + ' ' + d.doseUnit + ', planned ' + toString(reg.plannedDose) + ' ' + reg.doseUnit AS detail
+- id: dose-unit-differs
+  title: Dose recorded in a different unit from the regimen
+  module: dosing
+  target: DoseAdministration
+  severity: Warning
+  message: Dose is recorded in {?u} but the regimen uses {?ru}, so the amount can't be checked.
+  sparql: |
+    SELECT DISTINCT $this ?u ?ru WHERE {
+        $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d ; ct:doseAmount ?amt ; ct:doseUnit ?u . ?s ct:assignedArm ?arm .
+        ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
+            FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
+        ?reg ct:regimenProduct ?p ; ct:plannedDose ?plan ; ct:doseUnit ?ru . FILTER (?u != ?ru) }
+  cypher: |
+    MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'}), (d)-[:PRODUCT_GIVEN]->(p)
+    MATCH (arm)<-[:REGIMEN_FOR_ARM]-(reg:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv)
+    WHERE pv.effectiveFrom <= d.doseStartOn
+      AND NOT EXISTS { MATCH (arm)<-[:REGIMEN_FOR_ARM]-(:DosingRegimen)-[:REGIMEN_IN_VERSION]->(px) WHERE px.effectiveFrom <= d.doseStartOn AND px.effectiveFrom > pv.effectiveFrom }
+      AND (reg)-[:REGIMEN_PRODUCT]->(p) AND d.doseUnit <> reg.doseUnit
+    RETURN DISTINCT {header}coalesce(d.key, d.sourceRef) AS focus, d.doseUnit + ', regimen uses ' + reg.doseUnit AS detail
+- id: dose-dates-reversed
+  title: Dose period ends before it starts
+  module: dosing
+  target: DoseAdministration
+  severity: Violation
+  message: Dose ended on {?e}, before it started on {?d}.
+  sparql: |
+    SELECT $this ?d ?e WHERE { $this ct:doseStartOn ?d ; ct:doseEndOn ?e . FILTER (?e < ?d) }
+  cypher: |
+    MATCH (d:DoseAdministration) WHERE d.doseEndOn < d.doseStartOn
+    RETURN {header}coalesce(d.key, d.sourceRef) AS focus, toString(d.doseStartOn) + ' to ' + toString(d.doseEndOn) AS detail
+- id: dose-periods-overlap
+  title: Two dose periods of the same product overlap
+  module: dosing
+  target: DoseAdministration
+  severity: Warning
+  message: Dose period starting {?d} overlaps another period of the same product for this subject.
+  sparql: |
+    SELECT DISTINCT $this ?d WHERE {
+        $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d ; ct:key ?k .
+        ?b ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d2 ; ct:key ?k2 . FILTER (?k2 < ?k)
+        FILTER NOT EXISTS { $this ct:doseEndOn ?e . FILTER (?e < ?d2) }
+        FILTER NOT EXISTS { ?b ct:doseEndOn ?e2 . FILTER (?e2 < ?d) } }
+  cypher: |
+    MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s)<-[:DOSED_SUBJECT]-(b:DoseAdministration), (d)-[:PRODUCT_GIVEN]->(p)<-[:PRODUCT_GIVEN]-(b),
+          (d)-[:DOSE_STATUS]->(g:DoseStatus {code: 'DOSE_GIVEN'})<-[:DOSE_STATUS]-(b)
+    WHERE b.key < d.key AND (d.doseEndOn IS NULL OR d.doseEndOn >= b.doseStartOn) AND (b.doseEndOn IS NULL OR b.doseEndOn >= d.doseStartOn)
+    RETURN DISTINCT {header}coalesce(d.key, d.sourceRef) AS focus, 'overlaps ' + b.key AS detail
+- id: missed-dose-no-reason
+  title: Dose not given with no reason recorded
+  module: dosing
+  target: DoseAdministration
+  severity: Warning
+  message: Dose due on {?d} was not given and no reason is recorded.
+  sparql: |
+    SELECT $this ?d WHERE { $this ct:doseStatus ct:DoseNotGiven ; ct:doseStartOn ?d . FILTER NOT EXISTS { $this ct:doseReason ?r . FILTER (STRLEN(?r) > 0) } }
+  cypher: |
+    MATCH (d:DoseAdministration)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_NOT_GIVEN'}) WHERE size(coalesce(d.doseReason, '')) = 0
+    RETURN {header}coalesce(d.key, d.sourceRef) AS focus, 'not given ' + toString(d.doseStartOn) AS detail
+- id: dose-after-withdrawal
+  title: Dosing continued after the subject withdrew
+  module: dosing
+  target: DoseAdministration
+  severity: Violation
+  message: Dosing ran to {?e}, after the subject withdrew on {?w}.
+  sparql: |
+    SELECT DISTINCT $this ?e ?w WHERE {
+        $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:doseStartOn ?d . ?s ct:withdrawnOn ?w .
+        OPTIONAL { $this ct:doseEndOn ?end } BIND (IF(BOUND(?end), ?end, ?d) AS ?e) FILTER (?e > ?w) }
+  cypher: |
+    MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'})
+    WHERE coalesce(d.doseEndOn, d.doseStartOn) > s.withdrawnOn
+    RETURN {header}coalesce(d.key, d.sourceRef) AS focus, 'to ' + toString(coalesce(d.doseEndOn, d.doseStartOn)) + ', withdrew ' + toString(s.withdrawnOn) AS detail
+- id: dose-after-death
+  title: Dose recorded after the subject's death
+  module: dosing
+  target: DoseAdministration
+  severity: Violation
+  message: Dosing ran to {?e}, after the subject's fatal event ended on {?x}.
+  sparql: |
+    SELECT DISTINCT $this ?e ?x WHERE {
+        $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:doseStartOn ?d . ?a ct:experiencedBy ?s ; ct:aeOutcome ct:OutFatal ; ct:endedOn ?x .
+        OPTIONAL { $this ct:doseEndOn ?end } BIND (IF(BOUND(?end), ?end, ?d) AS ?e) FILTER (?e > ?x) }
+  cypher: |
+    MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s)<-[:EXPERIENCED_BY]-(a:AdverseEvent)-[:AE_OUTCOME]->(:AeOutcome {code: 'FATAL'}), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'})
+    WHERE coalesce(d.doseEndOn, d.doseStartOn) > a.endedOn
+    RETURN DISTINCT {header}coalesce(d.key, d.sourceRef) AS focus, 'to ' + toString(coalesce(d.doseEndOn, d.doseStartOn)) + ', death ' + toString(a.endedOn) AS detail
+- id: dose-after-drug-withdrawn
+  title: New dosing after an adverse event that stopped study drug
+  module: dosing
+  target: DoseAdministration
+  severity: Violation
+  message: Dosing started on {?d}, after an adverse event that ended on {?x} with study drug withdrawn.
+  sparql: |
+    SELECT DISTINCT $this ?d ?x WHERE {
+        $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:doseStartOn ?d .
+        ?a ct:experiencedBy ?s ; ct:actionTaken ct:ActWithdrawn ; ct:endedOn ?x . FILTER (?d > ?x) }
+  cypher: |
+    MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s)<-[:EXPERIENCED_BY]-(a:AdverseEvent)-[:ACTION_TAKEN]->(:ActionTaken {code: 'DRUG_WITHDRAWN'}), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'})
+    WHERE d.doseStartOn > a.endedOn
+    RETURN DISTINCT {header}coalesce(d.key, d.sourceRef) AS focus, 'started ' + toString(d.doseStartOn) + ', drug withdrawn after ' + a.preferredTerm AS detail
+- id: expired-kit-dosed
+  title: Dose taken from a kit after its expiry date
+  module: dosing
+  target: DoseAdministration
+  severity: Violation
+  message: Dosing from the kit ran to {?e}; it expired on {?x}.
+  sparql: |
+    SELECT DISTINCT $this ?e ?x WHERE {
+        $this ct:doseStatus ct:DoseGiven ; ct:fromKit ?k ; ct:doseStartOn ?d . ?k ct:expiresOn ?x .
+        OPTIONAL { $this ct:doseEndOn ?end } BIND (IF(BOUND(?end), ?end, ?d) AS ?e) FILTER (?e > ?x) }
+  cypher: |
+    MATCH (d:DoseAdministration)-[:FROM_KIT]->(k), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'})
+    WHERE coalesce(d.doseEndOn, d.doseStartOn) > k.expiresOn
+    RETURN {header}coalesce(d.key, d.sourceRef) AS focus, 'kit ' + k.kitNumber + ' expired ' + toString(k.expiresOn) AS detail
+- id: expired-kit-dispensed
+  title: Kit dispensed after its expiry date
+  module: dosing
+  target: DrugKit
+  severity: Violation
+  message: Kit was dispensed on {?d} but expired on {?x}.
+  sparql: |
+    SELECT $this ?d ?x WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d . $this ct:expiresOn ?x . FILTER (?d > ?x) }
+  cypher: |
+    MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'})
+    WHERE r.recordedOn > k.expiresOn
+    RETURN {header}coalesce(k.key, k.sourceRef) AS focus, 'dispensed ' + toString(r.recordedOn) + ', expired ' + toString(k.expiresOn) AS detail
+- id: quarantined-kit-dispensed
+  title: Kit dispensed while in quarantine
+  module: dosing
+  target: DrugKit
+  severity: Violation
+  message: Kit was dispensed on {?d} while in quarantine since {?q}.
+  sparql: |
+    SELECT $this ?d ?q WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d . $this ct:quarantinedOn ?q . FILTER (?d >= ?q)
+        FILTER NOT EXISTS { $this ct:releasedOn ?rel . FILTER (?rel <= ?d) } }
+  cypher: |
+    MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'})
+    WHERE r.recordedOn >= k.quarantinedOn AND (k.releasedOn IS NULL OR k.releasedOn > r.recordedOn)
+    RETURN {header}coalesce(k.key, k.sourceRef) AS focus, 'dispensed ' + toString(r.recordedOn) + ', quarantined ' + toString(k.quarantinedOn) AS detail
+- id: kit-dispensed-twice
+  title: Same kit dispensed to more than one subject
+  module: dosing
+  target: DrugKit
+  severity: Violation
+  message: Kit was dispensed to more than one subject.
+  sparql: |
+    SELECT DISTINCT $this WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:accountabilitySubject ?s1 .
+        ?r2 ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:accountabilitySubject ?s2 . FILTER (?s1 != ?s2) }
+  cypher: |
+    MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'}), (r)-[:ACCOUNTABILITY_SUBJECT]->(s)
+    WITH k, collect(DISTINCT s.subjectKey) AS subjects WHERE size(subjects) > 1
+    RETURN {header}coalesce(k.key, k.sourceRef) AS focus, toString(size(subjects)) + ' subjects' AS detail
+- id: kit-dispensed-wrong-site
+  title: Kit dispensed to a subject at another site
+  module: dosing
+  target: DrugKit
+  severity: Violation
+  message: Kit is held at {?h} but was dispensed to a subject enrolled at {?e}.
+  sparql: |
+    SELECT DISTINCT $this ?h ?e WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:accountabilitySubject ?s . $this ct:heldAt ?h . ?s ct:enrolledAt ?e . FILTER (?h != ?e) }
+  cypher: |
+    MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'}), (r)-[:ACCOUNTABILITY_SUBJECT]->(s)-[:ENROLLED_AT]->(e), (k)-[:HELD_AT]->(h)
+    WHERE e <> h
+    RETURN DISTINCT {header}coalesce(k.key, k.sourceRef) AS focus, 'held at ' + h.siteId + ', subject at ' + e.siteId AS detail
+- id: kit-dispensed-not-received
+  title: Kit dispensed with no record that the site received it
+  module: dosing
+  target: DrugKit
+  severity: Violation
+  message: Kit was dispensed on {?d} with no receipt at the site by then.
+  sparql: |
+    SELECT $this ?d WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d .
+        FILTER NOT EXISTS { ?x ct:recordOfKit $this ; ct:accountabilityType ct:AcctReceived ; ct:recordedOn ?rd . FILTER (?rd <= ?d) } }
+  cypher: |
+    MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'})
+    WHERE NOT EXISTS { MATCH (x:AccountabilityRecord)-[:RECORD_OF_KIT]->(k) WHERE x.recordedOn <= r.recordedOn AND EXISTS { MATCH (x)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_RECEIVED'}) } }
+    RETURN {header}coalesce(k.key, k.sourceRef) AS focus, 'dispensed ' + toString(r.recordedOn) + ', not received' AS detail
+- id: kit-wrong-product
+  title: Kit dispensed to a subject whose arm does not get that product
+  module: dosing
+  target: DrugKit
+  severity: Violation
+  message: Kit was dispensed on {?d} to a subject whose arm does not get its product.
+  sparql: |
+    SELECT DISTINCT $this ?d WHERE {
+        ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:accountabilitySubject ?s . $this ct:kitProduct ?p . ?s ct:assignedArm ?arm .
+        ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
+            FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
+        FILTER NOT EXISTS { ?rb ct:regimenForArm ?arm ; ct:regimenInVersion ?pv ; ct:regimenProduct ?p } }
+  cypher: |
+    MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'}), (r)-[:ACCOUNTABILITY_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (k)-[:KIT_PRODUCT]->(p)
+    MATCH (arm)<-[:REGIMEN_FOR_ARM]-(reg:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv)
+    WHERE pv.effectiveFrom <= r.recordedOn
+      AND NOT EXISTS { MATCH (arm)<-[:REGIMEN_FOR_ARM]-(:DosingRegimen)-[:REGIMEN_IN_VERSION]->(px) WHERE px.effectiveFrom <= r.recordedOn AND px.effectiveFrom > pv.effectiveFrom }
+      AND NOT EXISTS { MATCH (arm)<-[:REGIMEN_FOR_ARM]-(rb:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv) WHERE (rb)-[:REGIMEN_PRODUCT]->(p) }
+    RETURN DISTINCT {header}coalesce(k.key, k.sourceRef) AS focus, p.productCode + ' to ' + s.subjectKey AS detail
+- id: kit-over-returned
+  title: More units returned than were dispensed
+  module: dosing
+  target: DrugKit
+  severity: Violation
+  message: Subject returned {?ur} units of a kit that had {?ud} dispensed.
+  sparql: |
+    SELECT DISTINCT $this ?ud ?ur WHERE {
+        ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:units ?ud .
+        ?x ct:recordOfKit $this ; ct:accountabilityType ct:AcctReturned ; ct:units ?ur . FILTER (?ur > ?ud) }
+  cypher: |
+    MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'}), (x:AccountabilityRecord)-[:RECORD_OF_KIT]->(k), (x)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_RETURNED'})
+    WHERE x.units > r.units
+    RETURN DISTINCT {header}coalesce(k.key, k.sourceRef) AS focus, toString(r.units) + ' dispensed, ' + toString(x.units) + ' returned' AS detail
+- id: kit-not-returned
+  title: Kit not returned by a subject who has finished or withdrawn
+  module: dosing
+  target: DrugKit
+  severity: Warning
+  message: Kit dispensed on {?d} was never returned or recorded as lost, and the subject has left the study.
+  sparql: |
+    SELECT DISTINCT $this ?d WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:accountabilitySubject ?s . ?s ct:subjectStatus ?st . FILTER (?st IN (ct:SubjectCompleted, ct:SubjectWithdrawn))
+        FILTER NOT EXISTS { ?x ct:recordOfKit $this ; ct:accountabilityType ?t ; ct:accountabilitySubject ?s . FILTER (?t IN (ct:AcctReturned, ct:AcctLost)) } }
+  cypher: |
+    MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'}), (r)-[:ACCOUNTABILITY_SUBJECT]->(s)-[:SUBJECT_STATUS]->(st)
+    WHERE st.code IN ['COMPLETED', 'WITHDRAWN']
+      AND NOT EXISTS { MATCH (x:AccountabilityRecord)-[:RECORD_OF_KIT]->(k), (x)-[:ACCOUNTABILITY_TYPE]->(t) WHERE t.code IN ['ACCT_RETURNED', 'ACCT_LOST'] AND (x)-[:ACCOUNTABILITY_SUBJECT]->(s) }
+    RETURN DISTINCT {header}coalesce(k.key, k.sourceRef) AS focus, 'dispensed to ' + s.subjectKey + ' ' + toString(r.recordedOn) AS detail
+- id: compliance-out-of-range
+  title: Kit compliance outside the protocol's range
+  module: dosing
+  target: DrugKit
+  severity: Warning
+  message: '{?due} units were due; the number used is outside {?lo}% to {?hi}%.'
+  sparql: |
+    SELECT DISTINCT $this ?due ?lo ?hi WHERE {
+        ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:units ?ud ; ct:accountabilitySubject ?s .
+        ?x ct:recordOfKit $this ; ct:accountabilityType ct:AcctReturned ; ct:recordedOn ?rd ; ct:units ?ur ; ct:accountabilitySubject ?s .
+        FILTER (?rd > ?d && ?ur <= ?ud) ?s ct:assignedArm ?arm .
+        ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
+            FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
+        ?reg ct:unitsPerDay ?upd ; ct:minCompliancePercent ?lo ; ct:maxCompliancePercent ?hi ; ct:regimenProduct ?p . $this ct:kitProduct ?p .
+        BIND (xsd:integer(REPLACE(STR(?rd - ?d), "[^0-9]", "")) AS ?days) BIND (100 * (?ud - ?ur) AS ?used) BIND (?days * ?upd AS ?due)
+        FILTER (?used < ?lo * ?due || ?used > ?hi * ?due) }
+  cypher: |
+    MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'}), (r)-[:ACCOUNTABILITY_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (k)-[:KIT_PRODUCT]->(p),
+          (x:AccountabilityRecord)-[:RECORD_OF_KIT]->(k), (x)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_RETURNED'}), (x)-[:ACCOUNTABILITY_SUBJECT]->(s)
+    WHERE x.recordedOn > r.recordedOn AND x.units <= r.units
+    MATCH (arm)<-[:REGIMEN_FOR_ARM]-(reg:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv)
+    WHERE pv.effectiveFrom <= r.recordedOn
+      AND NOT EXISTS { MATCH (arm)<-[:REGIMEN_FOR_ARM]-(:DosingRegimen)-[:REGIMEN_IN_VERSION]->(px) WHERE px.effectiveFrom <= r.recordedOn AND px.effectiveFrom > pv.effectiveFrom }
+      AND (reg)-[:REGIMEN_PRODUCT]->(p)
+    WITH k, r, x, reg, 100 * (r.units - x.units) AS used, duration.inDays(r.recordedOn, x.recordedOn).days * reg.unitsPerDay AS due
+    WHERE (used < reg.minCompliancePercent * due OR used > reg.maxCompliancePercent * due)
+    RETURN DISTINCT {header}coalesce(k.key, k.sourceRef) AS focus, toString(r.units - x.units) + ' used, ' + toString(due) + ' due' AS detail
+- id: compliance-no-deviation
+  title: Compliance outside the protocol's range with no study-drug deviation recorded
+  module: dosing
+  target: DrugKit
+  severity: Warning
+  message: Compliance is outside {?lo}% to {?hi}% and no study-drug deviation is linked to the kit.
+  sparql: |
+    SELECT DISTINCT $this ?lo ?hi WHERE {
+        ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:units ?ud ; ct:accountabilitySubject ?s .
+        ?x ct:recordOfKit $this ; ct:accountabilityType ct:AcctReturned ; ct:recordedOn ?rd ; ct:units ?ur ; ct:accountabilitySubject ?s .
+        FILTER (?rd > ?d && ?ur <= ?ud) ?s ct:assignedArm ?arm .
+        ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
+            FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
+        ?reg ct:unitsPerDay ?upd ; ct:minCompliancePercent ?lo ; ct:maxCompliancePercent ?hi ; ct:regimenProduct ?p . $this ct:kitProduct ?p .
+        BIND (xsd:integer(REPLACE(STR(?rd - ?d), "[^0-9]", "")) AS ?days) BIND (100 * (?ud - ?ur) AS ?used) BIND (?days * ?upd AS ?due)
+        FILTER (?used < ?lo * ?due || ?used > ?hi * ?due)
+        FILTER NOT EXISTS { ?dev ct:relatedKit $this ; ct:deviationCategory ct:DevStudyDrug } }
+  cypher: |
+    MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'}), (r)-[:ACCOUNTABILITY_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (k)-[:KIT_PRODUCT]->(p),
+          (x:AccountabilityRecord)-[:RECORD_OF_KIT]->(k), (x)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_RETURNED'}), (x)-[:ACCOUNTABILITY_SUBJECT]->(s)
+    WHERE x.recordedOn > r.recordedOn AND x.units <= r.units
+    MATCH (arm)<-[:REGIMEN_FOR_ARM]-(reg:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv)
+    WHERE pv.effectiveFrom <= r.recordedOn
+      AND NOT EXISTS { MATCH (arm)<-[:REGIMEN_FOR_ARM]-(:DosingRegimen)-[:REGIMEN_IN_VERSION]->(px) WHERE px.effectiveFrom <= r.recordedOn AND px.effectiveFrom > pv.effectiveFrom }
+      AND (reg)-[:REGIMEN_PRODUCT]->(p)
+    WITH k, r, x, reg, 100 * (r.units - x.units) AS used, duration.inDays(r.recordedOn, x.recordedOn).days * reg.unitsPerDay AS due
+    WHERE (used < reg.minCompliancePercent * due OR used > reg.maxCompliancePercent * due)
+      AND NOT EXISTS { MATCH (dev:ProtocolDeviation)-[:RELATED_KIT]->(k), (dev)-[:DEVIATION_CATEGORY]->(:DeviationCategory {code: 'DEV_STUDY_DRUG'}) }
+    RETURN DISTINCT {header}coalesce(k.key, k.sourceRef) AS focus, toString(r.units - x.units) + ' used, ' + toString(due) + ' due' + ', no deviation' AS detail
