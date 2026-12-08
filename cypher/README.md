@@ -12,7 +12,7 @@ Everything here except `load.py`, `run_checks.py` and `owl_to_cypher.py` is gene
 | `schema.cypher` | uniqueness constraints on business keys |
 | `import-reference.cypher`, `reference-codes.csv` | the reference code lists |
 | `import-examples.cypher` | reference data + `examples/` (small demo graph: `python3 cypher/load.py`) |
-| `checks.cypher` | the 69 business rules (from `rules/rules.yaml`) |
+| `checks.cypher` | the 69 business rules (from `rules/rules.yaml`); each row is severity, rule, focus, detail and evidence (keys of the other records the rule matched) |
 | `checks-keys.cypher` | nodes missing their business key |
 | `conversion-report.md` | what mapped cleanly and what didn't |
 
