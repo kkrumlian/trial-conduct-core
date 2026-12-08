@@ -14,6 +14,9 @@ for r in rules:
     assert re.fullmatch(r"[a-z][a-z0-9-]*", r["id"]), r["id"]
     assert r["severity"] in ("Violation", "Warning"), r["id"]
     assert "$this" in r["sparql"] and "{header}" in r["cypher"], r["id"]
+    assert isinstance(r.get("evidence"), str) and r["evidence"].strip(), f"{r['id']}: evidence missing (use '[]' for none)"
+    assert not re.search(r"\b(ORDER BY|SKIP|LIMIT|UNION)\b", r["cypher"].rsplit("RETURN", 1)[-1]), \
+        f"{r['id']}: the Cypher must end with its RETURN list, so the evidence column can be appended"
 
 
 def ttl_str(s):
@@ -40,11 +43,14 @@ for r in rules:
 (ROOT / "rules" / "rules-shacl.ttl").write_text("\n".join(shacl))
 
 cy = ["// GENERATED from rules/rules.yaml by rules/build_rules.py. Do not edit.",
-      "// One query per business rule; each returns severity, rule, focus, detail (one row per problem).",
+      "// One query per business rule; each returns severity, rule, focus, detail, evidence (one row per problem).",
+      "// evidence is a list of the keys of the other records the rule matched (the timing constraint, the subject, ...).",
       "// Reference nodes (states, statuses, code lists) are matched by code; see cypher/reference-codes.csv.",
       "// Pass the evaluation date as the parameter $asOf (a date), e.g. with cypher/run_checks.py --as-of 2026-11-27.", ""]
 for r in rules:
     header = f"'{r['severity']}' AS severity, '{r['id']}' AS rule, "
-    cy += [f"// {r['id']}: {r['title']}", r["cypher"].strip().replace("{header}", header) + ";", ""]
+    ev = r["evidence"].strip()
+    evidence = ",\n       " + ("[]" if ev == "[]" else f"[ek IN {ev} WHERE ek IS NOT NULL]") + " AS evidence"
+    cy += [f"// {r['id']}: {r['title']}", r["cypher"].strip().replace("{header}", header) + evidence + ";", ""]
 (ROOT / "cypher" / "checks.cypher").write_text("\n".join(cy))
 print(f"{len(rules)} rules -> rules/rules-shacl.ttl, cypher/checks.cypher")

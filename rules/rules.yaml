@@ -2,6 +2,9 @@
 # Each rule is defined once here with an ID, severity and message, plus two implementations:
 #   sparql: runs as SHACL-SPARQL over the RDF model and data ($this = the focus node; ct:AsOf ct:asOfDate = today)
 #   cypher: runs in the graph database (ArcadeDB) over loaded data ({header} becomes the severity and rule columns; $asOf = today)
+#   evidence: a Cypher list of the keys of the other records the rule matched, evaluated in the scope of the final RETURN
+#             (build_rules.py appends it as the evidence column; nulls are dropped; '[]' when there is nothing beyond the focus).
+#             Apps store each result as a finding keyed by rule + focus and link it to these records.
 # Never edit rules/rules-shacl.ttl or cypher/checks.cypher by hand: run `python rules/build_rules.py`.
 # rules/run_parity.py checks that both implementations flag the same things on the same test files.
 # Study day convention: ct:studyDay = days from the subject's anchor visit (anchor = 0, negative before).
@@ -17,6 +20,7 @@ rules:
     SELECT $this ?t ?e ?l WHERE {
         $this ct:targetOffsetDays ?t ; ct:earliestOffsetDays ?e ; ct:latestOffsetDays ?l .
         FILTER (?e > ?t || ?l < ?t) }
+  evidence: '[]'
   cypher: |
     MATCH (t:TimingConstraint)
     WHERE t.earliestOffsetDays > t.targetOffsetDays OR t.latestOffsetDays < t.targetOffsetDays
@@ -32,6 +36,7 @@ rules:
     SELECT $this ?v ?r WHERE {
         $this ct:constrains ?v ; ct:relativeTo ?r .
         ?v ct:inProtocolVersion ?p1 . ?r ct:inProtocolVersion ?p2 . FILTER (?p1 != ?p2) }
+  evidence: '[v.key, r.key, p1.key, p2.key]'
   cypher: |
     MATCH (t:TimingConstraint)-[:CONSTRAINS]->(v)-[:IN_PROTOCOL_VERSION]->(p1),
           (t)-[:RELATIVE_TO]->(r)-[:IN_PROTOCOL_VERSION]->(p2)
@@ -48,6 +53,7 @@ rules:
         $this ct:visitType ct:VisitScheduled ; ct:oid ?oid .
         FILTER NOT EXISTS { $this ct:isAnchor true }
         FILTER NOT EXISTS { ?t ct:constrains $this } }
+  evidence: '[]'
   cypher: |
     MATCH (v:PlannedVisit)-[:VISIT_TYPE]->(:VisitType {code: 'VISIT_SCHEDULED'})
     WHERE coalesce(v.isAnchor, false) = false AND NOT EXISTS { MATCH (:TimingConstraint)-[:CONSTRAINS]->(v) }
@@ -62,6 +68,7 @@ rules:
     SELECT DISTINCT $this WHERE {
         ?v ct:inProtocolVersion $this ; ct:visitType ct:VisitScheduled .
         FILTER NOT EXISTS { ?a ct:inProtocolVersion $this ; ct:isAnchor true } }
+  evidence: '[]'
   cypher: |
     MATCH (v:PlannedVisit)-[:IN_PROTOCOL_VERSION]->(p:ProtocolVersion), (v)-[:VISIT_TYPE]->(:VisitType {code: 'VISIT_SCHEDULED'})
     WHERE NOT EXISTS { MATCH (a:PlannedVisit)-[:IN_PROTOCOL_VERSION]->(p) WHERE a.isAnchor = true }
@@ -75,6 +82,7 @@ rules:
   message: Activity is defined but not scheduled at any visit.
   sparql: |
     SELECT $this WHERE { $this a ct:PlannedActivity . FILTER NOT EXISTS { ?sa ct:ofActivity $this } }
+  evidence: '[]'
   cypher: |
     MATCH (a:PlannedActivity) WHERE NOT EXISTS { MATCH (:ScheduledActivity)-[:OF_ACTIVITY]->(a) }
     RETURN {header}coalesce(a.key, a.sourceRef) AS focus, coalesce(a.name, '') AS detail
@@ -86,6 +94,7 @@ rules:
   message: Form has no item groups with items, so nothing can be collected on it.
   sparql: |
     SELECT $this WHERE { $this a ct:FormDefinition . FILTER NOT EXISTS { $this ct:hasItemGroup/ct:hasItemRef ?r } }
+  evidence: '[]'
   cypher: |
     MATCH (f:FormDefinition) WHERE NOT EXISTS { MATCH (f)-[:HAS_ITEM_GROUP]->()-[:HAS_ITEM_REF]->() }
     RETURN {header}coalesce(f.key, f.sourceRef) AS focus, f.oid AS detail
@@ -100,6 +109,7 @@ rules:
     SELECT $this ?d WHERE {
         $this ct:forSubject ?s ; ct:visitDate ?d .
         FILTER NOT EXISTS { ?c ct:consentOf ?s ; ct:signedOn ?sd . FILTER (?sd <= ?d) } }
+  evidence: '[s.key]'
   cypher: |
     MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s)
     WHERE o.visitDate IS NOT NULL
@@ -117,6 +127,7 @@ rules:
         ?o ct:forSubject $this ; ct:visitDate ?d . FILTER (?d >= ?ef)
         FILTER NOT EXISTS { ?c ct:consentOf $this ; ct:consentedVersion ?cv .
                             FILTER (?cv = ?pv || EXISTS { ?cv ct:supersedes+ ?pv }) } }
+  evidence: '[pv.key]'
   cypher: |
     MATCH (s:StudySubject)-[:IN_STUDY]->(:Study)-[:HAS_PROTOCOL_VERSION]->(pv:ProtocolVersion)
     WHERE pv.effectiveFrom IS NOT NULL
@@ -134,6 +145,7 @@ rules:
     SELECT $this WHERE {
         $this ct:subjectStatus ?st . FILTER (?st IN (ct:SubjectEnrolled, ct:SubjectCompleted))
         FILTER NOT EXISTS { $this ct:assignedArm ?a } }
+  evidence: '[]'
   cypher: |
     MATCH (s:StudySubject)-[:SUBJECT_STATUS]->(st)
     WHERE st.code IN ['ENROLLED', 'COMPLETED'] AND NOT EXISTS { MATCH (s)-[:ASSIGNED_ARM]->() }
@@ -148,6 +160,7 @@ rules:
     SELECT $this ?oid WHERE {
         $this ct:subjectStatus ct:SubjectScreenFailed .
         ?o ct:forSubject $this ; ct:occurrenceOf ?v . ?v ct:inEpoch/ct:epochType ct:EpochTreatment ; ct:oid ?oid }
+  evidence: '[o.key, v.key]'
   cypher: |
     MATCH (s:StudySubject)-[:SUBJECT_STATUS]->(:SubjectStatus {code: 'SCREEN_FAILED'}),
           (o:VisitOccurrence)-[:FOR_SUBJECT]->(s), (o)-[:OCCURRENCE_OF]->(v)-[:IN_EPOCH]->()-[:EPOCH_TYPE]->(:EpochType {code: 'TREATMENT'})
@@ -168,11 +181,12 @@ rules:
         { ?o2 ct:forSubject ?s ; ct:occurrenceOf ?r ; ct:studyDay ?base . FILTER NOT EXISTS { ?r ct:isAnchor true } }
         BIND (?sd - ?base AS ?day)
         FILTER (?day < ?e || ?day > ?l) }
+  evidence: '[s.key, t.key, r.key, o2.key]'
   cypher: |
     MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s), (o)-[:OCCURRENCE_OF]->(v)<-[:CONSTRAINS]-(t:TimingConstraint)-[:RELATIVE_TO]->(r)
     WHERE o.studyDay IS NOT NULL
     OPTIONAL MATCH (o2:VisitOccurrence)-[:FOR_SUBJECT]->(s) WHERE (o2)-[:OCCURRENCE_OF]->(r) AND o2.studyDay IS NOT NULL
-    WITH o, t, CASE WHEN coalesce(r.isAnchor, false) THEN 0 ELSE o2.studyDay END AS base
+    WITH o, s, t, r, o2, CASE WHEN coalesce(r.isAnchor, false) THEN 0 ELSE o2.studyDay END AS base
     WHERE base IS NOT NULL AND (o.studyDay - base < t.earliestOffsetDays OR o.studyDay - base > t.latestOffsetDays)
     RETURN DISTINCT {header}coalesce(o.key, o.sourceRef) AS focus,
            'day ' + toString(o.studyDay - base) + ', window ' + toString(t.earliestOffsetDays) + '..' + toString(t.latestOffsetDays) AS detail
@@ -192,12 +206,13 @@ rules:
         BIND (?sd - ?base AS ?day)
         FILTER (?day < ?e || ?day > ?l)
         FILTER NOT EXISTS { ?dev ct:relatedVisit $this ; ct:deviationCategory ct:DevVisitWindow } }
+  evidence: '[s.key, t.key, r.key, o2.key]'
   cypher: |
     MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s), (o)-[:OCCURRENCE_OF]->(v)<-[:CONSTRAINS]-(t:TimingConstraint)-[:RELATIVE_TO]->(r)
     WHERE o.studyDay IS NOT NULL
       AND NOT EXISTS { MATCH (d:ProtocolDeviation)-[:RELATED_VISIT]->(o), (d)-[:DEVIATION_CATEGORY]->(:DeviationCategory {code: 'DEV_VISIT_WINDOW'}) }
     OPTIONAL MATCH (o2:VisitOccurrence)-[:FOR_SUBJECT]->(s) WHERE (o2)-[:OCCURRENCE_OF]->(r) AND o2.studyDay IS NOT NULL
-    WITH o, t, CASE WHEN coalesce(r.isAnchor, false) THEN 0 ELSE o2.studyDay END AS base
+    WITH o, s, t, r, o2, CASE WHEN coalesce(r.isAnchor, false) THEN 0 ELSE o2.studyDay END AS base
     WHERE base IS NOT NULL AND (o.studyDay - base < t.earliestOffsetDays OR o.studyDay - base > t.latestOffsetDays)
     RETURN DISTINCT {header}coalesce(o.key, o.sourceRef) AS focus,
            'day ' + toString(o.studyDay - base) + ', window ' + toString(t.earliestOffsetDays) + '..' + toString(t.latestOffsetDays) + ', no deviation' AS detail
@@ -220,6 +235,7 @@ rules:
         FILTER (?days > ?l)
         FILTER NOT EXISTS { ?o ct:forSubject $this ; ct:occurrenceOf/ct:oid ?oid }
         FILTER NOT EXISTS { ?dev ct:deviationOf $this ; ct:deviationCategory ct:DevMissedVisit ; ct:relatedPlannedVisit/ct:oid ?oid } }
+  evidence: '[v.key, t.key, pv.key]'
   cypher: |
     MATCH (s:StudySubject)-[:SUBJECT_STATUS]->(:SubjectStatus {code: 'ENROLLED'}),
           (c:InformedConsent)-[:CONSENT_OF]->(s), (c)-[:CONSENTED_VERSION]->(pv)
@@ -229,7 +245,7 @@ rules:
           (t:TimingConstraint)-[:CONSTRAINS]->(v), (t)-[:RELATIVE_TO]->(r)
     WHERE r.isAnchor = true
       AND NOT EXISTS { MATCH (v)-[:FOR_ARM]->(arm) WHERE NOT (s)-[:ASSIGNED_ARM]->(arm) }
-    WITH s, v, t, duration.inDays(s.referenceStartDate, coalesce($asOf, date())).days AS days
+    WITH s, v, t, pv, duration.inDays(s.referenceStartDate, coalesce($asOf, date())).days AS days
     WHERE days > t.latestOffsetDays
       AND NOT EXISTS { MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s), (o)-[:OCCURRENCE_OF]->(pvx) WHERE pvx.oid = v.oid }
       AND NOT EXISTS { MATCH (d:ProtocolDeviation)-[:DEVIATION_OF]->(s), (d)-[:DEVIATION_CATEGORY]->(:DeviationCategory {code: 'DEV_MISSED_VISIT'}),
@@ -245,6 +261,7 @@ rules:
     SELECT $this ?oid WHERE {
         $this ct:forSubject ?s ; ct:occurrenceOf ?v . ?v ct:oid ?oid ; ct:forArm ?x .
         ?s ct:assignedArm ?arm . FILTER NOT EXISTS { ?v ct:forArm ?arm } }
+  evidence: '[s.key, v.key, arm.key]'
   cypher: |
     MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (o)-[:OCCURRENCE_OF]->(v)
     WHERE EXISTS { MATCH (v)-[:FOR_ARM]->() } AND NOT (v)-[:FOR_ARM]->(arm)
@@ -259,6 +276,7 @@ rules:
     SELECT $this ?d ?w WHERE {
         $this ct:forSubject ?s ; ct:visitDate ?d ; ct:occurrenceOf ?v . ?s ct:withdrawnOn ?w . FILTER (?d > ?w)
         FILTER NOT EXISTS { ?v ct:visitType ?vt . FILTER (?vt IN (ct:VisitEarlyTermination, ct:VisitFollowUp)) } }
+  evidence: '[s.key, v.key]'
   cypher: |
     MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s), (o)-[:OCCURRENCE_OF]->(v)
     WHERE s.withdrawnOn IS NOT NULL AND o.visitDate > s.withdrawnOn
@@ -275,6 +293,7 @@ rules:
         $this ct:forSubject ?s ; ct:occurrenceOf ?v ; ct:key ?k . ?v ct:oid ?oid .
         FILTER NOT EXISTS { ?v ct:repeating true }
         ?o2 ct:forSubject ?s ; ct:occurrenceOf ?v ; ct:key ?k2 . FILTER (?k2 < ?k) }
+  evidence: '[o2.key, v.key]'
   cypher: |
     MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s), (o)-[:OCCURRENCE_OF]->(v),
           (o2:VisitOccurrence)-[:FOR_SUBJECT]->(s)
@@ -291,6 +310,7 @@ rules:
     SELECT $this ?foid WHERE {
         $this ct:visitStatus ct:VisitCompleted ; ct:occurrenceOf ?v . ?v ct:expectsForm ?f . ?f ct:oid ?foid .
         FILTER NOT EXISTS { ?fi ct:collectedAt $this ; ct:instanceOf ?f } }
+  evidence: '[v.key, f.key]'
   cypher: |
     MATCH (o:VisitOccurrence)-[:VISIT_STATUS]->(:VisitStatus {code: 'VISIT_COMPLETED'}), (o)-[:OCCURRENCE_OF]->(v)-[:EXPECTS_FORM]->(f)
     WHERE NOT EXISTS { MATCH (fi:FormInstance)-[:COLLECTED_AT]->(o) WHERE (fi)-[:INSTANCE_OF]->(f) }
@@ -305,6 +325,7 @@ rules:
     SELECT $this ?ioid WHERE {
         $this ct:instanceOf ?f . ?f ct:hasItemGroup/ct:hasItemRef ?r . ?r ct:mandatory true ; ct:refersTo ?i . ?i ct:oid ?ioid .
         FILTER NOT EXISTS { $this ct:hasItemValue ?iv . ?iv ct:valueFor ?i ; ct:value ?val . FILTER (STRLEN(?val) > 0) } }
+  evidence: '[f.key, r.key, i.key]'
   cypher: |
     MATCH (fi:FormInstance)-[:INSTANCE_OF]->(f)-[:HAS_ITEM_GROUP]->()-[:HAS_ITEM_REF]->(r)-[:REFERS_TO]->(i)
     WHERE r.mandatory = true
@@ -321,6 +342,7 @@ rules:
         $this ct:valueFor ?i ; ct:value ?val . FILTER (STRLEN(?val) > 0)
         ?i ct:usesCodeList ?cl .
         FILTER NOT EXISTS { ?cl ct:hasCodeListItem ?ci . ?ci ct:codedValue ?cv . FILTER (STR(?cv) = STR(?val)) } }
+  evidence: '[i.key, cl.key]'
   cypher: |
     MATCH (iv:ItemValue)-[:VALUE_FOR]->(i)-[:USES_CODE_LIST]->(cl)
     WHERE size(coalesce(iv.value, '')) > 0
@@ -339,6 +361,7 @@ rules:
         OPTIONAL { ?i ct:rangeLow ?lo } OPTIONAL { ?i ct:rangeHigh ?hi }
         BIND (xsd:decimal(?val) AS ?n)
         FILTER (BOUND(?n) && ((BOUND(?lo) && ?n < ?lo) || (BOUND(?hi) && ?n > ?hi))) }
+  evidence: '[i.key]'
   cypher: |
     MATCH (iv:ItemValue)-[:VALUE_FOR]->(i)-[:DATA_TYPE]->(dt)
     WHERE dt.code IN ['integer', 'float'] AND toFloat(iv.value) IS NOT NULL
@@ -354,6 +377,7 @@ rules:
     SELECT $this WHERE {
         $this ct:transactionType ?tx . FILTER (?tx IN (ct:TxUpdate, ct:TxRemove))
         FILTER NOT EXISTS { $this ct:reasonForChange ?r . FILTER (STRLEN(?r) > 0) } }
+  evidence: '[]'
   cypher: |
     MATCH (a:AuditRecord)-[:TRANSACTION_TYPE]->(tx)
     WHERE tx.code IN ['Update', 'Remove'] AND size(coalesce(a.reasonForChange, '')) = 0
@@ -370,6 +394,7 @@ rules:
         ct:AsOf ct:asOfDate ?today . FILTER (?today >= ?d)
         BIND (xsd:integer(REPLACE(STR(?today - ?d), "[^0-9]", "")) AS ?days)
         FILTER (?days > 30) }
+  evidence: '[]'
   cypher: |
     MATCH (q:DataQuery)-[:QUERY_STATUS]->(:QueryStatus {code: 'QUERY_OPEN'})
     WITH q, duration.inDays(q.openedOn, coalesce($asOf, date())).days AS days
@@ -387,6 +412,7 @@ rules:
         $this ct:forSubject ?s ; ct:visitDate ?d .
         FILTER NOT EXISTS { ?c ct:consentOf ?s ; ct:signedOn ?sd . FILTER (?sd <= ?d) }
         FILTER NOT EXISTS { ?dev ct:relatedVisit $this ; ct:deviationCategory ct:DevConsent } }
+  evidence: '[s.key]'
   cypher: |
     MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s)
     WHERE o.visitDate IS NOT NULL
@@ -401,6 +427,7 @@ rules:
   message: Deviation has not been classified as important or not important.
   sparql: |
     SELECT $this WHERE { $this a ct:ProtocolDeviation . FILTER NOT EXISTS { $this ct:deviationClass ?c } }
+  evidence: '[]'
   cypher: |
     MATCH (d:ProtocolDeviation) WHERE NOT EXISTS { MATCH (d)-[:DEVIATION_CLASS]->() }
     RETURN {header}coalesce(d.key, d.sourceRef) AS focus, coalesce(d.text, '') AS detail
@@ -412,6 +439,7 @@ rules:
   message: Deviation was reported on {?r}, before it happened on {?o}.
   sparql: |
     SELECT $this ?r ?o WHERE { $this ct:reportedOn ?r ; ct:occurredOn ?o . FILTER (?r < ?o) }
+  evidence: '[]'
   cypher: |
     MATCH (d:ProtocolDeviation) WHERE d.reportedOn < d.occurredOn
     RETURN {header}coalesce(d.key, d.sourceRef) AS focus, 'reported ' + toString(d.reportedOn) + ', happened ' + toString(d.occurredOn) AS detail
@@ -428,6 +456,7 @@ rules:
         ct:AsOf ct:asOfDate ?today . FILTER (?today >= ?r)
         BIND (xsd:integer(REPLACE(STR(?today - ?r), "[^0-9]", "")) AS ?days)
         FILTER (?days > 30) }
+  evidence: '[]'
   cypher: |
     MATCH (d:ProtocolDeviation)-[:DEVIATION_CLASS]->(:DeviationClass {code: 'IMPORTANT'})
     WHERE d.reportedOn IS NOT NULL AND d.resolvedOn IS NULL
@@ -445,6 +474,7 @@ rules:
         $this ct:deviationCategory ct:DevVisitWindow ; ct:relatedVisit ?o . ?o ct:studyDay ?d ; ct:occurrenceOf ?v .
         ?t ct:constrains ?v ; ct:relativeTo/ct:isAnchor true ; ct:earliestOffsetDays ?e ; ct:latestOffsetDays ?l .
         FILTER (?d >= ?e && ?d <= ?l) }
+  evidence: '[o.key, t.key]'
   cypher: |
     MATCH (d:ProtocolDeviation)-[:DEVIATION_CATEGORY]->(:DeviationCategory {code: 'DEV_VISIT_WINDOW'}),
           (d)-[:RELATED_VISIT]->(o)-[:OCCURRENCE_OF]->(v)<-[:CONSTRAINS]-(t:TimingConstraint)-[:RELATIVE_TO]->(r)
@@ -461,6 +491,7 @@ rules:
     SELECT DISTINCT $this ?oid WHERE {
         $this ct:deviationCategory ct:DevMissedVisit ; ct:deviationOf ?s ; ct:relatedPlannedVisit/ct:oid ?oid .
         ?o ct:forSubject ?s ; ct:visitStatus ct:VisitCompleted ; ct:occurrenceOf/ct:oid ?oid }
+  evidence: '[s.key, pv.key, o.key]'
   cypher: |
     MATCH (d:ProtocolDeviation)-[:DEVIATION_CATEGORY]->(:DeviationCategory {code: 'DEV_MISSED_VISIT'}),
           (d)-[:DEVIATION_OF]->(s), (d)-[:RELATED_PLANNED_VISIT]->(pv)
@@ -478,6 +509,7 @@ rules:
     SELECT $this ?d WHERE {
         $this ct:experiencedBy ?s ; ct:startedOn ?d .
         FILTER NOT EXISTS { ?c ct:consentOf ?s ; ct:signedOn ?sd . FILTER (?sd <= ?d) } }
+  evidence: '[s.key]'
   cypher: |
     MATCH (a:AdverseEvent)-[:EXPERIENCED_BY]->(s)
     WHERE a.startedOn IS NOT NULL
@@ -491,6 +523,7 @@ rules:
   message: Adverse event ended on {?e}, before it started on {?d}.
   sparql: |
     SELECT $this ?d ?e WHERE { $this ct:startedOn ?d ; ct:endedOn ?e . FILTER (?e < ?d) }
+  evidence: '[]'
   cypher: |
     MATCH (a:AdverseEvent) WHERE a.endedOn < a.startedOn
     RETURN {header}coalesce(a.key, a.sourceRef) AS focus, toString(a.startedOn) + ' to ' + toString(a.endedOn) AS detail
@@ -506,6 +539,7 @@ rules:
         UNION
         { $this a ct:AdverseEvent . FILTER NOT EXISTS { $this ct:aeSeverity ?s } FILTER NOT EXISTS { $this ct:toxicityGrade ?g }
           BIND ("severity or grade" AS ?what) } }
+  evidence: '[]'
   cypher: |
     MATCH (a:AdverseEvent)
     WITH a, CASE WHEN EXISTS { MATCH (a)-[:CAUSALITY]->() } THEN [] ELSE ['causality'] END +
@@ -524,6 +558,7 @@ rules:
         ?b ct:experiencedBy ?s ; ct:preferredTerm ?t ; ct:startedOn ?d2 ; ct:key ?k2 . FILTER (?k2 < ?k)
         FILTER NOT EXISTS { $this ct:endedOn ?e . FILTER (?e < ?d2) }
         FILTER NOT EXISTS { ?b ct:endedOn ?e2 . FILTER (?e2 < ?d) } }
+  evidence: '[b.key, s.key]'
   cypher: |
     MATCH (a:AdverseEvent)-[:EXPERIENCED_BY]->(s)<-[:EXPERIENCED_BY]-(b:AdverseEvent)
     WHERE a.preferredTerm = b.preferredTerm AND b.key < a.key AND a.startedOn IS NOT NULL AND b.startedOn IS NOT NULL
@@ -541,6 +576,7 @@ rules:
         { $this ct:aeOutcome ?out1 . FILTER (?out1 IN (ct:OutRecovered, ct:OutSequelae, ct:OutFatal)) FILTER NOT EXISTS { $this ct:endedOn ?e } }
         UNION
         { $this ct:aeOutcome ?out2 ; ct:endedOn ?e2 . FILTER (?out2 IN (ct:OutNotRecovered, ct:OutRecovering)) } }
+  evidence: '[]'
   cypher: |
     MATCH (a:AdverseEvent)-[:AE_OUTCOME]->(out)
     WHERE (out.code IN ['RECOVERED', 'RECOVERED_SEQUELAE', 'FATAL'] AND a.endedOn IS NULL)
@@ -554,6 +590,7 @@ rules:
   message: Event is marked serious but no seriousness criterion is recorded.
   sparql: |
     SELECT $this WHERE { $this ct:serious true . FILTER NOT EXISTS { $this ct:seriousnessCriterion ?c } }
+  evidence: '[]'
   cypher: |
     MATCH (a:AdverseEvent) WHERE a.serious = true AND NOT EXISTS { MATCH (a)-[:SERIOUSNESS_CRITERION]->() }
     RETURN {header}coalesce(a.key, a.sourceRef) AS focus, coalesce(a.verbatimTerm, '') AS detail
@@ -567,6 +604,7 @@ rules:
     SELECT DISTINCT $this WHERE {
         $this ct:serious false .
         { $this ct:seriousnessCriterion ?c } UNION { $this ct:aeOutcome ct:OutFatal } }
+  evidence: '[]'
   cypher: |
     MATCH (a:AdverseEvent)
     WHERE a.serious = false AND (EXISTS { MATCH (a)-[:SERIOUSNESS_CRITERION]->() } OR EXISTS { MATCH (a)-[:AE_OUTCOME]->(:AeOutcome {code: 'FATAL'}) })
@@ -583,6 +621,7 @@ rules:
         { $this ct:aeOutcome ct:OutFatal . FILTER NOT EXISTS { $this ct:seriousnessCriterion ct:SerDeath } }
         UNION
         { $this ct:seriousnessCriterion ct:SerDeath . FILTER NOT EXISTS { $this ct:aeOutcome ct:OutFatal } } }
+  evidence: '[]'
   cypher: |
     MATCH (a:AdverseEvent)-[:AE_OUTCOME]->(out)
     WHERE a.serious = true
@@ -599,6 +638,7 @@ rules:
     SELECT DISTINCT $this WHERE {
         $this ct:subjectStatus ?st . FILTER (?st IN (ct:SubjectScreening, ct:SubjectEnrolled))
         ?a ct:experiencedBy $this ; ct:aeOutcome ct:OutFatal }
+  evidence: '[a.key]'
   cypher: |
     MATCH (a:AdverseEvent)-[:AE_OUTCOME]->(:AeOutcome {code: 'FATAL'}), (a)-[:EXPERIENCED_BY]->(s)-[:SUBJECT_STATUS]->(st)
     WHERE st.code IN ['SCREENING', 'ENROLLED']
@@ -613,6 +653,7 @@ rules:
     SELECT $this ?d ?e WHERE {
         $this ct:forSubject ?s ; ct:visitDate ?d .
         ?a ct:experiencedBy ?s ; ct:aeOutcome ct:OutFatal ; ct:endedOn ?e . FILTER (?d > ?e) }
+  evidence: '[a.key, s.key]'
   cypher: |
     MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s)<-[:EXPERIENCED_BY]-(a:AdverseEvent)-[:AE_OUTCOME]->(:AeOutcome {code: 'FATAL'})
     WHERE o.visitDate > a.endedOn
@@ -629,6 +670,7 @@ rules:
   message: Serious event has no date the site became aware, so reporting timeliness can't be checked.
   sparql: |
     SELECT $this WHERE { $this ct:serious true . FILTER NOT EXISTS { $this ct:awareOn ?d } }
+  evidence: '[]'
   cypher: |
     MATCH (a:AdverseEvent) WHERE a.serious = true AND a.awareOn IS NULL
     RETURN {header}coalesce(a.key, a.sourceRef) AS focus, coalesce(a.verbatimTerm, '') AS detail
@@ -644,6 +686,7 @@ rules:
         ct:AsOf ct:asOfDate ?today . FILTER (?today > ?aw)
         BIND (xsd:integer(REPLACE(STR(?today - ?aw), "[^0-9]", "")) AS ?days) FILTER (?days > 1)
         FILTER NOT EXISTS { ?r ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor } }
+  evidence: '[]'
   cypher: |
     MATCH (a:AdverseEvent) WHERE a.serious = true AND a.awareOn IS NOT NULL
       AND NOT EXISTS { MATCH (r:SafetyReport)-[:REPORT_OF]->(a), (r)-[:REPORT_RECIPIENT]->(:ReportRecipient {code: 'RECIPIENT_SPONSOR'}) }
@@ -662,11 +705,12 @@ rules:
         ?r ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?sub . FILTER (?sub > ?aw)
         FILTER NOT EXISTS { ?r2 ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?sub2 . FILTER (?sub2 < ?sub) }
         BIND (xsd:integer(REPLACE(STR(?sub - ?aw), "[^0-9]", "")) AS ?days) FILTER (?days > 1) }
+  evidence: 'reports'
   cypher: |
     MATCH (r:SafetyReport)-[:REPORT_OF]->(a:AdverseEvent), (r)-[:REPORT_RECIPIENT]->(:ReportRecipient {code: 'RECIPIENT_SPONSOR'})
     WHERE a.serious = true AND a.awareOn IS NOT NULL
-    WITH a, min(r.submittedOn) AS first
-    WITH a, duration.inDays(a.awareOn, first).days AS days WHERE days > 1
+    WITH a, min(r.submittedOn) AS first, collect(r.key) AS reports
+    WITH a, reports, duration.inDays(a.awareOn, first).days AS days WHERE days > 1
     RETURN {header}coalesce(a.key, a.sourceRef) AS focus, toString(days) + ' days from awareness to sponsor' AS detail
 - id: sae-late-no-deviation
   title: Late serious event report with no safety-reporting deviation recorded
@@ -681,11 +725,12 @@ rules:
         FILTER NOT EXISTS { ?r2 ct:reportOf $this ; ct:reportRecipient ct:RecipientSponsor ; ct:submittedOn ?sub2 . FILTER (?sub2 < ?sub) }
         BIND (xsd:integer(REPLACE(STR(?sub - ?aw), "[^0-9]", "")) AS ?days) FILTER (?days > 1)
         FILTER NOT EXISTS { ?dev ct:relatedAdverseEvent $this ; ct:deviationCategory ct:DevSafetyReporting } }
+  evidence: 'reports'
   cypher: |
     MATCH (r:SafetyReport)-[:REPORT_OF]->(a:AdverseEvent), (r)-[:REPORT_RECIPIENT]->(:ReportRecipient {code: 'RECIPIENT_SPONSOR'})
     WHERE a.serious = true AND a.awareOn IS NOT NULL
-    WITH a, min(r.submittedOn) AS first
-    WITH a, duration.inDays(a.awareOn, first).days AS days
+    WITH a, min(r.submittedOn) AS first, collect(r.key) AS reports
+    WITH a, reports, duration.inDays(a.awareOn, first).days AS days
     WHERE days > 1
       AND NOT EXISTS { MATCH (d:ProtocolDeviation)-[:RELATED_ADVERSE_EVENT]->(a), (d)-[:DEVIATION_CATEGORY]->(:DeviationCategory {code: 'DEV_SAFETY_REPORTING'}) }
     RETURN {header}coalesce(a.key, a.sourceRef) AS focus, toString(days) + ' days to sponsor, no deviation' AS detail
@@ -699,6 +744,7 @@ rules:
     SELECT $this WHERE {
         $this ct:serious true ; ct:causality ?c . FILTER (?c IN (ct:CausPossible, ct:CausProbable, ct:CausDefinite, ct:CausRelated))
         FILTER NOT EXISTS { $this ct:expected ?x } }
+  evidence: '[]'
   cypher: |
     MATCH (a:AdverseEvent)-[:CAUSALITY]->(c)
     WHERE a.serious = true AND c.code IN ['POSSIBLE', 'PROBABLE', 'DEFINITE', 'RELATED'] AND a.expected IS NULL
@@ -721,10 +767,11 @@ rules:
         BIND (xsd:integer(REPLACE(STR(?today - ?clock), "[^0-9]", "")) AS ?days) FILTER (?days > ?limit)
         FILTER NOT EXISTS { ?r2 ct:reportOf $this ; ct:reportRecipient ct:RecipientRegulator ; ct:submittedOn ?s2 .
                             FILTER (?s2 <= ?clock || xsd:integer(REPLACE(STR(?s2 - ?clock), "[^0-9]", "")) <= ?limit) } }
+  evidence: 'reports'
   cypher: |
     MATCH (r:SafetyReport)-[:REPORT_OF]->(a:AdverseEvent)-[:CAUSALITY]->(c), (r)-[:REPORT_RECIPIENT]->(:ReportRecipient {code: 'RECIPIENT_SPONSOR'})
     WHERE a.serious = true AND a.expected = false AND c.code IN ['POSSIBLE', 'PROBABLE', 'DEFINITE', 'RELATED']
-    WITH a, min(r.submittedOn) AS clock,
+    WITH a, min(r.submittedOn) AS clock, collect(r.key) AS reports,
          CASE WHEN EXISTS { MATCH (a)-[:SERIOUSNESS_CRITERION]->(sc) WHERE sc.code IN ['SER_DEATH', 'SER_LIFE_THREATENING'] } THEN 7 ELSE 15 END AS limit
     WHERE duration.inDays(clock, coalesce($asOf, date())).days > limit
       AND NOT EXISTS { MATCH (r2:SafetyReport)-[:REPORT_OF]->(a), (r2)-[:REPORT_RECIPIENT]->(:ReportRecipient {code: 'RECIPIENT_REGULATOR'})
@@ -742,6 +789,7 @@ rules:
     SELECT DISTINCT $this WHERE {
         ?study ct:hasArm $this ; ct:hasArm ?other . ?reg ct:regimenForArm ?other .
         FILTER NOT EXISTS { ?r ct:regimenForArm $this } }
+  evidence: '[study.key]'
   cypher: |
     MATCH (study:Study)-[:HAS_ARM]->(a:Arm)
     WHERE NOT EXISTS { MATCH (:DosingRegimen)-[:REGIMEN_FOR_ARM]->(a) }
@@ -757,6 +805,7 @@ rules:
     SELECT $this ?d WHERE {
         $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:doseStartOn ?d .
         FILTER NOT EXISTS { ?c ct:consentOf ?s ; ct:signedOn ?sd . FILTER (?sd <= ?d) } }
+  evidence: '[s.key]'
   cypher: |
     MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'})
     WHERE d.doseStartOn IS NOT NULL AND NOT EXISTS { MATCH (c:InformedConsent)-[:CONSENT_OF]->(s) WHERE c.signedOn <= d.doseStartOn }
@@ -769,6 +818,7 @@ rules:
   message: Dose given to a subject who has no assigned arm.
   sparql: |
     SELECT $this WHERE { $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s . FILTER NOT EXISTS { ?s ct:assignedArm ?a } }
+  evidence: '[s.key]'
   cypher: |
     MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'})
     WHERE NOT EXISTS { MATCH (s)-[:ASSIGNED_ARM]->() }
@@ -785,6 +835,7 @@ rules:
         ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
             FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
         FILTER NOT EXISTS { ?rb ct:regimenForArm ?arm ; ct:regimenInVersion ?pv ; ct:regimenProduct ?p } }
+  evidence: '[s.key, arm.key, reg.key, pv.key, p.key]'
   cypher: |
     MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'}), (d)-[:PRODUCT_GIVEN]->(p)
     MATCH (arm)<-[:REGIMEN_FOR_ARM]-(reg:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv)
@@ -805,6 +856,7 @@ rules:
             FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
         FILTER NOT EXISTS { ?rb ct:regimenForArm ?arm ; ct:regimenInVersion ?pv ; ct:regimenProduct ?p }
         FILTER NOT EXISTS { ?dev ct:relatedDose $this ; ct:deviationCategory ct:DevStudyDrug } }
+  evidence: '[s.key, arm.key, reg.key, pv.key, p.key]'
   cypher: |
     MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'}), (d)-[:PRODUCT_GIVEN]->(p)
     MATCH (arm)<-[:REGIMEN_FOR_ARM]-(reg:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv)
@@ -825,6 +877,7 @@ rules:
         ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
             FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
         ?reg ct:regimenProduct ?p ; ct:plannedDose ?plan ; ct:doseUnit ?ru . FILTER (?u = ?ru && ?amt > ?plan) }
+  evidence: '[s.key, reg.key, pv.key]'
   cypher: |
     MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'}), (d)-[:PRODUCT_GIVEN]->(p)
     MATCH (arm)<-[:REGIMEN_FOR_ARM]-(reg:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv)
@@ -846,6 +899,7 @@ rules:
         ?reg ct:regimenProduct ?p ; ct:plannedDose ?plan ; ct:doseUnit ?ru . FILTER (?u = ?ru && ?amt < ?plan)
         FILTER NOT EXISTS { ?ae ct:experiencedBy ?s ; ct:actionTaken ct:ActReduced ; ct:startedOn ?as . FILTER (?as <= ?d) }
         FILTER NOT EXISTS { ?dev ct:relatedDose $this ; ct:deviationCategory ct:DevStudyDrug } }
+  evidence: '[s.key, reg.key, pv.key]'
   cypher: |
     MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'}), (d)-[:PRODUCT_GIVEN]->(p)
     MATCH (arm)<-[:REGIMEN_FOR_ARM]-(reg:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv)
@@ -867,6 +921,7 @@ rules:
         ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
             FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
         ?reg ct:regimenProduct ?p ; ct:plannedDose ?plan ; ct:doseUnit ?ru . FILTER (?u != ?ru) }
+  evidence: '[s.key, reg.key, pv.key]'
   cypher: |
     MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'}), (d)-[:PRODUCT_GIVEN]->(p)
     MATCH (arm)<-[:REGIMEN_FOR_ARM]-(reg:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv)
@@ -882,6 +937,7 @@ rules:
   message: Dose ended on {?e}, before it started on {?d}.
   sparql: |
     SELECT $this ?d ?e WHERE { $this ct:doseStartOn ?d ; ct:doseEndOn ?e . FILTER (?e < ?d) }
+  evidence: '[]'
   cypher: |
     MATCH (d:DoseAdministration) WHERE d.doseEndOn < d.doseStartOn
     RETURN {header}coalesce(d.key, d.sourceRef) AS focus, toString(d.doseStartOn) + ' to ' + toString(d.doseEndOn) AS detail
@@ -897,6 +953,7 @@ rules:
         ?b ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:productGiven ?p ; ct:doseStartOn ?d2 ; ct:key ?k2 . FILTER (?k2 < ?k)
         FILTER NOT EXISTS { $this ct:doseEndOn ?e . FILTER (?e < ?d2) }
         FILTER NOT EXISTS { ?b ct:doseEndOn ?e2 . FILTER (?e2 < ?d) } }
+  evidence: '[b.key]'
   cypher: |
     MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s)<-[:DOSED_SUBJECT]-(b:DoseAdministration), (d)-[:PRODUCT_GIVEN]->(p)<-[:PRODUCT_GIVEN]-(b),
           (d)-[:DOSE_STATUS]->(g:DoseStatus {code: 'DOSE_GIVEN'})<-[:DOSE_STATUS]-(b)
@@ -910,6 +967,7 @@ rules:
   message: Dose due on {?d} was not given and no reason is recorded.
   sparql: |
     SELECT $this ?d WHERE { $this ct:doseStatus ct:DoseNotGiven ; ct:doseStartOn ?d . FILTER NOT EXISTS { $this ct:doseReason ?r . FILTER (STRLEN(?r) > 0) } }
+  evidence: '[]'
   cypher: |
     MATCH (d:DoseAdministration)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_NOT_GIVEN'}) WHERE size(coalesce(d.doseReason, '')) = 0
     RETURN {header}coalesce(d.key, d.sourceRef) AS focus, 'not given ' + toString(d.doseStartOn) AS detail
@@ -923,6 +981,7 @@ rules:
     SELECT DISTINCT $this ?e ?w WHERE {
         $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:doseStartOn ?d . ?s ct:withdrawnOn ?w .
         OPTIONAL { $this ct:doseEndOn ?end } BIND (IF(BOUND(?end), ?end, ?d) AS ?e) FILTER (?e > ?w) }
+  evidence: '[s.key]'
   cypher: |
     MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'})
     WHERE coalesce(d.doseEndOn, d.doseStartOn) > s.withdrawnOn
@@ -937,6 +996,7 @@ rules:
     SELECT DISTINCT $this ?e ?x WHERE {
         $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:doseStartOn ?d . ?a ct:experiencedBy ?s ; ct:aeOutcome ct:OutFatal ; ct:endedOn ?x .
         OPTIONAL { $this ct:doseEndOn ?end } BIND (IF(BOUND(?end), ?end, ?d) AS ?e) FILTER (?e > ?x) }
+  evidence: '[a.key, s.key]'
   cypher: |
     MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s)<-[:EXPERIENCED_BY]-(a:AdverseEvent)-[:AE_OUTCOME]->(:AeOutcome {code: 'FATAL'}), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'})
     WHERE coalesce(d.doseEndOn, d.doseStartOn) > a.endedOn
@@ -951,6 +1011,7 @@ rules:
     SELECT DISTINCT $this ?d ?x WHERE {
         $this ct:doseStatus ct:DoseGiven ; ct:dosedSubject ?s ; ct:doseStartOn ?d .
         ?a ct:experiencedBy ?s ; ct:actionTaken ct:ActWithdrawn ; ct:endedOn ?x . FILTER (?d > ?x) }
+  evidence: '[a.key, s.key]'
   cypher: |
     MATCH (d:DoseAdministration)-[:DOSED_SUBJECT]->(s)<-[:EXPERIENCED_BY]-(a:AdverseEvent)-[:ACTION_TAKEN]->(:ActionTaken {code: 'DRUG_WITHDRAWN'}), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'})
     WHERE d.doseStartOn > a.endedOn
@@ -965,6 +1026,7 @@ rules:
     SELECT DISTINCT $this ?e ?x WHERE {
         $this ct:doseStatus ct:DoseGiven ; ct:fromKit ?k ; ct:doseStartOn ?d . ?k ct:expiresOn ?x .
         OPTIONAL { $this ct:doseEndOn ?end } BIND (IF(BOUND(?end), ?end, ?d) AS ?e) FILTER (?e > ?x) }
+  evidence: '[k.key]'
   cypher: |
     MATCH (d:DoseAdministration)-[:FROM_KIT]->(k), (d)-[:DOSE_STATUS]->(:DoseStatus {code: 'DOSE_GIVEN'})
     WHERE coalesce(d.doseEndOn, d.doseStartOn) > k.expiresOn
@@ -977,6 +1039,7 @@ rules:
   message: Kit was dispensed on {?d} but expired on {?x}.
   sparql: |
     SELECT $this ?d ?x WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d . $this ct:expiresOn ?x . FILTER (?d > ?x) }
+  evidence: '[r.key]'
   cypher: |
     MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'})
     WHERE r.recordedOn > k.expiresOn
@@ -990,6 +1053,7 @@ rules:
   sparql: |
     SELECT $this ?d ?q WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d . $this ct:quarantinedOn ?q . FILTER (?d >= ?q)
         FILTER NOT EXISTS { $this ct:releasedOn ?rel . FILTER (?rel <= ?d) } }
+  evidence: '[r.key]'
   cypher: |
     MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'})
     WHERE r.recordedOn >= k.quarantinedOn AND (k.releasedOn IS NULL OR k.releasedOn > r.recordedOn)
@@ -1003,9 +1067,10 @@ rules:
   sparql: |
     SELECT DISTINCT $this WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:accountabilitySubject ?s1 .
         ?r2 ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:accountabilitySubject ?s2 . FILTER (?s1 != ?s2) }
+  evidence: 'subjectRecords'
   cypher: |
     MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'}), (r)-[:ACCOUNTABILITY_SUBJECT]->(s)
-    WITH k, collect(DISTINCT s.subjectKey) AS subjects WHERE size(subjects) > 1
+    WITH k, collect(DISTINCT s.subjectKey) AS subjects, collect(DISTINCT s.key) AS subjectRecords WHERE size(subjects) > 1
     RETURN {header}coalesce(k.key, k.sourceRef) AS focus, toString(size(subjects)) + ' subjects' AS detail
 - id: kit-dispensed-wrong-site
   title: Kit dispensed to a subject at another site
@@ -1015,6 +1080,7 @@ rules:
   message: Kit is held at {?h} but was dispensed to a subject enrolled at {?e}.
   sparql: |
     SELECT DISTINCT $this ?h ?e WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:accountabilitySubject ?s . $this ct:heldAt ?h . ?s ct:enrolledAt ?e . FILTER (?h != ?e) }
+  evidence: '[r.key, s.key]'
   cypher: |
     MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'}), (r)-[:ACCOUNTABILITY_SUBJECT]->(s)-[:ENROLLED_AT]->(e), (k)-[:HELD_AT]->(h)
     WHERE e <> h
@@ -1028,6 +1094,7 @@ rules:
   sparql: |
     SELECT $this ?d WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d .
         FILTER NOT EXISTS { ?x ct:recordOfKit $this ; ct:accountabilityType ct:AcctReceived ; ct:recordedOn ?rd . FILTER (?rd <= ?d) } }
+  evidence: '[r.key]'
   cypher: |
     MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'})
     WHERE NOT EXISTS { MATCH (x:AccountabilityRecord)-[:RECORD_OF_KIT]->(k) WHERE x.recordedOn <= r.recordedOn AND EXISTS { MATCH (x)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_RECEIVED'}) } }
@@ -1044,6 +1111,7 @@ rules:
         ?reg ct:regimenForArm ?arm ; ct:regimenInVersion ?pv . ?pv ct:effectiveFrom ?ef . FILTER (?ef <= ?d)
             FILTER NOT EXISTS { ?rx ct:regimenForArm ?arm ; ct:regimenInVersion/ct:effectiveFrom ?efx . FILTER (?efx <= ?d && ?efx > ?ef) }
         FILTER NOT EXISTS { ?rb ct:regimenForArm ?arm ; ct:regimenInVersion ?pv ; ct:regimenProduct ?p } }
+  evidence: '[r.key, s.key, reg.key]'
   cypher: |
     MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'}), (r)-[:ACCOUNTABILITY_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (k)-[:KIT_PRODUCT]->(p)
     MATCH (arm)<-[:REGIMEN_FOR_ARM]-(reg:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv)
@@ -1061,6 +1129,7 @@ rules:
     SELECT DISTINCT $this ?ud ?ur WHERE {
         ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:units ?ud .
         ?x ct:recordOfKit $this ; ct:accountabilityType ct:AcctReturned ; ct:units ?ur . FILTER (?ur > ?ud) }
+  evidence: '[r.key, x.key]'
   cypher: |
     MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'}), (x:AccountabilityRecord)-[:RECORD_OF_KIT]->(k), (x)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_RETURNED'})
     WHERE x.units > r.units
@@ -1074,6 +1143,7 @@ rules:
   sparql: |
     SELECT DISTINCT $this ?d WHERE { ?r ct:recordOfKit $this ; ct:accountabilityType ct:AcctDispensed ; ct:recordedOn ?d ; ct:accountabilitySubject ?s . ?s ct:subjectStatus ?st . FILTER (?st IN (ct:SubjectCompleted, ct:SubjectWithdrawn))
         FILTER NOT EXISTS { ?x ct:recordOfKit $this ; ct:accountabilityType ?t ; ct:accountabilitySubject ?s . FILTER (?t IN (ct:AcctReturned, ct:AcctLost)) } }
+  evidence: '[r.key, s.key]'
   cypher: |
     MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'}), (r)-[:ACCOUNTABILITY_SUBJECT]->(s)-[:SUBJECT_STATUS]->(st)
     WHERE st.code IN ['COMPLETED', 'WITHDRAWN']
@@ -1095,6 +1165,7 @@ rules:
         ?reg ct:unitsPerDay ?upd ; ct:minCompliancePercent ?lo ; ct:maxCompliancePercent ?hi ; ct:regimenProduct ?p . $this ct:kitProduct ?p .
         BIND (xsd:integer(REPLACE(STR(?rd - ?d), "[^0-9]", "")) AS ?days) BIND (100 * (?ud - ?ur) AS ?used) BIND (?days * ?upd AS ?due)
         FILTER (?used < ?lo * ?due || ?used > ?hi * ?due) }
+  evidence: '[r.key, x.key, reg.key]'
   cypher: |
     MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'}), (r)-[:ACCOUNTABILITY_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (k)-[:KIT_PRODUCT]->(p),
           (x:AccountabilityRecord)-[:RECORD_OF_KIT]->(k), (x)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_RETURNED'}), (x)-[:ACCOUNTABILITY_SUBJECT]->(s)
@@ -1123,6 +1194,7 @@ rules:
         BIND (xsd:integer(REPLACE(STR(?rd - ?d), "[^0-9]", "")) AS ?days) BIND (100 * (?ud - ?ur) AS ?used) BIND (?days * ?upd AS ?due)
         FILTER (?used < ?lo * ?due || ?used > ?hi * ?due)
         FILTER NOT EXISTS { ?dev ct:relatedKit $this ; ct:deviationCategory ct:DevStudyDrug } }
+  evidence: '[r.key, x.key, reg.key]'
   cypher: |
     MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'}), (r)-[:ACCOUNTABILITY_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (k)-[:KIT_PRODUCT]->(p),
           (x:AccountabilityRecord)-[:RECORD_OF_KIT]->(k), (x)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_RETURNED'}), (x)-[:ACCOUNTABILITY_SUBJECT]->(s)
