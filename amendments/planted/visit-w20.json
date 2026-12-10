@@ -1,0 +1,89 @@
+{
+  "name": "Add a Week 20 visit",
+  "delta": {
+    "format": "open-ct-delta/1",
+    "studyId": "SYN-NEURO-301",
+    "newVersion": "v3",
+    "name": "Protocol v3",
+    "effectiveFrom": "2026-12-15",
+    "changes": [
+      {
+        "type": "addVisit",
+        "visit": "SE.W20",
+        "name": "Week 20",
+        "day": 140,
+        "before": 4,
+        "after": 4,
+        "epoch": "EP.TRT",
+        "activities": [
+          "ACT.VISDAT",
+          "ACT.VS"
+        ]
+      }
+    ]
+  },
+  "asOf": "2026-11-27",
+  "expect": {
+    "design": {
+      "counts": {
+        "visits": 13,
+        "timings": 10,
+        "activities": 7,
+        "scheduledActivities": 41,
+        "regimens": 3,
+        "forward": 0,
+        "hindsightTimings": 0
+      }
+    },
+    "findings": {
+      "forwardNew": {},
+      "forwardClosed": {},
+      "avoided": {},
+      "hindsightNew": {}
+    },
+    "reconsent": {
+      "S01": 9,
+      "S02": 10,
+      "S03": 16,
+      "S04": 12,
+      "S05": 8,
+      "S06": 10,
+      "S07": 6,
+      "S08": 12
+    },
+    "procedures": {
+      "S01": {
+        "old": 59,
+        "new": 69
+      },
+      "S02": {
+        "old": 87,
+        "new": 99
+      },
+      "S03": {
+        "old": 151,
+        "new": 179
+      },
+      "S04": {
+        "old": 80,
+        "new": 96
+      },
+      "S05": {
+        "old": 60,
+        "new": 68
+      },
+      "S06": {
+        "old": 92,
+        "new": 106
+      },
+      "S07": {
+        "old": 48,
+        "new": 58
+      },
+      "S08": {
+        "old": 52,
+        "new": 54
+      }
+    }
+  }
+}

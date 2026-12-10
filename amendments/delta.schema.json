@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/open-ct/amendments/delta.schema.json",
+  "title": "Trial Conduct protocol amendment delta (open-ct-delta/1)",
+  "description": "A draft protocol amendment as changes to a study's current protocol version. loaders/amend.py applies it: the current version's planned visits, timings, activities, schedule and regimens are copied into a new ProtocolVersion that supersedes it, then each change is applied in order. Visits and activities are named by OID, arms by arm OID. Windows are in days relative to the day-0 visit, as everywhere else in the model.",
+  "type": "object",
+  "required": ["studyId", "newVersion", "effectiveFrom", "changes"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": "open-ct-delta/1"},
+    "studyId": {"type": "string", "minLength": 1},
+    "baseVersion": {"type": "string", "description": "The version to amend; default: the one no other version supersedes."},
+    "newVersion": {"type": "string", "minLength": 1, "description": "Version ID of the amendment, e.g. v3. Must not exist yet."},
+    "name": {"type": "string", "description": "Display name, e.g. Protocol v3."},
+    "effectiveFrom": {"type": "string", "format": "date", "description": "Visits on or after this date run under the new version."},
+    "rationale": {"type": "string", "description": "Why the change is proposed, in the author's words. Kept with the saved what-if."},
+    "source": {"type": "string", "description": "The plain-language request the delta was drafted from, when drafted in chat."},
+    "changes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/change"}}
+  },
+  "$defs": {
+    "days": {"type": "number"},
+    "nonNegativeDays": {"type": "number", "minimum": 0},
+    "change": {
+      "oneOf": [
+        {"$ref": "#/$defs/window"}, {"$ref": "#/$defs/addActivity"}, {"$ref": "#/$defs/removeActivity"},
+        {"$ref": "#/$defs/addVisit"}, {"$ref": "#/$defs/removeVisit"}, {"$ref": "#/$defs/dose"}, {"$ref": "#/$defs/eligibility"}
+      ]
+    },
+    "window": {
+      "type": "object", "description": "Change a visit's window. Fields left out keep their current value.",
+      "required": ["type", "visit"], "additionalProperties": false,
+      "anyOf": [{"required": ["day"]}, {"required": ["before"]}, {"required": ["after"]}],
+      "properties": {"type": {"const": "window"}, "visit": {"type": "string"}, "day": {"$ref": "#/$defs/days"},
+                     "before": {"$ref": "#/$defs/nonNegativeDays"}, "after": {"$ref": "#/$defs/nonNegativeDays"}}
+    },
+    "addActivity": {
+      "type": "object", "required": ["type", "visit", "activity"], "additionalProperties": false,
+      "properties": {"type": {"const": "addActivity"}, "visit": {"type": "string"}, "activity": {"type": "string"},
+                     "name": {"type": "string", "description": "Needed only for an activity the study doesn't have yet."}}
+    },
+    "removeActivity": {
+      "type": "object", "required": ["type", "visit", "activity"], "additionalProperties": false,
+      "properties": {"type": {"const": "removeActivity"}, "visit": {"type": "string"}, "activity": {"type": "string"}}
+    },
+    "addVisit": {
+      "type": "object", "description": "A new scheduled visit, timed from the day-0 visit.",
+      "required": ["type", "visit", "day"], "additionalProperties": false,
+      "properties": {"type": {"const": "addVisit"}, "visit": {"type": "string"}, "name": {"type": "string"},
+                     "day": {"$ref": "#/$defs/days"}, "before": {"$ref": "#/$defs/nonNegativeDays"}, "after": {"$ref": "#/$defs/nonNegativeDays"},
+                     "epoch": {"type": "string"}, "arm": {"type": "string", "description": "Only for subjects on this arm."},
+                     "activities": {"type": "array", "items": {"type": "string"}}}
+    },
+    "removeVisit": {
+      "type": "object", "required": ["type", "visit"], "additionalProperties": false,
+      "properties": {"type": {"const": "removeVisit"}, "visit": {"type": "string"}}
+    },
+    "dose": {
+      "type": "object", "description": "Change the planned dose of every regimen of one arm.",
+      "required": ["type", "arm", "plannedDose"], "additionalProperties": false,
+      "properties": {"type": {"const": "dose"}, "arm": {"type": "string"}, "plannedDose": {"type": "number", "minimum": 0},
+                     "doseUnit": {"type": "string"}}
+    },
+    "eligibility": {
+      "type": "object", "required": ["type", "criterion", "action"], "additionalProperties": false,
+      "properties": {"type": {"const": "eligibility"}, "criterion": {"type": "string"}, "action": {"enum": ["add", "remove"]},
+                     "text": {"type": "string"}, "category": {"enum": ["inclusion", "exclusion"]}}
+    }
+  }
+}
