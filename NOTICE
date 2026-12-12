@@ -1,0 +1,18 @@
+Trial Conduct Core
+Copyright 2026 Krikor Krumlian
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party material under its own terms:
+
+- fixtures/usdm/: the CDISC USDM 4 example study (CC-BY 4.0) and USDM API
+  schema files (MIT, see fixtures/usdm/LICENSE-MIT). Copyright (c) 2022 CDISC. "CDISC" and "USDM" are
+  CDISC's names; no endorsement is implied. See fixtures/usdm/README.md.
+  CC-BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+- fixtures/vulcan/ and fixtures/fhir-ae/: examples from HL7 FHIR
+  implementation guides, published by HL7 International under CC0 1.0.
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+The ontology refers to MedDRA and other licensed dictionaries by name only.
+No licensed dictionary content is included.

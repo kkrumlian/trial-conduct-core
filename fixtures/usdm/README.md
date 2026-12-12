@@ -10,4 +10,4 @@ branch, fetched 2026-12-01):
 
 Content based on [DDF-RA (GitHub)](https://github.com/cdisc-org/DDF-RA) used under the
 [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) license; code and schema files are MIT-licensed,
-Copyright (c) 2022 CDISC. "CDISC" and "USDM" are CDISC's names; no endorsement is implied.
+Copyright (c) 2022 CDISC (licence text in [LICENSE-MIT](LICENSE-MIT)). "CDISC" and "USDM" are CDISC's names; no endorsement is implied.

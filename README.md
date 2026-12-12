@@ -68,6 +68,8 @@ keep working: the namespace `https://w3id.org/open-ct/ontology#` (prefix `ct:`),
 
 ## Licence
 
-No licence has been chosen yet, so this is not yet open source in the legal sense. `fixtures/vulcan/` and
-`fixtures/fhir-ae/` hold examples from HL7 implementation guides (CC0); `fixtures/usdm/` holds CDISC's USDM 4 example
-(CC-BY 4.0) and API schema (MIT): see [fixtures/usdm/README.md](fixtures/usdm/README.md).
+Trial Conduct Core is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attributions:
+`fixtures/vulcan/` and `fixtures/fhir-ae/` hold examples from HL7 implementation guides (CC0); `fixtures/usdm/` holds
+CDISC's USDM 4 example (CC-BY 4.0) and API schema (MIT): see [fixtures/usdm/README.md](fixtures/usdm/README.md).
+
+Contributions are welcome under the same licence, with a DCO sign-off: see [CONTRIBUTING.md](CONTRIBUTING.md).

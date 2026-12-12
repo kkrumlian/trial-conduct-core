@@ -1,6 +1,6 @@
 # Modeling guide
 
-Rules we follow so the model stays small and the rules stay checkable. Same principles as Open RCM.
+Rules we follow so the model stays small and the rules stay checkable.
 
 1. **Design is versioned; conduct points at the version in force.** Visits, forms and items belong to a protocol
    version. A visit occurrence links to the planned visit of the version the data was collected under (the ODM
