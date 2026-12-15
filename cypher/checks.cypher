@@ -121,9 +121,14 @@ RETURN 'Violation' AS severity, 'visit-after-withdrawal' AS rule, coalesce(o.key
        [ek IN [s.key, v.key] WHERE ek IS NOT NULL] AS evidence;
 
 // duplicate-visit-occurrence: Non-repeating visit recorded more than once for a subject
-MATCH (o:VisitOccurrence)-[:FOR_SUBJECT]->(s), (o)-[:OCCURRENCE_OF]->(v),
-      (o2:VisitOccurrence)-[:FOR_SUBJECT]->(s)
-WHERE (o2)-[:OCCURRENCE_OF]->(v) AND coalesce(v.repeating, false) = false AND o2.key < o.key
+MATCH (o:VisitOccurrence)-[:OCCURRENCE_OF]->(v)
+WHERE coalesce(v.repeating, false) = false
+MATCH (o)-[:FOR_SUBJECT]->(s)
+WITH s, v, collect(o) AS os
+WHERE size(os) > 1
+UNWIND os AS o
+UNWIND os AS o2
+WITH o, o2, v WHERE o2.key < o.key
 RETURN DISTINCT 'Warning' AS severity, 'duplicate-visit-occurrence' AS rule, coalesce(o.key, o.sourceRef) AS focus, v.oid + ' repeated' AS detail,
        [ek IN [o2.key, v.key] WHERE ek IS NOT NULL] AS evidence;
 
@@ -483,9 +488,12 @@ RETURN DISTINCT 'Warning' AS severity, 'kit-not-returned' AS rule, coalesce(k.ke
        [ek IN [r.key, s.key] WHERE ek IS NOT NULL] AS evidence;
 
 // compliance-out-of-range: Kit compliance outside the protocol's range
-MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'}), (r)-[:ACCOUNTABILITY_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (k)-[:KIT_PRODUCT]->(p),
-      (x:AccountabilityRecord)-[:RECORD_OF_KIT]->(k), (x)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_RETURNED'}), (x)-[:ACCOUNTABILITY_SUBJECT]->(s)
-WHERE x.recordedOn > r.recordedOn AND x.units <= r.units
+MATCH (r:AccountabilityRecord)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'})
+MATCH (r)-[:RECORD_OF_KIT]->(k:DrugKit)
+MATCH (x:AccountabilityRecord)-[:RECORD_OF_KIT]->(k)
+WHERE x.recordedOn > r.recordedOn AND x.units <= r.units AND (x)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_RETURNED'})
+MATCH (r)-[:ACCOUNTABILITY_SUBJECT]->(s)<-[:ACCOUNTABILITY_SUBJECT]-(x)
+MATCH (s)-[:ASSIGNED_ARM]->(arm), (k)-[:KIT_PRODUCT]->(p)
 MATCH (arm)<-[:REGIMEN_FOR_ARM]-(reg:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv)
 WHERE pv.effectiveFrom <= r.recordedOn
   AND NOT EXISTS { MATCH (arm)<-[:REGIMEN_FOR_ARM]-(:DosingRegimen)-[:REGIMEN_IN_VERSION]->(px) WHERE px.effectiveFrom <= r.recordedOn AND px.effectiveFrom > pv.effectiveFrom }
@@ -496,9 +504,12 @@ RETURN DISTINCT 'Warning' AS severity, 'compliance-out-of-range' AS rule, coales
        [ek IN [r.key, x.key, reg.key] WHERE ek IS NOT NULL] AS evidence;
 
 // compliance-no-deviation: Compliance outside the protocol's range with no study-drug deviation recorded
-MATCH (r:AccountabilityRecord)-[:RECORD_OF_KIT]->(k:DrugKit), (r)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'}), (r)-[:ACCOUNTABILITY_SUBJECT]->(s)-[:ASSIGNED_ARM]->(arm), (k)-[:KIT_PRODUCT]->(p),
-      (x:AccountabilityRecord)-[:RECORD_OF_KIT]->(k), (x)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_RETURNED'}), (x)-[:ACCOUNTABILITY_SUBJECT]->(s)
-WHERE x.recordedOn > r.recordedOn AND x.units <= r.units
+MATCH (r:AccountabilityRecord)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_DISPENSED'})
+MATCH (r)-[:RECORD_OF_KIT]->(k:DrugKit)
+MATCH (x:AccountabilityRecord)-[:RECORD_OF_KIT]->(k)
+WHERE x.recordedOn > r.recordedOn AND x.units <= r.units AND (x)-[:ACCOUNTABILITY_TYPE]->(:AccountabilityType {code: 'ACCT_RETURNED'})
+MATCH (r)-[:ACCOUNTABILITY_SUBJECT]->(s)<-[:ACCOUNTABILITY_SUBJECT]-(x)
+MATCH (s)-[:ASSIGNED_ARM]->(arm), (k)-[:KIT_PRODUCT]->(p)
 MATCH (arm)<-[:REGIMEN_FOR_ARM]-(reg:DosingRegimen)-[:REGIMEN_IN_VERSION]->(pv)
 WHERE pv.effectiveFrom <= r.recordedOn
   AND NOT EXISTS { MATCH (arm)<-[:REGIMEN_FOR_ARM]-(:DosingRegimen)-[:REGIMEN_IN_VERSION]->(px) WHERE px.effectiveFrom <= r.recordedOn AND px.effectiveFrom > pv.effectiveFrom }
